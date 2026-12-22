@@ -43,3 +43,40 @@ Pipelines updated from 2026-09-23 to 2026-12-22 (`x-total` of `API/pipelines?sou
 - 28 commits on `main` from 2025-12-01 to 2026-12-23 mention random or intermittent failures (`git log -i -E --grep='random(ly)?( test)? fail|intermittent|flaky'`). Several contributors work on them: look for an open issue first.
 - A test too unstable is skipped with `markTestSkipped('Temporarily skipped due to random failures. See <issue>')`, and re-enabled in an issue of its own.
 - Usual JavaScript fix: replace `waitForText()` on a text already on the page by `assertExpectedAjaxRequest(<count>)`.
+
+## Sample of 7 days
+Pipelines updated from 2026-12-16 to 2026-12-22 (UTC): failed ones of every source above and successful merge request ones, 305 in all; successful child pipelines were not read. 862 requests, no token, no refusal.
+
+| Measure | Count |
+|---|---|
+| Failed test jobs (attempts included) | 577 |
+| … with no JUnit file | 26 |
+| … whose JUnit file names no failed test | 160: Nightwatch 96, Unit 63 (nearly all PHP 8.6), Functional 1 |
+| … with more than 30 failures (broken change, left out below) | 86 |
+| Pipelines where a test job failed, then passed on a retry (same commit) | 41, of which 7 jobs in merge request pipelines that ended green |
+| Those retried jobs whose failed test is named | 42 of 44 |
+| Distinct test + error pairs | 411, of which 45 on two refs or more, or passed on retry |
+
+**Nightwatch gap:** the 96 jobs ran on `11.5.x` (72), `11.x` (23) and `10.6.x` (1). In the 24 read, `nightwatch_output/minimal_report.json` says every test passed although the job failed. Only the job log can say why: read one or two with the token before planning a scan.
+
+### Strongest signals
+"Refs" counts merge requests and branches. A test failing on several refs can also be broken on a branch: only a pass on retry, or unrelated merge requests, points to flakiness.
+
+| Test | Error | Refs | Failed jobs | Passed on retry | Reading |
+|---|---|---|---|---|---|
+| `package_manager` Build tests: `PackageInstallTest`, `PackageInstallSubmoduleTest`, `PackageUpdateTest` | `Error response:` | 5 | 51 to 58 each | 23 to 26 | flaky; skipped on `main` by #3586618 (issue #3508109 to re-enable) |
+| `EntityReferenceWidgetTest::testWidget` and its subclass `WorkspacesMediaLibraryIntegrationTest::testWidget` | "Bear" still on the page | 9 (6 merge requests, `12.0.x`, `11.5.x`, `11.x`) | 15 | 2 | flaky, still on `main` after its fix, see below |
+| `UnpackRecipeTest::testUnpackWithComposerMergePlugin` | exit code | 3 | 3 | 2 | probably flaky |
+| `navigationDisplaceTest`, `a11yTest` (Nightwatch, navigation) | several | 2 to 3 | 2 to 6 | 1 to 2 | probably flaky |
+| `MultipleRequestsPerformanceTest::testUmamiPerformance` | asset size out of range | 4 | 4 | 0 | probably the changes themselves |
+| `UpdateScriptTest`, `UpdateScriptMissingExtensionTest` | missing link | 4 | 4 | 0 | not settled: same jobs, no retry |
+| `HtmxDynamicFormTest::testWrapperFormat`, `AdminTableDragTest::testTableDragChangedWarning` | element or text missing | 3 | 3 to 4 | 0 | to watch |
+
+### First candidate: "Bear" in the media library
+- Fixed once: #3613225 (`b2307c25`, 2026-08-06) replaced two waits by `assertExpectedAjaxRequest(9)` and `(10)`. It is on `main` and `12.0.x`, not on `11.5.x`.
+- Still failing on code that has the fix: merge request pipelines 1118745 and 1118699 (base `2fd326b2` on `main`; neither change touches `media_library` or JavaScript) and `12.0.x` pipelines 1116749 and 1111206. A comment of 2026-09-16 on the issue says it still appears often.
+- On `11.5.x` the failures may only be the missing backport: treat them apart.
+- Mechanism on `main`: unknown. The request counter passes while "Bear" is still displayed; whether the count is reached by an earlier request is the first thing to check. The other uncounted requests are left to #3569225, still open.
+
+### Verdict
+Worth a full scan: retries of the same commit name the failed test in almost every case, without a token. The scan must read green merge request pipelines and child pipelines too, and keep retried jobs.
