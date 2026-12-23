@@ -4,7 +4,7 @@
 - CI failures: `Failed asserting that false is true.`, 140 jobs from 2026-09-24 to 12-17: 121 at line 370, 19 at line 367 (older branches). Example: job 14766879, line 370. Another failure of this test than `dr-01`.
 
 ## Intent
-When an insertion fills the field, the open button must end up disabled, after it has taken the focus back, so that no more media can be added. Read in the test body and in #3089745, which added both the behaviour and these assertions.
+When an insertion fills the field, the open button must end up disabled, after it has taken the focus back, so that no more media can be added. Read in the test body and in #3016807 (`befdca5584b`, 2019), which added both the delay and these assertions.
 
 ## Mechanism
 **Likely**: the code shows the race and an injected delay reproduces it, but a CI report holds no timing.
@@ -34,9 +34,26 @@ One run each, on 2026-12-23:
 ## Fix and verification
 `fix.patch`, local branch `fix-media-library-open-button-disabled` of the core clone: in both places, the read of `disabled` moves after the wait that was already there. No assertion is removed or weakened. The class (6 tests, 1 skipped by core), the subclass (6 tests, 3 skipped) and `commit-code-check.sh` pass.
 
-Independent review: not done yet. Also not done: repeated runs without the delay, a run on Drupal's CI. The commit title needs the issue number.
+Independent review on 2026-12-23: **GREEN**, by a subagent of the fixer session (user decision, since the app could not start a session). The reviewer reproduced the CI failure with the timer at 2 s, and the fixed test passed. It broke the button in two ways: never disabled (fails at line 371), and not disabled after the second insertion only (fails at line 407). All of `media_library/tests/src` passes (79 tests, 1 skipped), and so do the subclass and `commit-code-check.sh`.
+
+Not done: repeated runs without the delay, a run on Drupal's CI. The commit title needs the issue number.
 
 Independent of `dr-01`: the two branches merge without conflict.
+
+## Draft for the drupal.org issue
+To rewrite in the user's own words (`targets/drupal/CHECKLIST.md`, "AI"). Steps and fields: `targets/drupal/CONTRIBUTING.md`.
+
+> `EntityReferenceWidgetTest::testWidget` fails at random with "Failed asserting that false is true", at line 370 on `main`. Example: https://git.drupalcode.org/project/drupal/-/jobs/14766879. I found 140 failed jobs between 24 September and 17 December 2026; 70 passed on a retry.
+>
+> After an insertion that fills the field, `media_library.widget.js` focuses the open button, then disables it 50 ms later for screen readers. The test reads the `disabled` attribute once, without waiting. The next line waits for that state, one line too late.
+>
+> To reproduce, change the 50 ms timer to 2000 ms: the test fails at line 370 with the same message. CI reports hold no timing, so this cause is likely, not proven.
+>
+> Proposed fix: read the attribute after the existing wait, here and after the second insertion. No assertion is removed. With the 2000 ms timer, the changed test passes. It still fails if the button is never disabled.
+>
+> The "Bear" failure of the same test has another cause and its own issue.
+>
+> Generated with the help of an LLM.
 
 ## Links
 - Pattern row: `targets/drupal/PATTERNS.md`

@@ -5398,7 +5398,7 @@
    }
   ],
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: reproduced with the timer stretched to 2 s; fix committed locally, waiting for its independent review",
+  "notes": "2026-12-23: reproduced with the timer stretched to 2 s; fix committed locally, independent review GREEN, not pushed",
   "owner": "dr-02",
   "status": "fix-proposed"
  },
@@ -8441,7 +8441,7 @@
   "board": "dr-02",
   "cause": "media-library-button-delay",
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: reproduced with the timer stretched to 2 s; fix committed locally, waiting for its independent review",
+  "notes": "2026-12-23: reproduced with the timer stretched to 2 s; fix committed locally, independent review GREEN, not pushed",
   "owner": "dr-02",
   "status": "fix-proposed"
  },
