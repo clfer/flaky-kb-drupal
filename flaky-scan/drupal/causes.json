@@ -1,4 +1,65 @@
 {
+ "build-tests-finder-race": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "7 failed jobs: AccessDeniedException, RecursiveDirectoryIterator on sites/simpletest/<id>/files/..., No such file or directory",
+   "Code: core/tests/Drupal/BuildTests/Framework/BuildTestBase.php, getCodebaseFinder()"
+  ],
+  "fix_idea": "Use exclude(), which does not walk into the directory",
+  "mechanism": "Likely: getCodebaseFinder() filters sites/simpletest with notPath(), which still walks into it; a test running in parallel deletes its site there during the walk",
+  "ticket": "",
+  "title": "Build tests: codebase copy meets the files of a running test"
+ },
+ "build-tests-github-download": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "170 failed jobs of ComponentsIsolatedBuildTest, ComponentsTaggedReleaseTest and UnpackRecipeTest: download refused or timed out. A few others got HTTP 503 or 504 from GitHub or packages.drupal.org",
+   "GenerateThemeTest: 83 failed jobs, another Composer command failed in the same job in all 83, naming GitHub in 81",
+   "No upstream issue found for these tests; #3150040 reports the same dependency for the scaffold tests, #3508109 suspects it for package_manager"
+  ],
+  "fix_idea": "CI: a GitHub token or a Composer cache for the Build job (infrastructure team). Tests: local path repositories instead of downloads where the package does not matter, and assertCommandSuccessful() after the composer install of GenerateThemeTest::setUp()",
+  "mechanism": "The tests run composer install, update or require for real; Composer downloads the archives from api.github.com without a token: refused (\"Could not authenticate against github.com\", likely the anonymous rate limit of a shared address), connection timeout or HTTP 504. GenerateThemeTest::setUp() does not check its composer install, so it fails later on a missing vendor/autoload_runtime.php",
+  "ticket": "",
+  "title": "Build tests: Composer downloads from GitHub fail"
+ },
+ "ckeditor-image-natural-size": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "Two messages, both explained: width and height missing (12 jobs), or after alt instead of before it (7 jobs): the size came after the alternative text",
+   "Code: core/modules/ckeditor5/js/ckeditor5_plugins/drupalImage/src/drupalimageediting.js, handler of imageLoaded; CKEditor5MarkupTest.php:111"
+  ],
+  "fix_idea": "Wait for img[width][height] in the editor before filling in the alternative text",
+  "mechanism": "Likely: width and height are set when the uploaded image has loaded (imageLoaded, then enqueueChange); testAttributeEncoding saves without waiting for it",
+  "ticket": "",
+  "title": "CKEditor 5 test: node saved before the image size is set"
+ },
+ "htmx-swap-after-assets": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "41 failed jobs, one message: Element matching css \".htmx-test-flag\" not found, on the line after assertExpectedAjaxRequest(1); HtmxDynamicFormTest.php:102",
+   "Code: core/misc/htmx/htmx-assets.js (processResponseText awaits addAssets); js_testing_ajax_request_test.js (counter released once the body is read); the response attaches test_htmx/assets"
+  ],
+  "fix_idea": "Wait for the element (waitForElement) instead of elementExists; or make the test counter wait for htmx:drupal:load",
+  "mechanism": "Likely: assertExpectedAjaxRequest() returns when the response body has arrived, but htmx-assets.js then loads the CSS and JS files of the response before htmx swaps the content; testWrapperFormat reads the page at once",
+  "ticket": "",
+  "title": "HTMX test: assertion before the content is swapped in"
+ },
  "media-library-button-delay": {
   "actionable": "",
   "actionable_by": "",
@@ -24,5 +85,54 @@
   "mechanism": "The test closes the modal before the response of its last tab request; the leftover view takes the filter form of the next modal, so the name filter updates nothing",
   "ticket": "",
   "title": "Media library: a tab response after its modal closes"
+ },
+ "nightwatch-module-filter-click": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "Screenshot of job 14871400: \"Module BigPipe bypass JS has been installed\" when big_pipe was asked for; job 14811766: the module page reloaded with nothing installed",
+   "Code: core/tests/Drupal/Nightwatch/Commands/drupalInstallModule.js; core/modules/system/js/system.modules.js (debounce(filterModuleList, 200))",
+   "Still failing after #3413665 (2026-12-01), which kept the same steps. Open upstream issue: #3600807 (needs work). navigationMobileFocusTrapTest without its toolbar: same cause inferred, its before() hook is not in the reports"
+  ],
+  "fix_idea": "Wait until the filter has run (a row that does not match is hidden) before the click, then assert that the checkbox is selected before submitting",
+  "mechanism": "The command types the module name, then clicks its checkbox as soon as it is visible, which it already is before the filter runs (200 ms debounce); the list then moves under the click: another module, or none, is checked, and the test waits for a module that is never installed",
+  "ticket": "",
+  "title": "Nightwatch drupalInstallModule: click on a row the module filter is moving"
+ },
+ "nightwatch-sqlite-wal-lock": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "444 failed jobs, all SQLite; at most 3 of the tests of a job fail in 443 of them; installer message: SQLSTATE[HY000]: General error: 5 database is locked",
+   "The same PRAGMA run by 3 processes, outside Drupal (SQLite 3.45, 60 s timeout): fails in 112 of 150 rounds on a new file, in 0 of 150 on a file already in WAL mode",
+   "Code: core/modules/sqlite/src/Driver/Database/sqlite/Connection.php, open(), init_commands; .gitlab-ci.yml: yarn run test:nightwatch --workers=3",
+   "Not explained: only 3 such jobs before 2026-10-14, many since. Not reproduced with Nightwatch itself"
+  ],
+  "fix_idea": "Create the database file in WAL mode once before the workers start (CI job or Nightwatch global setup), or retry the PRAGMA on SQLITE_BUSY in the driver",
+  "mechanism": "Likely: the first test sites are installed by 3 parallel workers sharing one db.sqlite that does not exist yet; PRAGMA journal_mode=WAL on a new file returns \"database is locked\" at once, without waiting for the busy timeout, so the install fails and every later step of that test too (\"Logging in\", site path undefined)",
+  "ticket": "",
+  "title": "Nightwatch on SQLite: three workers create the database file at once"
+ },
+ "yaml-cache-same-second": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "",
+  "evidence": [
+   "testImportDiff writes config_test.system three times with a page request between; the failing line (354) is the only assertion that the stale second content cannot satisfy (its other lines pass with it)",
+   "Code: core/lib/Drupal/Core/Utility/FileParsingCacheCollectorBase.php, used by Config/FileStorage since #3591680 (2026-08-29) on main, 12.0.x, 11.x and 11.5.x, the only branches where the test fails (29 jobs)",
+   "Not reproduced yet: write, read, write within one second, then read one second later"
+  ],
+  "fix_idea": "Do not persist an entry whose mtime is not older than the request time (resolveCacheMiss()), with a unit test of the collector",
+  "mechanism": "Likely, a product bug: FileParsingCacheCollectorBase::get() refuses an entry whose mtime is the current second, but resolveCacheMiss() still stores it; a second write in the same second keeps the mtime, and the next request, a second later, gets the first content",
+  "ticket": "",
+  "title": "Config file storage: a file written twice in one second is read stale"
  }
 }

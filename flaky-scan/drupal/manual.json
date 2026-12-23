@@ -1,165 +1,362 @@
 {
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testContribStarterkitDevSnapshot#c9970c4d": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testContribStarterkitDevSnapshot#ce07da87": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testContribStarterkitDevSnapshot#d3e7bf62": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-finder-race",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testContribStarterkitDevSnapshotWithGitNotInstalled#c9970c4d": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testContribStarterkitDevSnapshotWithGitNotInstalled#ce07da87": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testCustomStarterkit#c9970c4d": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testCustomStarterkit#ce07da87": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testGenerateTheme#0b267cec": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testGenerateTheme#7450eeac": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-finder-race",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testGenerateTheme#c9970c4d": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testGenerateTheme#ce07da87": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testGenerateTheme#d1a58f3b": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-finder-race",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testInvalidThemesAndWarnings#0152a0ac": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testInvalidThemesAndWarnings#bb7b0c17": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testInvalidThemesAndWarnings#e5a9f4f5": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#0c392a7b": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#1c17fdea": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#24cd2bcc": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#60c95014": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#743d1c1f": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#7bfb4acb": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#ca08b151": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#cc00ef58": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#f0934d22": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Annotation#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Datetime#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@DependencyInjection#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Diff#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Discovery#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@EventDispatcher#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@FrontMatter#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Gettext#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@HttpFoundation#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Plugin#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Plugin#fbe540bc": {
   "links_searched": "2026-12-23"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Render#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Serialization#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Serialization#fcf15d0d": {
   "links_searched": "2026-12-23"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Utility#c26d7e81": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0#05f592d6": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0#58d48578": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
+ },
+ "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-beta1#7f514366": {
+  "cause": "build-tests-finder-race",
+  "classification_override": "flaky",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-beta1#ab0010e7": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-beta1#c20a184b": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-beta1#ee8a70b6": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-finder-race",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-rc1#221e0fe8": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-finder-race",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-rc1#9ae78181": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-rc1#df6f812e": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.x-dev#a9995aa6": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.x-dev#f5a80f14": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Plugin\\Unpack\\Functional\\UnpackRecipeTest::testComposerCreateProject#9388e36c": {
-  "links_searched": "2026-12-23"
+  "fixed_by": {
+   "commits": {
+    "11.5.x": "210f3a574f6",
+    "11.x": "210f3a574f6",
+    "12.0.x": "2d664b39da8",
+    "main": "2d664b39da8"
+   },
+   "merged_at": "2026-07-04T07:34:59Z",
+   "pr": 3608308
+  },
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Composer 2.10 prints an audit line. Only in 18 merge requests, never on a branch: likely branches older than the fix.",
+  "status": "fixed"
  },
  "Drupal\\BuildTests\\Composer\\Plugin\\Unpack\\Functional\\UnpackRecipeTest::testIgnoreRecipe#9388e36c": {
-  "links_searched": "2026-12-23"
+  "fixed_by": {
+   "commits": {
+    "11.5.x": "210f3a574f6",
+    "11.x": "210f3a574f6",
+    "12.0.x": "2d664b39da8",
+    "main": "2d664b39da8"
+   },
+   "merged_at": "2026-07-04T07:34:59Z",
+   "pr": 3608308
+  },
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Composer 2.10 prints an audit line. Only in 18 merge requests, never on a branch: likely branches older than the fix.",
+  "status": "fixed"
  },
  "Drupal\\BuildTests\\Composer\\Plugin\\Unpack\\Functional\\UnpackRecipeTest::testRecipeNotUnpackedIfInstallIsDeferred#9388e36c": {
-  "links_searched": "2026-12-23"
+  "fixed_by": {
+   "commits": {
+    "11.5.x": "210f3a574f6",
+    "11.x": "210f3a574f6",
+    "12.0.x": "2d664b39da8",
+    "main": "2d664b39da8"
+   },
+   "merged_at": "2026-07-04T07:34:59Z",
+   "pr": 3608308
+  },
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Composer 2.10 prints an audit line. Only in 18 merge requests, never on a branch: likely branches older than the fix.",
+  "status": "fixed"
  },
  "Drupal\\BuildTests\\Composer\\Plugin\\Unpack\\Functional\\UnpackRecipeTest::testRecursiveUnpacking#9388e36c": {
-  "links_searched": "2026-12-23"
+  "fixed_by": {
+   "commits": {
+    "11.5.x": "210f3a574f6",
+    "11.x": "210f3a574f6",
+    "12.0.x": "2d664b39da8",
+    "main": "2d664b39da8"
+   },
+   "merged_at": "2026-07-04T07:34:59Z",
+   "pr": 3608308
+  },
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Composer 2.10 prints an audit line. Only in 18 merge requests, never on a branch: likely branches older than the fix.",
+  "status": "fixed"
  },
  "Drupal\\BuildTests\\Composer\\Plugin\\Unpack\\Functional\\UnpackRecipeTest::testUnpackWithComposerMergePlugin#886bd278": {
-  "links_searched": "2026-12-23"
+  "cause": "build-tests-github-download",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Template\\ComposerProjectTemplatesTest::testMinimumStabilityStrictness#493b6b67": {
   "links": [
@@ -187,6 +384,11 @@
   ],
   "links_searched": "2026-12-23"
  },
+ "Drupal\\BuildTests\\Composer\\Template\\ComposerProjectTemplatesTest::testTemplateCreateProject@recommended-project#4f7f6e56": {
+  "cause": "build-tests-finder-race",
+  "classification_override": "flaky",
+  "status": "triaged"
+ },
  "Drupal\\BuildTests\\Composer\\Template\\ComposerProjectTemplatesTest::testTemplateCreateProject@recommended-project#863b884c": {
   "links": [
    {
@@ -207,7 +409,10 @@
   "links_searched": "2026-12-23"
  },
  "Drupal\\BuildTests\\Framework\\Tests\\HtRouterTest::testHtRouter#0b267cec": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Drupal\\BuildTests\\QuickStart\\QuickStartTest::testInstallFromExistingConfig#d636a3db": {
   "links": [
@@ -472,7 +677,9 @@
   "links_searched": "2026-12-23"
  },
  "Drupal\\FunctionalJavascriptTests\\Core\\Htmx\\HtmxDynamicFormTest::testWrapperFormat#92132767": {
-  "links_searched": "2026-12-23"
+  "cause": "htmx-swap-after-assets",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\FunctionalJavascriptTests\\Core\\Htmx\\HtmxLocalUrlTest::testRequestsOutsideDrupal#ac3e1d7d": {
   "links_searched": "2026-12-23"
@@ -552,7 +759,8 @@
   "links_searched": "2026-12-23"
  },
  "Drupal\\FunctionalJavascriptTests\\Theme\\AdminTableDragTest::testTableDragChangedWarning#dd456bdd": {
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Cause unknown. Fails only in the Default Admin subclass, never in TableDragTest, at the first check after the move to the right (TableDragTest.php:315). Ruled out: the fade-in of the warning, since jQuery animations are off in these tests. To check next: whether the blur event that shows the warning reaches the handle in this theme. No upstream issue found."
  },
  "Drupal\\FunctionalJavascriptTests\\Theme\\ClaroViewsUiTest::testViewsUiDropButtonCssClasses#9accb907": {
   "links_searched": "2026-12-23"
@@ -1876,6 +2084,7 @@
   "links_searched": "2026-12-23"
  },
  "Drupal\\Tests\\ckeditor5\\FunctionalJavascript\\CKEditor5MarkupTest::testAttributeEncoding#972074b4": {
+  "cause": "ckeditor-image-natural-size",
   "links": [
    {
     "date": "2026-08-01",
@@ -1894,7 +2103,8 @@
     "title": "[random test failure] CKEditor5MarkupTest"
    }
   ],
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\Tests\\ckeditor5\\FunctionalJavascript\\CKEditor5MarkupTest::testFilterHtmlAllowedGlobalAttributes#ebd4e8b5": {
   "links": [
@@ -2693,6 +2903,7 @@
   "links_searched": "2026-12-23"
  },
  "Drupal\\Tests\\config\\Functional\\ConfigImportUITest::testImportDiff#5d7b23d2": {
+  "cause": "yaml-cache-same-second",
   "links": [
    {
     "date": "2014-05-09",
@@ -2711,7 +2922,8 @@
     "title": "Random fail: InvalidArgumentException: \"Unknown theme: bartik.\" in Drupal\\config\\Tests\\ConfigImportUITest"
    }
   ],
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Drupal\\Tests\\config\\Functional\\ConfigInstallProfileOverrideTest::testInstallProfileConfigOverwrite#f519c589": {
   "links": [
@@ -3223,6 +3435,16 @@
   "links_searched": "2026-12-23"
  },
  "Drupal\\Tests\\field_ui\\FunctionalJavascript\\ManageDisplayTest::testFormatterUI#1533a853": {
+  "fixed_by": {
+   "commits": {
+    "11.5.x": "7233a00f061",
+    "11.x": "ebb86a24787",
+    "12.0.x": "806e1b5b6e5",
+    "main": "9faf7e2aa3e"
+   },
+   "merged_at": "2026-10-16T08:26:46Z",
+   "pr": 3471113
+  },
   "links": [
    {
     "date": "2025-10-10",
@@ -3241,7 +3463,9 @@
     "title": "dragTo random fails for example \\Drupal\\Tests\\field_ui\\FunctionalJavascript\\ManageDisplayTest"
    }
   ],
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Fixed by the update of the Selenium image: all failures have Chrome 133, none Chrome 155, those after the merge included.",
+  "status": "fixed"
  },
  "Drupal\\Tests\\field_ui\\FunctionalJavascript\\ManageDisplayTest::testFormatterUI#2d35976d": {
   "links": [
@@ -3265,6 +3489,16 @@
   "links_searched": "2026-12-23"
  },
  "Drupal\\Tests\\field_ui\\FunctionalJavascript\\ManageDisplayTest::testWidgetUI#1533a853": {
+  "fixed_by": {
+   "commits": {
+    "11.5.x": "7233a00f061",
+    "11.x": "ebb86a24787",
+    "12.0.x": "806e1b5b6e5",
+    "main": "9faf7e2aa3e"
+   },
+   "merged_at": "2026-10-16T08:26:46Z",
+   "pr": 3471113
+  },
   "links": [
    {
     "date": "2025-10-10",
@@ -3283,7 +3517,9 @@
     "title": "dragTo random fails for example \\Drupal\\Tests\\field_ui\\FunctionalJavascript\\ManageDisplayTest"
    }
   ],
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Fixed by the update of the Selenium image: all failures have Chrome 133, none Chrome 155, those after the merge included.",
+  "status": "fixed"
  },
  "Drupal\\Tests\\field_ui\\FunctionalJavascript\\ManageFieldsTest::testAddField#5f0ce011": {
   "links": [
@@ -5822,13 +6058,23 @@
   "links_searched": "2026-12-23"
  },
  "Drupal\\Tests\\package_manager\\Build\\PackageInstallDirectWriteTest::testPackageInstall#765d90ee": {
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3508109. Not worth a fix session now: skipped on main and 12.0.x by #3586618, the answer is an empty HTTP 500, so the reports do not name the cause. Cheapest step upstream: backport the skip to 11.x and older.",
+  "status": "reported"
+ },
+ "Drupal\\Tests\\package_manager\\Build\\PackageInstallDirectWriteTest::testPackageInstall#a972ea19": {
+  "notes": "2026-12-23: Open upstream issue: #3508109. Not worth a fix session now: skipped on main and 12.0.x by #3586618, the answer is an empty HTTP 500, so the reports do not name the cause. Cheapest step upstream: backport the skip to 11.x and older.",
+  "status": "reported"
  },
  "Drupal\\Tests\\package_manager\\Build\\PackageInstallSubmoduleTest::testSubModules#765d90ee": {
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3508109. Not worth a fix session now: skipped on main and 12.0.x by #3586618, the answer is an empty HTTP 500, so the reports do not name the cause. Cheapest step upstream: backport the skip to 11.x and older.",
+  "status": "reported"
  },
  "Drupal\\Tests\\package_manager\\Build\\PackageInstallTest::testPackageInstall#765d90ee": {
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3508109. Not worth a fix session now: skipped on main and 12.0.x by #3586618, the answer is an empty HTTP 500, so the reports do not name the cause. Cheapest step upstream: backport the skip to 11.x and older.",
+  "status": "reported"
  },
  "Drupal\\Tests\\package_manager\\Build\\PackageUpdateTest::testPackageUpdate#765d90ee": {
   "links": [
@@ -5841,7 +6087,9 @@
     "title": "[random test failure] PackageUpdateTest::testPackageUpdate"
    }
   ],
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3508109. Not worth a fix session now: skipped on main and 12.0.x by #3586618, the answer is an empty HTTP 500, so the reports do not name the cause. Cheapest step upstream: backport the skip to 11.x and older.",
+  "status": "reported"
  },
  "Drupal\\Tests\\package_manager\\Functional\\FailureMarkerRequirementTest::testFailureMarkerExists#00154745": {
   "links_searched": "2026-12-23"
@@ -6015,7 +6263,18 @@
   "links_searched": "2026-12-23"
  },
  "Drupal\\Tests\\responsive_image\\FunctionalJavascript\\ResponsiveImageFieldUiTest::testResponsiveImageFormatterUi#972074b4": {
-  "links_searched": "2026-12-23"
+  "fixed_by": {
+   "commits": {
+    "11.5.x": "88b998a18c2",
+    "11.x": "37a938ecc98",
+    "12.0.x": "11f144bc0e9",
+    "main": "8b0d3f1fb3d"
+   },
+   "merged_at": "2026-12-23T11:33:56Z",
+   "pr": 3636959
+  },
+  "links_searched": "2026-12-23",
+  "status": "fixed"
  },
  "Drupal\\Tests\\responsive_image\\Functional\\Rest\\ResponsiveImageStyleJsonCookieTest::testCrud#91243c00": {
   "links_searched": "2026-12-23"
@@ -6963,13 +7222,19 @@
   "links_searched": "2026-12-23"
  },
  "Drupal\\Tests\\views\\FunctionalJavascript\\Plugin\\views\\Handler\\FieldTest::testModalDialogTitle#972074b4": {
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3631339 (no cause there). Title read empty after assertWaitOnAjaxRequest(). On main and 12.0.x only 5 failures after 2026-10-28, all in merge requests; 11.x and 11.5.x still fail now and then. It matches #3628411 (opcache shared between processes, main and 12.0.x only), which likely made it rarer without fixing it. Mechanism unknown.",
+  "status": "reported"
  },
  "Drupal\\Tests\\views\\FunctionalJavascript\\Plugin\\views\\Handler\\FieldTest::testModalDialogTitle@AJAX dialog#972074b4": {
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3631339 (no cause there). Title read empty after assertWaitOnAjaxRequest(). On main and 12.0.x only 5 failures after 2026-10-28, all in merge requests; 11.x and 11.5.x still fail now and then. It matches #3628411 (opcache shared between processes, main and 12.0.x only), which likely made it rarer without fixing it. Mechanism unknown.",
+  "status": "reported"
  },
  "Drupal\\Tests\\views\\FunctionalJavascript\\Plugin\\views\\Handler\\FieldTest::testModalDialogTitle@standalone form#972074b4": {
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3631339 (no cause there). Title read empty after assertWaitOnAjaxRequest(). On main and 12.0.x only 5 failures after 2026-10-28, all in merge requests; 11.x and 11.5.x still fail now and then. It matches #3628411 (opcache shared between processes, main and 12.0.x only), which likely made it rarer without fixing it. Mechanism unknown.",
+  "status": "reported"
  },
  "Drupal\\Tests\\views\\FunctionalJavascript\\Plugin\\views\\Handler\\FilterTest::testAddingFilter#5f0ce011": {
   "links": [
@@ -8128,13 +8393,23 @@
   "links_searched": "2026-12-23"
  },
  "Tests.a11yTest::Accessibility - Navigation Module - Claro page#0ff34fad": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.a11yTest::Accessibility - Navigation Module - Claro page#15d4d439": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-sqlite-wal-lock",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Tests.a11yTest::Accessibility - Navigation Module - Default Admin page#15d4d439": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-sqlite-wal-lock",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Tests.a11yTest::Accessibility - Navigation Module - Default Admin page#e7c52467": {
   "links_searched": "2026-12-23"
@@ -8152,25 +8427,37 @@
   "links_searched": "2026-12-23"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Content Page#15d4d439": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Content Page#574c48db": {
   "links_searched": "2026-12-23"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Create Article#15d4d439": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Create Article#574c48db": {
   "links_searched": "2026-12-23"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Create Page#15d4d439": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Create Page#574c48db": {
   "links_searched": "2026-12-23"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Manage text format, mobile#15d4d439": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Manage text format, mobile#574c48db": {
   "links_searched": "2026-12-23"
@@ -8179,25 +8466,40 @@
   "links_searched": "2026-12-23"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Structure Page#15d4d439": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Structure Page#574c48db": {
   "links_searched": "2026-12-23"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Structure | Block#15d4d439": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: Structure | Block#574c48db": {
   "links_searched": "2026-12-23"
  },
  "Tests.a11yTestAdmin::Accessibility - Admin Theme: User Edit#15d4d439": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.a11yTestDefault::Accessibility - Default Theme: Homepage#31c198f0": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.a11yTestDefault::Accessibility - Default Theme: Login#31c198f0": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.ajaxExecutionOrderTest::Test Execution Order#668b8500": {
   "links_searched": "2026-12-23"
@@ -8206,7 +8508,15 @@
   "links_searched": "2026-12-23"
  },
  "Tests.ajaxExecutionOrderTest::Test Execution Order#cbc50062": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
+ },
+ "Tests.ckEditor5EditorHeightTest::Ensure CKEditor respects field widget row value#15d4d439": {
+  "cause": "nightwatch-sqlite-wal-lock",
+  "classification_override": "flaky",
+  "status": "triaged"
  },
  "Tests.drupalInstallModuleTest::Test drupalInstallModule#620a8c59": {
   "links_searched": "2026-12-23"
@@ -8215,100 +8525,194 @@
   "links_searched": "2026-12-23"
  },
  "Tests.expandCollapseTest::Expand/Collapse - narrow viewport#15d4d439": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-sqlite-wal-lock",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Tests.expandCollapseTest::Expand/Collapse - narrow viewport#574c48db": {
   "links_searched": "2026-12-23"
  },
  "Tests.expandCollapseTest::Expand/Collapse - narrow viewport#b766d1c2": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.expandCollapseTest::Expand/Collapse - wide viewport#15d4d439": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-sqlite-wal-lock",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Tests.expandCollapseTest::Expand/Collapse - wide viewport#574c48db": {
   "links_searched": "2026-12-23"
  },
  "Tests.expandCollapseTest::Expand/Collapse - wide viewport#634e5cfb": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.expandCollapseTest::Expand/Collapse - wide viewport#ccc9f476": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
+ },
+ "Tests.expandCollapseTest::Expand/Collapse#9f6ae31e": {
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.expandCollapseTest::Expand/Collapse#ccc9f476": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.expandCollapseTest::Expand/Collapse#ef65445f": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.expandCollapseTest::browser#0bc4a6db": {
   "links_searched": "2026-12-23"
  },
  "Tests.expandCollapseTest::browser#14cfcfe9": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.expandCollapseTest::browser#15d4d439": {
   "links_searched": "2026-12-23"
  },
  "Tests.expandCollapseTest::browser#63024253": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-sqlite-wal-lock",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Tests.expandCollapseTest::browser#634e5cfb": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.expandCollapseTest::browser#ab35505d": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.installProfileTest::Test umami profile#a43adb3a": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.installProfileTest::Test umami profile#bb17b01f": {
   "links_searched": "2026-12-23"
  },
  "Tests.jQueryUIPositionShimTest::collision: fit, collision#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::collision: fit, no collision#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::collision: flip, collision#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::collision: flip, no collision#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::collision: flipfit, collision#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::collision: flipfit, no collision#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::collision: none, collision#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::collision: none, no collision#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::multiple elements#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::my, at, of#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::of#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::offsets#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::positions#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::test position#d151adbc": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jQueryUIPositionShimTest::using#4b09a490": {
-  "links_searched": "2026-12-23"
+  "classification_override": "real",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Daily job with updated dependencies, 2026-11-13 to 17: core did not support the Symfony 8.2 beta yet (Route::__construct(), $alias). Every run failed.",
+  "status": "not-flaky"
  },
  "Tests.jsDisplace::Test Drupal.displace() JavaScript API#bb17b01f": {
   "links_searched": "2026-12-23"
@@ -8323,10 +8727,17 @@
   "links_searched": "2026-12-23"
  },
  "Tests.navigationDisplaceTest::Verify displace attribute#15d4d439": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-sqlite-wal-lock",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Tests.navigationDisplaceTest::Verify displace attribute#2683e05c": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.navigationDisplaceTest::Verify displace attribute#574c48db": {
   "links_searched": "2026-12-23"
@@ -8335,25 +8746,48 @@
   "links_searched": "2026-12-23"
  },
  "Tests.navigationDisplaceTest::browser#14cfcfe9": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.navigationDisplaceTest::browser#63024253": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-sqlite-wal-lock",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "status": "triaged"
  },
  "Tests.navigationDisplaceTest::browser#634e5cfb": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.navigationMobileFocusTrapTest::Verify focus trap only applies on mobile widths#5acc7c74": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.navigationMobileFocusTrapTest::Verify focus trap using inert attribute on mobile#3d283ce6": {
   "links_searched": "2026-12-23"
  },
  "Tests.navigationMobileFocusTrapTest::Verify focus trap using inert attribute on mobile#e2de04b6": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.navigationMobileFocusTrapTest::Verify overlay click closes sidebar and removes focus trap#667eaea2": {
-  "links_searched": "2026-12-23"
+  "cause": "nightwatch-module-filter-click",
+  "classification_override": "flaky",
+  "links_searched": "2026-12-23",
+  "notes": "2026-12-23: Open upstream issue: #3600807.",
+  "status": "reported"
  },
  "Tests.statesTest::Test form with state API#9113160a": {
   "links_searched": "2026-12-23"
