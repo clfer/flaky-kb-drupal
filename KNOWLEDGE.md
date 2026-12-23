@@ -63,7 +63,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
 Written on 2026-12-23. One session per step, in this order unless the user says otherwise. Remove a step once it is done.
 
 1. **Finish the first scan** (`flaky-scan/drupal/`, 2026-09-24 to 2026-12-22): `collect` resumes where it stopped, then `collect --all-runs`, `all`, `link --quick`, `all`, `scan-report`. Check it as `targets/drupal/GITLAB-SUPPORT.md` "Verification" says, triage, and publish the Candidates site.
-2. **`dr-01`, "Bear"** (`EntityReferenceWidgetTest::testWidget`): the test fix is ready in the local core clone, not pushed. Independent review, then the user opens the drupal.org issue and its fork. Notes: `repro/media-library-widget-tab-request/README.md`. The product bug behind it is a second issue, for the user to decide.
+2. **`dr-01`, "Bear"** (`EntityReferenceWidgetTest::testWidget`): the test fix is reviewed (GREEN, 2026-12-23) and ready in the local core clone, not pushed. The user opens the drupal.org issue and its fork; then the commit title takes the issue number and `commit-code-check.sh` is run. Notes: `repro/media-library-widget-tab-request/README.md`. The product bug behind it is a second issue, for the user to decide.
 3. **Contributed modules**, after core.
 
 Waiting on the user, no hurry:
