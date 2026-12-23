@@ -62,8 +62,8 @@ What `PROTOCOL.md` leaves to the analysis repository.
 ## Next steps
 Written on 2026-12-23. One session per step, in this order unless the user says otherwise. Remove a step once it is done.
 
-1. **Second failure of the media library test** (`EntityReferenceWidgetTest::testWidget`, line 370, "false is true"): 137 failed jobs, not covered by `dr-01`. Then the other entries of `flaky-scan/drupal/SCAN-2026-12-23.md`, "Strongest entries without a cause".
-2. **`dr-01`, "Bear"** (`EntityReferenceWidgetTest::testWidget`): the test fix is reviewed (GREEN, 2026-12-23) and ready in the local core clone, not pushed. The user opens the drupal.org issue and its fork; then the commit title takes the issue number and `commit-code-check.sh` is run. Notes: `repro/media-library-widget-tab-request/README.md`. The product bug behind it is a second issue, for the user to decide.
+1. **Second failure of the media library test** (`EntityReferenceWidgetTest::testWidget`, line 370, "false is true"): about 140 failed jobs, not covered by `dr-01`. Then the other entries of `flaky-scan/drupal/SCAN-2026-12-23.md`, "Strongest entries without a cause".
+2. **`dr-01`, "Bear"** (`EntityReferenceWidgetTest::testWidget`): the test fix is reviewed (GREEN, 2026-12-23) and ready in the local core clone, not pushed. The user opens the drupal.org issue and its fork; then the commit title takes the issue number. `commit-code-check.sh` passes. Notes: `repro/media-library-widget-tab-request/README.md`. The product bug behind it is a second issue, for the user to decide.
 3. **Contributed modules**, after core.
 
 Waiting on the user, no hurry:

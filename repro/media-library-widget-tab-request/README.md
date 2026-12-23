@@ -1,7 +1,7 @@
 # dr-01: EntityReferenceWidgetTest::testWidget
 
 - Board record: `dr-01` · entry id: `Drupal\Tests\media_library\FunctionalJavascript\EntityReferenceWidgetTest::testWidget#a3ec60e0`, and the same test through its subclass `WorkspacesMediaLibraryIntegrationTest` · repository: `project/drupal` · base branch: `main`
-- CI failures: `The text "Bear" appears in the text of this page, but it should not.` at line 250, 241 jobs on 116 merge requests and branches, 68 of them passed on a retry (2026-09-24 to 12-22), of which 179 jobs on `main`, `12.0.x` and their merge requests, e.g. pipelines 1118745 (`!17049`), 1118699 (`!17483`), 1116749 (`12.0.x`).
+- CI failures: `The text "Bear" appears in the text of this page, but it should not.` at line 250, 183 jobs at this line on 106 merge requests and branches, 63 of them passed on a retry (2026-09-24 to 12-22; one job of a broken change left out), and 62 more at another line, nearly all on older branches, e.g. pipelines 1118745 (`!17049`), 1118699 (`!17483`), 1116749 (`12.0.x`).
 
 ## Intent
 The media library's name filter must update the list in the modal: with "Dog" typed, "Bear" leaves the page. Read in the test body and in #3613225, whose request counter is kept.
@@ -31,11 +31,11 @@ State read just before the click, with the delay: two registered views, only the
 ## Fix and verification
 `fix.patch`, local branch `fix-media-library-widget-tab-request` of the core clone: wait for request 5 before closing the modal, with the test's own counter. No assertion removed or weakened. Checked on 2026-12-23: the whole class (6 tests, 1 skipped by core), the subclass's `testWidget`, phpcs and phpstan.
 
-Independent review on 2026-12-23: **GREEN**. The reviewer reproduced the CI failure with a late response, broke the filter in two ways (server ignoring it, response not applied) and the fixed test failed on "Bear" both times; all of `media_library` and `WorkspacesMediaLibraryIntegrationTest` pass. cspell, run apart with core's settings: no issue. Not done: the whole `commit-code-check.sh`, repeated runs without the delay, a run on Drupal's CI. The commit title needs the issue number.
+Independent review on 2026-12-23: **GREEN**. The reviewer reproduced the CI failure with a late response, broke the filter in two ways (server ignoring it, response not applied) and the fixed test failed on "Bear" both times; all of `media_library` and `WorkspacesMediaLibraryIntegrationTest` pass. cspell, run apart with core's settings: no issue. The whole `commit-code-check.sh` passes, cspell included. Not done: repeated runs without the delay, a run on Drupal's CI. The commit title needs the issue number.
 
 On `11.5.x` and `11.x`, #3613225 is missing: its backport comes first.
 
-The same test also fails at line 370, "Failed asserting that false is true" (137 jobs): the open button is not yet disabled after the insertion. Another cause, not covered by this fix.
+The same test also fails at line 370, "Failed asserting that false is true" (121 jobs, and 19 at line 367 on older branches): the open button is not yet disabled after the insertion. Another cause, not covered by this fix.
 
 ## Links
 - Pattern row: `targets/drupal/PATTERNS.md`
