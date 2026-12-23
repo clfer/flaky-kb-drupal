@@ -53,14 +53,14 @@ git push drupal-$ISSUE HEAD:refs/heads/$ISSUE-random-test-failure
 - The issue page shows the same remote and commands under "Show commands".
 - Once merged: `git worktree remove ../drupal-mr-$ISSUE && git remote remove drupal-$ISSUE`, from the core clone.
 
-### 4. Merge request (user)
+### 4. Merge request (user, or session on the user's go)
 1. Issue page, "Manage forks, branches, merge requests, and access", then "Create MR" next to the branch.
 2. Check: from `issue/drupal-1234567`, branch `1234567-random-test-failure`, into `project/drupal`, branch `main`.
 3. Title: the commit title. Description: keep `Closes #1234567`, add the AI disclosure. Leave the other options as they are.
 
 Accepted examples have little more than `Closes #…` there: the explanation goes in an issue comment (step 6).
 
-### 5. CI (user, or session for reading)
+### 5. CI (session for reading; repeat job: user, or session on the user's go)
 1. The pipeline starts by itself, in the fork's project. If an unrelated test fails, retry its job.
 2. **Repeat Class Test**: in the merge request's pipeline, stage "Additional tests". Click the job's name, not its play button, and add the variable `REPEAT_TEST_CLASS` with the full class name, for example `Drupal\Tests\media_library\FunctionalJavascript\EntityReferenceWidgetTest`. `REPEAT_COUNT` is 100 by default; keep it. In #3191559, runs above about 150 crashed the runner.
 3. "Test-only changes" is of no use here: it needs a product change next to the test.
@@ -84,7 +84,7 @@ Accepted examples have little more than `Closes #…` there: the explanation goe
 | 4 Merge request | `glab mr create`, below |
 | 5 CI | read with `drupalorg mr:status` and `mr:logs`; start the repeat job with `glab api`, below |
 
-The token policy allows a single action that the user could do in the browser. `KNOWLEDGE.md` "Token use" limits sessions to reading: the two commands below need the user's yes. Neither has been tried here.
+The token policy allows a single action that the user could do in the browser. A session may run the two commands below, on the user's go each time (`KNOWLEDGE.md` "Token use"). Neither has been tried here.
 
 ```bash
 glab mr create --repo project/drupal --head issue/drupal-$ISSUE --source-branch $ISSUE-random-test-failure --target-branch main --title "<commit title>" --description-file <file written by the user>
