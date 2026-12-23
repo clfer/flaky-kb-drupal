@@ -8488,7 +8488,7 @@
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, independent review GREEN, not pushed; repro/nightwatch-sqlite-lock/README.md",
   "status": "fix-proposed"
  },
  "Tests.a11yTest::Accessibility - Navigation Module - Default Admin page#15d4d439": {
@@ -8496,7 +8496,7 @@
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, independent review GREEN, not pushed; repro/nightwatch-sqlite-lock/README.md",
   "status": "fix-proposed"
  },
  "Tests.a11yTest::Accessibility - Navigation Module - Default Admin page#e7c52467": {
@@ -8605,7 +8605,7 @@
   "board": "dr-03",
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
-  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, independent review GREEN, not pushed; repro/nightwatch-sqlite-lock/README.md",
   "status": "fix-proposed"
  },
  "Tests.drupalInstallModuleTest::Test drupalInstallModule#620a8c59": {
@@ -8619,7 +8619,7 @@
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, independent review GREEN, not pushed; repro/nightwatch-sqlite-lock/README.md",
   "status": "fix-proposed"
  },
  "Tests.expandCollapseTest::Expand/Collapse - narrow viewport#574c48db": {
@@ -8637,7 +8637,7 @@
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, independent review GREEN, not pushed; repro/nightwatch-sqlite-lock/README.md",
   "status": "fix-proposed"
  },
  "Tests.expandCollapseTest::Expand/Collapse - wide viewport#574c48db": {
@@ -8695,7 +8695,7 @@
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, independent review GREEN, not pushed; repro/nightwatch-sqlite-lock/README.md",
   "status": "fix-proposed"
  },
  "Tests.expandCollapseTest::browser#634e5cfb": {
@@ -8827,7 +8827,7 @@
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, independent review GREEN, not pushed; repro/nightwatch-sqlite-lock/README.md",
   "status": "fix-proposed"
  },
  "Tests.navigationDisplaceTest::Verify displace attribute#2683e05c": {
@@ -8855,7 +8855,7 @@
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, independent review GREEN, not pushed; repro/nightwatch-sqlite-lock/README.md",
   "status": "fix-proposed"
  },
  "Tests.navigationDisplaceTest::browser#634e5cfb": {

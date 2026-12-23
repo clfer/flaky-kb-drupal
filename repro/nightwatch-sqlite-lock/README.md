@@ -58,7 +58,28 @@ Without injection, Nightwatch does not fail on the laptop: the browser sessions 
 
 There is no regression test: it would have to win a race.
 
-**Not done:** a run on Drupal's CI; independent review. The commit title needs the issue number.
+Independent review on 2026-12-23: **GREEN** on `c461ae622ed`, by a separate session.
+- Injected: without the fix, 3 of 3 rounds of `race.sh` lock and 2 of 3 Nightwatch runs fail; with it, no lock in 3 rounds and 3 runs. One of these 3 runs failed in `expandCollapseTest` after a good install, with the click error of `dr-04`.
+- Mutations: a broken installer and a broken displace attribute each fail `navigationDisplaceTest`. An unwritable directory and a corrupt database file still fail the install.
+- `TestSiteApplicationTest` (SQLite and MariaDB), `InstallTest` and `commit-code-check.sh` pass. The full Nightwatch suite was not run again.
+- Older gap, not fixed here: parallel installs can also collide when they create `sites/simpletest` (`TestSiteInstallCommand.php:206`). The CI creates it first.
+
+**Not done:** a run on Drupal's CI. The commit title needs the issue number.
+
+## Draft for the drupal.org issue
+To rewrite in the user's own words (`targets/drupal/CHECKLIST.md`, "AI"). Steps: `targets/drupal/CONTRIBUTING.md`. Title: `[random test failure] Nightwatch tests on SQLite: database is locked`. Component: `sqlite db driver`, as #3055983. Related: #3055983.
+
+> Nightwatch tests on SQLite fail at random with "SQLSTATE[HY000]: General error: 5 database is locked", while `test-site.php install` runs. Examples: https://git.drupalcode.org/project/drupal/-/jobs/12861723 and https://git.drupalcode.org/project/drupal/-/jobs/14848394. I found 462 failed jobs between 1 October and 22 December 2026, most of them since mid-October, on `main` and `12.0.x` above all.
+>
+> The three Nightwatch workers install their sites at the same time in one SQLite file that does not exist yet. The driver runs `PRAGMA journal_mode=WAL` when it opens the file. On a new file, SQLite refuses at once if another process holds it. PHPUnit jobs are safe, because `run-tests.sh` opens the database once before it starts its processes.
+>
+> To reproduce, run `test-site.php install` three times in parallel on a new SQLite file: 12 of 14 tries failed.
+>
+> Proposed fix: `test-site.php install` first opens the SQLite file under a lock, one process at a time. The installs stay parallel and the driver does not change. With the fix, 0 of 14 tries failed.
+>
+> I do not know for sure why it became frequent in October. The PHP 8.5 CI image got an opcache file cache for the command line on 11 October, which may bring the installs closer together.
+>
+> Generated with the help of an LLM.
 
 ## Links
 - Pattern row: `targets/drupal/PATTERNS.md`
