@@ -1,5 +1,11 @@
 # GitLab support for the flaky-kb scanner and board
 
+**Built on 2026-12-23** (method commits `7e63d75c` and `cad1a4d3`). `flaky-scan/README.md` "GitLab" describes the result and wins over this plan. What changed on the way:
+- The setting is `scan.json` `gitlab`, not `source`: GitHub analyses already hold a text under `source`.
+- A pipeline's `updated_at` is kept in `runs.jsonl`, not in `allruns.jsonl`: it says when the row was read.
+- `resolve` does nothing on GitLab, with or without `--jobs`.
+- `parser.report_max_failures` was added: three broken merge requests filled most of `failures.jsonl`.
+
 ## Context
 Drupal core's code and CI are on its own GitLab (`git.drupalcode.org`). `flaky_scan.py` and the board read GitHub only, so the Drupal analysis cannot scan. Approved by the user on 2026-12-23. The code goes in the method repository (`clfer/flaky-kb`); when: `KNOWLEDGE.md` "Next steps". GitHub analyses must give exactly the same results as before.
 

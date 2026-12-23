@@ -1,0 +1,8 @@
+diff --git a/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php b/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php
+index 06c25b6872e..f62e64585cc 100644
+--- a/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php
++++ b/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php
+@@ -225,2 +225,3 @@ public function testWidget(): void {
+     // Assert the links can be triggered by via the space bar.
++    $this->getSession()->executeScript("const send = XMLHttpRequest.prototype.send; XMLHttpRequest.prototype.send = function (...x) { XMLHttpRequest.prototype.send = send; setTimeout(() => send.apply(this, x), 340); };");
+     $assert_session->elementExists('named', ['link', 'Type Three'])->keyPress(32);

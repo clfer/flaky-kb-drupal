@@ -1,0 +1,29 @@
+From 96abdd902d9b175f18d2baed2ef98827cc77e581 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Cl=C3=A9ment=20FERRIER?=
+ <57364-cferrier@users.noreply.drupalcode.org>
+Date: Wed, 23 Dec 2026 11:20:33 +0100
+Subject: [PATCH] fix: [random test failure]
+ EntityReferenceWidgetTest::testWidget
+
+---
+ .../src/FunctionalJavascript/EntityReferenceWidgetTest.php    | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php b/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php
+index 06c25b6872e..cb16f93c359 100644
+--- a/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php
++++ b/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php
+@@ -225,6 +225,10 @@ public function testWidget(): void {
+     // Assert the links can be triggered by via the space bar.
+     $assert_session->elementExists('named', ['link', 'Type Three'])->keyPress(32);
+     $this->assertAnnounceContains('Showing Type Three media.');
++    // The announcement does not wait for the response. If the response arrives
++    // after the modal is closed, the exposed filters of the next modal no
++    // longer update its view.
++    $assert_session->assertExpectedAjaxRequest(5);
+     $assert_session->elementExists('css', '.ui-dialog-titlebar-close')->click();
+ 
+     // Assert media is only visible on the tab for the related media type.
+-- 
+2.43.0
+

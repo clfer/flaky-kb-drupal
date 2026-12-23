@@ -101,7 +101,7 @@ For a scan: treat a Nightwatch job on `11.x` or `11.5.x` that fails on every att
 - Fixed once: #3613225 (`b2307c25`, 2026-08-06) replaced two waits by `assertExpectedAjaxRequest(9)` and `(10)`. It is on `main` and `12.0.x`, not on `11.5.x`.
 - Still failing on code that has the fix: merge request pipelines 1118745 and 1118699 (base `2fd326b2` on `main`; neither change touches `media_library` or JavaScript) and `12.0.x` pipelines 1116749 and 1111206. A comment of 2026-09-16 on the issue says it still appears often.
 - On `11.5.x` the failures may only be the missing backport: treat them apart.
-- Mechanism on `main`: unknown. The request counter passes while "Bear" is still displayed; whether the count is reached by an earlier request is the first thing to check. The other uncounted requests are left to #3569225, still open.
+- Mechanism on `main` and fix: `repro/media-library-widget-tab-request/README.md` (2026-12-23).
 
 ### Verdict
 Worth a full scan: retries of the same commit name the failed test in almost every case, without a token. The scan must read green merge request pipelines and child pipelines too, and keep retried jobs.

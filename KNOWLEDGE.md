@@ -4,7 +4,7 @@ What this analysis knows about the flaky tests of Drupal: core first (`project/d
 
 This repository (`clfer/flaky-kb-drupal`, branch `main`) is public. It holds this analysis and the method, taken from `clfer/flaky-kb` with `git merge` (key **Method**) and never edited here. Its sibling `clfer/flaky-kb-clfer` holds the analysis of repositories hosted on GitHub.
 
-**State (2026-12-23): exploration done, no scan yet.** Drupal's code, CI and merge requests are on its own GitLab, `git.drupalcode.org`; the method's scanner and board assume GitHub and cannot scan it yet; the plan to add it is approved (`targets/drupal/GITLAB-SUPPORT.md`), not built. No scan directory, no board. Findings: `targets/drupal/README.md`. What to do next: "Next steps" below.
+**State (2026-12-23): the method reads GitLab, the first scan of 90 days is running.** Drupal's code, CI and merge requests are on its own GitLab, `git.drupalcode.org`; how the scanner reads it: `flaky-scan/README.md`, "GitLab". Findings of the exploration: `targets/drupal/README.md`. What to do next: "Next steps" below.
 
 **To start a session:** read `PROTOCOL.md`, `LOCAL.md`, this file, then `targets/drupal/`. Where `targets/drupal/CHECKLIST.md` and the method differ, the checklist wins.
 
@@ -32,10 +32,10 @@ What `PROTOCOL.md` leaves to the analysis repository.
 ### Stacks
 | `<stack>` | Upstream | Base | Fork | Board ids | Scan directories (`flaky-scan/`) |
 |---|---|---|---|---|---|
-| `drupal` | `project/drupal` on `git.drupalcode.org` (project id 59858) | `main` | one shared fork per issue, `issue/drupal-<issue number>` | `dr-NN` | none yet |
+| `drupal` | `project/drupal` on `git.drupalcode.org` (project id 59858) | `main` | one shared fork per issue, `issue/drupal-<issue number>` | `dr-NN` | `drupal/` (core and its issue forks) |
 
 ### Settings
-- **Board:** not created yet. The method's board page carries the title of another analysis's board and links to GitHub only: never write Drupal records to that board. It comes with the GitLab support of the method.
+- **Board:** "Drupal flaky-test fixes", private. Records carry `host: git.drupalcode.org`. Never write Drupal records to the board of another analysis.
 - **Fork account and defaults:** no personal fork: Drupal gives one fork per issue, shared by its contributors, created from the issue page. The method's `<repo>-fork` rule does not apply. Local clone of core: `../drupal`.
 - **Method** (`METHOD-PATHS` header): `https://github.com/clfer/flaky-kb`, remote `method`, push URL `DISABLED`. Take it with `git fetch method && git merge method/main`, then `python3 flaky-scan/flaky_scan.py selftest`, then `git push origin main` at once. This repository started on 2026-12-23 as a clone of the method at `29c9d83c`.
 - **Analysis checkout (`<kb>`):** `flaky-kb-drupal`, next to the core clone, so `../flaky-kb-drupal` from there.
@@ -51,7 +51,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
 - **Test runner:** DDEV in the core clone, never the host PHP: `targets/drupal/README.md`, "Local test runs".
 - **Review worktree:** to be set with the test runner.
 - **Pre-fix gate:** none beyond the failure-count gate. Upstream needs an issue before a merge request.
-- **Handovers:** no board yet, so none; state is in this file and `targets/drupal/README.md`.
+- **Handovers:** on the board.
 - **Bots to ignore:** to be set.
 - **Candidates page:** none yet.
 - **Examples of PROTOCOL.md rules:** none yet.
@@ -60,11 +60,9 @@ What `PROTOCOL.md` leaves to the analysis repository.
 ## Next steps
 Written on 2026-12-23. One session per step, in this order unless the user says otherwise. Remove a step once it is done.
 
-1. **Build the scanner's GitLab support** in a clone of `clfer/flaky-kb`, never here: `targets/drupal/GITLAB-SUPPORT.md`, parts 1 to 4.
-2. **Site, board and docs:** part 5 of the same plan. Then take the method here (`git merge method/main`) and create the private Drupal board.
-3. **Scan 90 days of core**, triage, and publish the Candidates site.
-4. **First fix: "Bear"** (`EntityReferenceWidgetTest::testWidget`). Can start before step 1 if the user prefers: the evidence is in `targets/drupal/README.md`, and the test runs locally. Begin with the request counter: does `assertExpectedAjaxRequest(9)` pass on an earlier request? Look at #3569225 first, and work on a new or reopened issue, never on someone else's merge request.
-5. **Contributed modules**, after core.
+1. **Finish the first scan** (`flaky-scan/drupal/`, 2026-09-24 to 2026-12-22): `collect` resumes where it stopped, then `collect --all-runs`, `all`, `link --quick`, `all`, `scan-report`. Check it as `targets/drupal/GITLAB-SUPPORT.md` "Verification" says, triage, and publish the Candidates site.
+2. **`dr-01`, "Bear"** (`EntityReferenceWidgetTest::testWidget`): the test fix is ready in the local core clone, not pushed. Independent review, then the user opens the drupal.org issue and its fork. Notes: `repro/media-library-widget-tab-request/README.md`. The product bug behind it is a second issue, for the user to decide.
+3. **Contributed modules**, after core.
 
 Waiting on the user, no hurry:
 - Report the Nightwatch breakage of the PHP 8.3 jobs (Node 20 with `jsdom` 31, since #3625623), after one more search and in their own words (`targets/drupal/CHECKLIST.md`, "AI").
