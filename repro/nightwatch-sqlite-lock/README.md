@@ -66,7 +66,9 @@ Independent review on 2026-12-23: **GREEN** on `c461ae622ed`, by a separate sess
 
 Issue: [#3649267](https://www.drupal.org/node/3649267), opened by the user on 2026-12-23. Pushed the same day to its fork, branch `3649267-random-test-failure`, commit `ff6df853439`: same change as the reviewed commit, rebased on `main`, with the issue number in the title.
 
-**Not done:** the merge request, a run on Drupal's CI.
+Merge request: [18429](https://git.drupalcode.org/project/drupal/-/merge_requests/18429), opened by the user on 2026-12-23. In a merge request, the default Nightwatch job does not use SQLite: the proof is in the jobs "SQLite: [8.5-ubuntu, sqlite-3]" and "SQLite: [8.6-ubuntu, sqlite-3]", started by hand.
+
+**Not done:** a finished run of these jobs.
 
 ## Draft for the drupal.org issue
 Used for #3649267, reworded by the user (`targets/drupal/CHECKLIST.md`, "AI"). Steps: `targets/drupal/CONTRIBUTING.md`. Title: `[random test failure] Nightwatch tests on SQLite: database is locked`. Component: `sqlite db driver`, as #3055983. Related: #3055983.
