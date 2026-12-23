@@ -73,6 +73,27 @@ Accepted examples have little more than `Closes #…` there: the explanation goe
 5. **Patch (to be ported)**: a branch needs its own merge request. Same fork, new branch from `origin/11.x` for instance, same steps from 3.
 6. On **Fixed**: open "Contribution record" on the issue and say on whose behalf the work was done (own time, employer or customer). The maintainers give the credit. The issue closes by itself after two weeks.
 
+## What the command-line tools can do
+`glab` (signed in) and `drupalorg` ([drupalorg-cli](https://github.com/mglaman/drupalorg-cli) 0.17.0) are on the laptop. `drupalorg` creates issues and forks for projects whose issues are on GitLab; core's are still on drupal.org, whose issue API was only seen to read.
+
+| Step | For core |
+|---|---|
+| 1 Issue, 2 fork and push access, 6 comments and status | browser only. Try `drupalorg issue:create` and `issue:fork` again if core moves to GitLab |
+| Check of the fork | `drupalorg issue:get-fork 1234567` |
+| 3 Push | `git`, over SSH |
+| 4 Merge request | `glab mr create`, below |
+| 5 CI | read with `drupalorg mr:status` and `mr:logs`; start the repeat job with `glab api`, below |
+
+The token policy allows a single action that the user could do in the browser. `KNOWLEDGE.md` "Token use" limits sessions to reading: the two commands below need the user's yes. Neither has been tried here.
+
+```bash
+glab mr create --repo project/drupal --head issue/drupal-$ISSUE --source-branch $ISSUE-random-test-failure --target-branch main --title "<commit title>" --description-file <file written by the user>
+```
+
+```bash
+echo '{"job_variables_attributes":[{"key":"REPEAT_TEST_CLASS","value":"Drupal\\Tests\\<module>\\FunctionalJavascript\\<Class>"}]}' | GITLAB_HOST=git.drupalcode.org glab api -X POST "projects/issue%2Fdrupal-$ISSUE/jobs/<job id>/play" -H "Content-Type: application/json" --input -
+```
+
 ## What accepted fixes looked like
 | Issue | Proof given | Time to commit | Of interest |
 |---|---|---|---|
