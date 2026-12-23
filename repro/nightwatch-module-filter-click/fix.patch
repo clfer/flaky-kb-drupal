@@ -1,0 +1,35 @@
+diff --git a/core/tests/Drupal/Nightwatch/Commands/drupalInstallModule.js b/core/tests/Drupal/Nightwatch/Commands/drupalInstallModule.js
+index a5c8734da16..b819a4e8348 100644
+--- a/core/tests/Drupal/Nightwatch/Commands/drupalInstallModule.js
++++ b/core/tests/Drupal/Nightwatch/Commands/drupalInstallModule.js
+@@ -16,16 +16,21 @@ exports.command = function drupalInstallModule(modules, force, callback) {
+   this.drupalLoginAsAdmin(() => {
+     this.drupalRelativeURL('/admin/modules');
+     modules.forEach((module) => {
+-      // Filter module list to ensure that collapsable <details> elements are expanded.
+-      this.updateValue(
+-        'form.system-modules [data-drupal-selector="edit-text"]',
+-        module,
+-      )
+-        .waitForElementVisible(
+-          `form.system-modules [name="modules[${module}][enable]"]`,
+-          10000,
++      const checkbox = `form.system-modules [name="modules[${module}][enable]"]`;
++      // Open the package's <details> element directly. The module filter would
++      // open it too, but it runs after a delay and moves the list, possibly
++      // while the checkbox is being clicked.
++      this.waitForElementPresent(checkbox, 10000)
++        .execute(
++          // eslint-disable-next-line func-names, prefer-arrow-callback
++          function (selector) {
++            document.querySelector(selector).closest('details').open = true;
++          },
++          [checkbox],
+         )
+-        .click(`form.system-modules [name="modules[${module}][enable]"]`);
++        .waitForElementVisible(checkbox, 10000)
++        .click(checkbox)
++        .waitForElementPresent(`${checkbox}:checked`, 10000);
+     });
+     this.submitForm('form.system-modules');
+     if (force) {

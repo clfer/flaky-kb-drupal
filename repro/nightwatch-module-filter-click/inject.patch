@@ -1,0 +1,23 @@
+diff --git a/core/modules/system/js/system.modules.js b/core/modules/system/js/system.modules.js
+index 5fd897d8a2e..71a37906b1f 100644
+--- a/core/modules/system/js/system.modules.js
++++ b/core/modules/system/js/system.modules.js
+@@ -103,7 +103,17 @@
+         $details = $rowsAndDetails.filter('.package-listing');
+ 
+         $(input).on({
+-          input: debounce(filterModuleList, 200),
++          input: (e) => {
++            // Injected repro: the timer fires as the pointer arrives.
++            clearTimeout(window.pendingFilter);
++            const run = () => {
++              clearTimeout(window.pendingFilter);
++              document.removeEventListener('mousemove', run, true);
++              filterModuleList(e);
++            };
++            window.pendingFilter = setTimeout(run, 2000);
++            document.addEventListener('mousemove', run, true);
++          },
+           keydown: preventEnterKey,
+         });
+       }
