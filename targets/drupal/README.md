@@ -41,6 +41,8 @@ Pipelines updated from 2026-09-23 to 2026-12-22 (`x-total` of `API/pipelines?sou
 ## Local test runs
 DDEV 1.25.6 in the core clone (`../drupal` from this repository), PHP 8.5, MariaDB 11.8, Selenium add-on. `ddev start` first, `ddev stop` after; one suite at a time for reliable timings. Checked on 2026-12-23:
 
+The site answers on ports 8080 and 8443, since port 80 is taken on the laptop. If Composer times out while installing core's packages, retry with fewer parallel downloads.
+
 | Suite | Command | Result |
 |---|---|---|
 | Kernel | `ddev exec 'SIMPLETEST_DB=sqlite://localhost//dev/shm/kernel.sqlite vendor/bin/phpunit -c core/phpunit.xml.dist core/modules/media_library/tests/src/Kernel/MediaLibraryStateTest.php'` | 29 passed, 1 min 30 s |
