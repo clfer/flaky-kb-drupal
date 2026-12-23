@@ -49,13 +49,35 @@ Runs of 2026-12-23, one each unless said:
 - Mutations, all caught: a wrong constraint (`~1.0`) in the generator; a wrong `generator` value in the generated theme; `masterminds/html5` set to `^1.0` in a component. Packagist still offers a 1.x, so the old test would probably miss the last one (not run).
 - Cost: about 1.5 s more per theme test than with a filled cache; none measured for the tagged-release class; about 7 s for the isolated test (24 commands of 0.3 s, estimated), against 18 downloads.
 - `--no-install` was tried for the release command and fails: the generator needs the installed `drupal/core`.
-- `commit-code-check.sh` passes. Not done: a run on Drupal's CI, repeated runs.
+- `commit-code-check.sh` passes.
+
+Independent review on 2026-12-23: **GREEN** on `4504c63397c`, by a separate session. It reproduced the CI failures on the base, and the three classes passed once fixed. It repeated the three mutations and added one: a dev-only class used in the theme generator fails the theme test, so `--no-dev` still removes the dev packages. `DrScriptTest` passes too.
+- Gap that the base already has, not fixed here: `ComponentsTaggedReleaseTest` passes when the generator writes no `drupal/core-*` requirement at all, because it compares only those present (one case run).
+
+Not done: a run on Drupal's CI, repeated runs, the rest of the Build tests. The commit title needs the issue number.
 
 **What it does not solve.** Of the 187 affected jobs, 149 also fail in the merge plugin test. With the three classes fixed, 38 jobs have no other GitHub failure (18 with two).
 
 ## Open: the merge plugin test and the CI
 - **`testUnpackWithComposerMergePlugin`: no test fix kept.** The real plugin is its purpose, and core does not ship it. A stub would lose the intent; a new dev dependency of core is the maintainers' choice. It also uses its own empty Composer cache, so a cache filled by the CI does not help it unless the test reads that cache.
 - **The CI part:** `ci-request.md`.
+
+## Draft for the drupal.org issue
+To rewrite in the user's own words (`targets/drupal/CHECKLIST.md`, "AI"). Steps: `targets/drupal/CONTRIBUTING.md`. Component: `composer`, as #3612939. Related: #3612939, #3612952, #3631331.
+
+> `ComponentsIsolatedBuildTest`, `ComponentsTaggedReleaseTest` and `GenerateThemeTest` fail at random when GitHub refuses a Composer download or does not answer. Examples: https://git.drupalcode.org/issue/drupal-3542341/-/jobs/14917312 and https://git.drupalcode.org/issue/drupal-1255092/-/jobs/14917149. I found 187 failed Build jobs between 24 September and 22 December 2026; 107 passed on a retry.
+>
+> #3612939 and #3612952 stopped copying `vendor`, so two of these tests now download every package. The third always did. I do not know why GitHub refuses.
+>
+> To reproduce, make github.com unreachable and empty the Composer cache.
+>
+> Proposed fix: copy `vendor` again in two tests. In the third, install the third-party packages from core's `vendor`. That test then no longer checks that newer releases install. `GenerateThemeTest` also checks its `composer install`. With GitHub blocked, the changed tests pass.
+>
+> `UnpackRecipeTest::testUnpackWithComposerMergePlugin` fails for the same reason in 149 of these jobs. It needs a plugin that core does not ship, so it is not fixed here.
+>
+> Generated with the help of an LLM.
+
+Merge request description: `Closes #<issue>`, then the AI disclosure in the user's words.
 
 ## Links
 - Pattern row: `targets/drupal/PATTERNS.md`
