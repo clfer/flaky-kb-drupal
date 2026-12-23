@@ -52,6 +52,10 @@ The site answers on ports 8080 and 8443, since port 80 is taken on the laptop. I
 |---|---|---|
 | Kernel | `ddev exec 'SIMPLETEST_DB=sqlite://localhost//dev/shm/kernel.sqlite vendor/bin/phpunit -c core/phpunit.xml.dist core/modules/media_library/tests/src/Kernel/MediaLibraryStateTest.php'` | 29 passed, 1 min 30 s |
 | Functional JavaScript | `ddev exec vendor/bin/phpunit -c core/phpunit.xml.dist core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php` | 5 passed, 1 skipped by core (#3569225), 1 min 44 s |
+| Nightwatch (one file or more) | `ddev exec "cd core && export DRUPAL_NIGHTWATCH_SEARCH_DIRECTORY= DRUPAL_TEST_WEBDRIVER_CHROME_ARGS='--disable-dev-shm-usage --disable-gpu --headless --dns-prefetch-disable'; yarn test:nightwatch modules/navigation/tests/src/Nightwatch/Tests/expandCollapseTest.js"`, after `cp core/.env.example core/.env` and `ddev exec 'cd core && yarn install'` | about 35 s a file |
+
+- Nightwatch: these are CI's Chrome arguments. The add-on's own add `--window-size=1920,1080`, and the navigation tests that change the width then fail. `defaultAdminDrupalMessageTest` fails locally in `drupalEnableTheme`, on `main` too.
+- `commit-code-check.sh` in a worktree: the container does not see the clone's `.git`, and the script answers "There are no files to check" with exit code 0. Mount it: a `.ddev/docker-compose.gitdir.yaml` with the volume `<clone>/.git:<clone>/.git:ro` for the service `web`, same path on both sides. Read the output, not the exit code.
 
 ## Random failures in core
 - Issue title `[random test failure] Class::method`, tag "Random test failure", parent #2829040. Rules: `CHECKLIST.md`.

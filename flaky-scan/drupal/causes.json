@@ -93,13 +93,13 @@
   "actionable_by": "",
   "actionable_on": "",
   "actionable_why": "",
-  "board": "",
+  "board": "dr-04",
   "evidence": [
-   "Screenshot of job 14871400: \"Module BigPipe bypass JS has been installed\" when big_pipe was asked for; job 14811766: the module page reloaded with nothing installed",
-   "Code: core/tests/Drupal/Nightwatch/Commands/drupalInstallModule.js; core/modules/system/js/system.modules.js (debounce(filterModuleList, 200))",
-   "Still failing after #3413665 (2026-12-01), which kept the same steps. Open upstream issue: #3600807 (needs work). navigationMobileFocusTrapTest without its toolbar: same cause inferred, its before() hook is not in the reports"
+   "Reproduced locally with nothing injected (2026-12-23): \"Module BigPipe bypass JS has been installed\" when big_pipe was asked for, the screen of job 14871400",
+   "Deterministic repro, fix and test of merge request 17644 (#3600807): repro/nightwatch-module-filter-click/README.md",
+   "navigationMobileFocusTrapTest: the log of job 14823776 shows its before() hook failing in drupalInstallModule; its other jobs are inferred"
   ],
-  "fix_idea": "Wait until the filter has run (a row that does not match is hidden) before the click, then assert that the checkbox is selected before submitting",
+  "fix_idea": "Done locally: open the package's <details> without the filter, check that the checkbox is selected before submitting",
   "mechanism": "The command types the module name, then clicks its checkbox as soon as it is visible, which it already is before the filter runs (200 ms debounce); the list then moves under the click: another module, or none, is checked, and the test waits for a module that is never installed",
   "ticket": "",
   "title": "Nightwatch drupalInstallModule: click on a row the module filter is moving"
