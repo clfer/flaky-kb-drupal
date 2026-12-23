@@ -21,12 +21,13 @@
   "actionable_why": "",
   "board": "dr-05",
   "evidence": [
-   "170 failed jobs of ComponentsIsolatedBuildTest, ComponentsTaggedReleaseTest and UnpackRecipeTest: download refused or timed out. A few others got HTTP 503 or 504 from GitHub or packages.drupal.org",
-   "GenerateThemeTest: 83 failed jobs, another Composer command failed in the same job in all 83, naming GitHub in 81",
-   "No upstream issue found for these tests; #3150040 reports the same dependency for the scaffold tests, #3508109 suspects it for package_manager"
+   "168 failed Build jobs with a refusal (114) or a timeout (86) from 2026-09-24 to 2026-12-22",
+   "11.4.x still copies vendor/: no failed GitHub download of the two tests in its 13 affected jobs; main: 104 and 76 of 120",
+   "No report shows an exhausted hourly quota; the 9 jobs whose Composer prints details rule it out for themselves. codeload.github.com answered 429 in some jobs",
+   "Reproduced with a local stub that refuses; #3631331 reports the same refusals for the lint jobs, and that a token does not reach issue forks"
   ],
-  "fix_idea": "CI: a GitHub token or a Composer cache for the Build job (infrastructure team). Tests: local path repositories instead of downloads where the package does not matter, and assertCommandSuccessful() after the composer install of GenerateThemeTest::setUp()",
-  "mechanism": "The tests run composer install, update or require for real; Composer downloads the archives from api.github.com without a token: refused (\"Could not authenticate against github.com\", likely the anonymous rate limit of a shared address), connection timeout or HTTP 504. GenerateThemeTest::setUp() does not check its composer install, so it fails later on a missing vendor/autoload_runtime.php",
+  "fix_idea": "Two tests: copy vendor/ again (fix ready locally, dr-05). ComponentsIsolatedBuildTest: packages from core's vendor/, the user decides. Merge plugin test: no test fix. CI: a filled Composer cache for the Build job. Details: repro/build-tests-github",
+  "mechanism": "Composer downloads archives from api.github.com with an empty cache and no token; GitHub refuses (401 or 403, reason not shown) or does not answer within 10 s. ComponentsTaggedReleaseTest and GenerateThemeTest download only since #3612939 and #3612952 (July 2026), which stopped copying vendor/. GenerateThemeTest::setUp() did not check its composer install, so it failed later on a missing vendor/autoload_runtime.php",
   "ticket": "",
   "title": "Build tests: Composer downloads from GitHub fail"
  },

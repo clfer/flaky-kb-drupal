@@ -1,15 +1,19 @@
 {
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testContribStarterkitDevSnapshot#c9970c4d": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testContribStarterkitDevSnapshot#ce07da87": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testContribStarterkitDevSnapshot#d3e7bf62": {
   "cause": "build-tests-finder-race",
@@ -18,28 +22,36 @@
   "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testContribStarterkitDevSnapshotWithGitNotInstalled#c9970c4d": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testContribStarterkitDevSnapshotWithGitNotInstalled#ce07da87": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testCustomStarterkit#c9970c4d": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testCustomStarterkit#ce07da87": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testGenerateTheme#0b267cec": {
   "classification_override": "real",
@@ -54,16 +66,20 @@
   "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testGenerateTheme#c9970c4d": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testGenerateTheme#ce07da87": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testGenerateTheme#d1a58f3b": {
   "cause": "build-tests-finder-race",
@@ -72,22 +88,28 @@
   "status": "triaged"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testInvalidThemesAndWarnings#0152a0ac": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testInvalidThemesAndWarnings#bb7b0c17": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Command\\GenerateThemeTest::testInvalidThemesAndWarnings#e5a9f4f5": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#0c392a7b": {
   "cause": "build-tests-github-download",
@@ -228,16 +250,20 @@
   "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0#05f592d6": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0#58d48578": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-beta1#7f514366": {
   "cause": "build-tests-finder-race",
@@ -245,16 +271,20 @@
   "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-beta1#ab0010e7": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-beta1#c20a184b": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-beta1#ee8a70b6": {
   "cause": "build-tests-finder-race",
@@ -269,28 +299,36 @@
   "status": "triaged"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-rc1#9ae78181": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0-rc1#df6f812e": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.x-dev#a9995aa6": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.x-dev#f5a80f14": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: copy vendor/ again, dropped by #3612939 and #3612952; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Plugin\\Unpack\\Functional\\UnpackRecipeTest::testComposerCreateProject#9388e36c": {
   "fixed_by": {

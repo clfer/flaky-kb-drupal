@@ -1,0 +1,42 @@
+diff --git a/core/tests/Drupal/BuildTests/Command/GenerateThemeTest.php b/core/tests/Drupal/BuildTests/Command/GenerateThemeTest.php
+index 51004431bfc..e1ce24e01cf 100644
+--- a/core/tests/Drupal/BuildTests/Command/GenerateThemeTest.php
++++ b/core/tests/Drupal/BuildTests/Command/GenerateThemeTest.php
+@@ -54,8 +54,8 @@ protected function setUp(): void {
+     $drupal_root = $this->getWorkingPathDrupalRoot() ?? '';
+ 
+     $finder = $this->getCodebaseFinder();
++    // Keep the vendor directory: without it, Composer downloads every package.
+     $finder->notPath([
+-      "#^{$drupal_root}vendor#",
+       "#^{$drupal_root}core/assets#",
+       "#^{$drupal_root}core/misc#",
+       "#^{$drupal_root}core/phpstan-tmp#",
+@@ -65,6 +65,7 @@ protected function setUp(): void {
+ 
+     $this->copyCodebase($finder->getIterator());
+     $this->executeCommand('COMPOSER_DISCARD_CHANGES=true composer install --no-dev --no-interaction');
++    $this->assertCommandSuccessful();
+     chdir($this->getWorkingPath());
+     $this->starterKitInfoYamlLocation = $this->getWorkspaceDirectory() . '/core/themes/starterkit_theme/starterkit_theme.info.yml';
+     $this->originalInfo = yaml::decode(file_get_contents($this->starterKitInfoYamlLocation));
+diff --git a/core/tests/Drupal/BuildTests/Composer/Component/ComponentsTaggedReleaseTest.php b/core/tests/Drupal/BuildTests/Composer/Component/ComponentsTaggedReleaseTest.php
+index f6779026014..d5bb5ba9a01 100644
+--- a/core/tests/Drupal/BuildTests/Composer/Component/ComponentsTaggedReleaseTest.php
++++ b/core/tests/Drupal/BuildTests/Composer/Component/ComponentsTaggedReleaseTest.php
+@@ -45,6 +45,7 @@ public function testReleaseTagging(string $tag, string $constraint): void {
+     $drupal_root = $this->getWorkingPathDrupalRoot() ?? '';
+ 
+     $finder = $this->getCodebaseFinder();
++    // Keep the vendor directory: without it, Composer downloads every package.
+     $finder->notPath("#^{$drupal_root}core/assets#");
+     $finder->notPath("#^{$drupal_root}core/misc#");
+     $finder->notPath("#^{$drupal_root}core/modules#");
+@@ -53,7 +54,6 @@ public function testReleaseTagging(string $tag, string $constraint): void {
+     $finder->notPath("#^{$drupal_root}core/recipes#");
+     $finder->notPath("#^{$drupal_root}core/themes#");
+     $finder->notPath("#^{$drupal_root}(.+)tests#");
+-    $finder->notPath("#^{$drupal_root}vendor#");
+ 
+     $this->copyCodebase($finder->getIterator());
+     $drupal_root = $this->getWorkspaceDirectory();

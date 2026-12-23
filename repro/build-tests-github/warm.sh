@@ -1,0 +1,5 @@
+B=core/tests/Drupal/BuildTests; export SSL_CERT_FILE=/tmp/github-stub/ca.pem COMPOSER_ROOT_VERSION=dev-main
+one(){ L=$1; shift; export COMPOSER_CACHE_DIR=/tmp/warm-$L; rm -rf $COMPOSER_CACHE_DIR; cp -r /mnt/ddev-project-cache/composer $COMPOSER_CACHE_DIR; s=$(date +%s); vendor/bin/phpunit -c core/phpunit.xml.dist "$@" >/tmp/warm-$L.txt 2>&1; echo "$L exit $? $(($(date +%s)-s)) s $(sed 's/\x1b\[[0-9;]*m//g' /tmp/warm-$L.txt | grep -E '^(OK|Tests:)')"; }
+/var/www/html/.ddev/repro/github.sh refuse; : | sudo tee /tmp/github-stub/requests.log
+one $1-genA $B/Command/GenerateThemeTest.php --filter 'testGenerateTheme$|testSimpleStarterkitTheme|testInvalid|testCustom' & one $1-genB $B/Command/GenerateThemeTest.php --filter 'testContrib|testStarterKitFlag|testDeleteDirectory|testNoEdit|testNoRename|testInfoOverrides|testIncludeDot|testExclude|testRename|testNested' & one $1-tag $B/Composer/Component/ComponentsTaggedReleaseTest.php & wait
+echo "github requests: $(grep -vc ' github.com/$' /tmp/github-stub/requests.log)"
