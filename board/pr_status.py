@@ -18,11 +18,12 @@ those given to `--ignore-bots` (bot accounts without the suffix, a setting of th
 It is "unknown", with `error` and `activity_since`, when one of those reads failed: never an empty list.
 `pushed` (only with state `none` and a `fix_branch`): true or false, whether the branch exists on `fork_repo`;
 "unknown", with `error`, when the record gives no `fork_repo` or the read failed.
+State `unknown`, with `error`: the PR could not be read, or the search for a record's PR failed; never `none`.
 
 Full API works only for repositories attached to the session. Otherwise it
 falls back to the search API plus `git ls-remote` (head SHA): checks and
 `new` are "unknown", and `activity_since` tells whether the PR changed after
-`since` (then attach the repo to read what happened).
+`since`, true when `since` is empty (then attach the repo to read what happened).
 
 A record with `host` (a GitLab host), or whose `pr_url` is a merge request's address, is read from that GitLab over
 GraphQL without a token, `source` "gitlab": `checks` counts the head pipeline as one check, `pushed` comes from
@@ -89,11 +90,18 @@ def activity(pr_author, items, kind, since):
 
 
 def checks(repo, sha):
-    runs, err = gh(f"repos/{repo}/commits/{sha}/check-runs", "-f", "per_page=100")
-    if err:
-        return "unknown"
+    runs, total, page = [], None, 1
+    while total is None or len(runs) < total:
+        data, err = gh(f"repos/{repo}/commits/{sha}/check-runs", "-f", "per_page=100", "-f", f"page={page}")
+        if err:
+            return "unknown"
+        found, total = data.get("check_runs", []), data.get("total_count", 0)
+        if not found and len(runs) < total:  # a missing run may be a failed one
+            return "unknown"
+        runs += found
+        page += 1
     c = {"success": 0, "failure": 0, "pending": 0}
-    for r in runs.get("check_runs", []):
+    for r in runs:
         if r.get("status") != "completed":
             c["pending"] += 1
         elif r.get("conclusion") in FAILED:
@@ -145,15 +153,18 @@ def fallback(repo, num, since):
         "state": "merged" if merged else item["state"], "draft": item.get("draft", False),
         "head": p.stdout.split()[0][:10] if p.stdout else None,
         "checks": "unknown", "new": "unknown", "comments": item.get("comments", 0),
-        "activity_since": bool(since) and (item.get("updated_at") or "") > since,
+        "activity_since": not since or (item.get("updated_at") or "") > since,
         "source": "search",
     }
 
 
 def find_pr(repo, branch):
-    res, _ = gh("search/issues", "-f", f"q=repo:{repo} is:pr head:{branch}")
-    items = (res or {}).get("items", [])
-    return items[0]["html_url"] if items else None
+    """Return (PR url or "", None) or (None, error message)."""
+    res, err = gh("search/issues", "-f", f"q=repo:{repo} is:pr head:{branch}")
+    if err:
+        return None, err
+    items = res.get("items", [])
+    return items[0]["html_url"] if items else "", None
 
 
 MR_URL = re.compile(r"^https://([\w.-]+)/([\w./-]+?)/-/merge_requests/(\d+)")
@@ -224,7 +235,7 @@ def main():
     ap.add_argument("--ignore-bots", default="", help="comma-separated bot logins without the [bot] suffix")
     ap.add_argument("--quiet", action="store_true", help="no progress line on stderr every 10 s")
     args = ap.parse_args()
-    BOTS.update(b for b in args.ignore_bots.split(",") if b)
+    BOTS.update(b.strip() for b in args.ignore_bots.split(",") if b.strip())
     recs, at, start = json.load(sys.stdin), [0, ""], time.monotonic()
 
     def beat():
@@ -242,7 +253,11 @@ def main():
             print(json.dumps({**out, **gitlab_record(rec)}, separators=(",", ":")), flush=True)
             continue
         if not re.search(r"/pull/\d+", url) and rec.get("fix_branch"):
-            url = find_pr(rec["repo"], rec["fix_branch"]) or ""
+            # one incomplete record must not cost the others their line
+            url, err = find_pr(rec["repo"], rec["fix_branch"]) if rec.get("repo") else (None, "no repo given")
+            if err:
+                print(json.dumps(out | {"state": "unknown", "error": err}, separators=(",", ":")), flush=True)
+                continue
             if url:
                 out["new_pr_url"] = url
         m = re.search(r"github\.com/([^/]+/[^/]+)/pull/(\d+)", url)
