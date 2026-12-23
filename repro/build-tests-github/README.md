@@ -31,28 +31,29 @@ Copy the scripts to `.ddev/repro/` of a core worktree. They act inside its web c
     .ddev/repro/all.sh base refuse        # the four tests, three at a time
     .ddev/repro/warm.sh base              # refused too, but with a filled Composer cache
 
-Runs of 2026-12-23, one each:
+Runs of 2026-12-23, one each unless said:
 
 | Tests | GitHub | Result |
 |---|---|---|
 | unchanged, empty cache | refuses | the 4 classes fail with the CI messages (141 packages refused in `ComponentsTaggedReleaseTest`) |
 | unchanged, filled cache | refuses | the tagged-release class (4 tests) and 11 of the 12 theme tests pass, 0 requests |
-| `fix.patch`, empty cache | refuses | both classes pass (4 and 12 tests), 0 archives |
-| `isolated-proposal.patch`, empty cache | refuses | `ComponentsIsolatedBuildTest` passes, 0 archives |
+| `fix.patch`, empty cache | refuses | the 3 classes pass (4, 12 and 1 tests), 0 archives; a second run for each |
+| `fix.patch`, empty cache | reachable | `ComponentsIsolatedBuildTest` passes, 0 archives |
 | merge plugin test | refuses | still fails: its plugin is not in core |
 
 ## Fix and verification
-`fix.patch`, local branch `fix-build-tests-github` of the core clone: both tests copy `vendor/` again, and `GenerateThemeTest::setUp()` asserts that its `composer install` worked. No assertion is removed or weakened. The assertion alone would only give a clearer failure.
+`fix.patch`, local branch `fix-build-tests-github` of the core clone. No assertion is removed or weakened.
+- `ComponentsTaggedReleaseTest` and `GenerateThemeTest` copy `vendor/` again. `GenerateThemeTest::setUp()` asserts that its `composer install` worked; alone, this would only give a clearer failure.
+- `ComponentsIsolatedBuildTest` installs third-party packages from core's `vendor/`, and leaves Packagist for the packages core lacks (user decision, 2026-12-23). It still installs real packages, at the versions core ships. It no longer checks that the *newest* releases install.
 
-- Mutations, all caught: a wrong constraint (`~1.0`) in the generator; a wrong `generator` value in the generated theme.
-- Cost: about 1.5 s more per theme test than with a filled cache; none measured for the other class.
+- Mutations, all caught: a wrong constraint (`~1.0`) in the generator; a wrong `generator` value in the generated theme; `masterminds/html5` set to `^1.0` in a component. Packagist still offers a 1.x, so the old test would probably miss the last one (not run).
+- Cost: about 1.5 s more per theme test than with a filled cache; none measured for the tagged-release class; about 7 s for the isolated test (24 commands of 0.3 s, estimated), against 18 downloads.
 - `--no-install` was tried for the release command and fails: the generator needs the installed `drupal/core`.
 - `commit-code-check.sh` passes. Not done: a run on Drupal's CI, repeated runs.
 
-**What it does not solve.** 169 of the 187 affected jobs also fail in one of the other two tests, so this fix alone turns few jobs green. It does remove most of the downloads of these tests: 141 packages, against 18 for the components and one plugin.
+**What it does not solve.** Of the 187 affected jobs, 149 also fail in the merge plugin test. With the three classes fixed, 38 jobs have no other GitHub failure (18 with two).
 
-## Open: the two other tests
-- **`ComponentsIsolatedBuildTest`: the user decides** (`isolated-proposal.patch`, not committed upstream). It takes the third-party packages from core's `vendor/` and leaves Packagist for the rest. It still installs real packages, at the versions core ships. It no longer checks that the *newest* releases install. It catches more in one case: with `masterminds/html5` set to `^1.0`, it fails, because core has 2.x; Packagist still offers a 1.x.
+## Open: the merge plugin test and the CI
 - **`testUnpackWithComposerMergePlugin`: no test fix kept.** The real plugin is its purpose, and core does not ship it. A stub would lose the intent; a new dev dependency of core is the maintainers' choice. It also uses its own empty Composer cache, so a cache filled by the CI does not help it unless the test reads that cache.
 - **The CI part:** `ci-request.md`.
 

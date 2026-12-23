@@ -112,142 +112,186 @@
   "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#0c392a7b": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#1c17fdea": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#24cd2bcc": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#60c95014": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#743d1c1f": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#7bfb4acb": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#ca08b151": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#cc00ef58": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson#f0934d22": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Annotation#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Datetime#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@DependencyInjection#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Diff#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Discovery#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@EventDispatcher#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@FrontMatter#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Gettext#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@HttpFoundation#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Plugin#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Plugin#fbe540bc": {
   "links_searched": "2026-12-23"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Render#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Serialization#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Serialization#fcf15d0d": {
   "links_searched": "2026-12-23"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsIsolatedBuildTest::testComponentComposerJson@Utility#c26d7e81": {
+  "board": "dr-05",
   "cause": "build-tests-github-download",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: fix ready locally: third-party packages from the vendor/ of core; repro/build-tests-github",
+  "status": "fix-proposed"
  },
  "Drupal\\BuildTests\\Composer\\Component\\ComponentsTaggedReleaseTest::testReleaseTagging@1.0.0#05f592d6": {
   "board": "dr-05",

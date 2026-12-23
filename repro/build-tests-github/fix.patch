@@ -20,6 +20,56 @@ index 51004431bfc..e1ce24e01cf 100644
      chdir($this->getWorkingPath());
      $this->starterKitInfoYamlLocation = $this->getWorkspaceDirectory() . '/core/themes/starterkit_theme/starterkit_theme.info.yml';
      $this->originalInfo = yaml::decode(file_get_contents($this->starterKitInfoYamlLocation));
+diff --git a/core/tests/Drupal/BuildTests/Composer/Component/ComponentsIsolatedBuildTest.php b/core/tests/Drupal/BuildTests/Composer/Component/ComponentsIsolatedBuildTest.php
+index 389d724f5dd..de170fcf856 100644
+--- a/core/tests/Drupal/BuildTests/Composer/Component/ComponentsIsolatedBuildTest.php
++++ b/core/tests/Drupal/BuildTests/Composer/Component/ComponentsIsolatedBuildTest.php
+@@ -46,6 +46,16 @@ public function testComponentComposerJson(): void {
+       $component_paths[$path->getRelativePath()] = '/' . $path->getRelativePath();
+     }
+ 
++    // Install third-party packages from this codebase's vendor directory, so that
++    // the test does not download them. Packages it lacks come from Packagist.
++    $vendor_repository = $this->getWorkspaceDirectory() . '/vendor.json';
++    file_put_contents($vendor_repository, json_encode(['packages' => $this->getVendorPackages()], JSON_THROW_ON_ERROR));
++    foreach ($component_paths as $component_path) {
++      $working_dir = $this->getWorkingPath() . static::$componentsPath . $component_path;
++      $this->executeCommand("composer repository add vendor '{\"type\": \"composer\", \"url\": \"file://$vendor_repository\"}' --working-dir=$working_dir");
++      $this->assertCommandSuccessful();
++    }
++
+     // Adding composer path repositories for every component to every component
+     // is time consuming, so add a path repository for each component in
+     // parallel.
+@@ -82,4 +92,28 @@ public function testComponentComposerJson(): void {
+     }
+   }
+ 
++  /**
++   * Gets the installed third-party packages, as local Composer packages.
++   *
++   * @return array<string, array<string, array>>
++   *   Package definitions, keyed by package name and version.
++   */
++  private function getVendorPackages(): array {
++    $composer_dir = $this->getComposerRoot() . '/vendor/composer';
++    $installed = json_decode(file_get_contents($composer_dir . '/installed.json'), TRUE, flags: JSON_THROW_ON_ERROR);
++    $packages = [];
++    foreach ($installed['packages'] as $package) {
++      if (empty($package['install-path']) || str_starts_with($package['name'], 'drupal/')) {
++        continue;
++      }
++      $package['dist'] = [
++        'type' => 'path',
++        'url' => realpath($composer_dir . '/' . $package['install-path']),
++      ];
++      unset($package['source']);
++      $packages[$package['name']][$package['version']] = $package;
++    }
++    return $packages;
++  }
++
+ }
 diff --git a/core/tests/Drupal/BuildTests/Composer/Component/ComponentsTaggedReleaseTest.php b/core/tests/Drupal/BuildTests/Composer/Component/ComponentsTaggedReleaseTest.php
 index f6779026014..d5bb5ba9a01 100644
 --- a/core/tests/Drupal/BuildTests/Composer/Component/ComponentsTaggedReleaseTest.php

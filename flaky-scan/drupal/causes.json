@@ -26,7 +26,7 @@
    "No report shows an exhausted hourly quota; the 9 jobs whose Composer prints details rule it out for themselves. codeload.github.com answered 429 in some jobs",
    "Reproduced with a local stub that refuses; #3631331 reports the same refusals for the lint jobs, and that a token does not reach issue forks"
   ],
-  "fix_idea": "Two tests: copy vendor/ again (fix ready locally, dr-05). ComponentsIsolatedBuildTest: packages from core's vendor/, the user decides. Merge plugin test: no test fix. CI: a filled Composer cache for the Build job. Details: repro/build-tests-github",
+  "fix_idea": "Three tests take packages from core's vendor/ (fix ready locally, dr-05). Merge plugin test: no test fix. CI: a filled Composer cache for the Build job. Details: repro/build-tests-github",
   "mechanism": "Composer downloads archives from api.github.com with an empty cache and no token; GitHub refuses (401 or 403, reason not shown) or does not answer within 10 s. ComponentsTaggedReleaseTest and GenerateThemeTest download only since #3612939 and #3612952 (July 2026), which stopped copying vendor/. GenerateThemeTest::setUp() did not check its composer install, so it failed later on a missing vendor/autoload_runtime.php",
   "ticket": "",
   "title": "Build tests: Composer downloads from GitHub fail"
