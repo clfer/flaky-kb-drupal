@@ -49,7 +49,9 @@ What `PROTOCOL.md` leaves to the analysis repository.
 - **Commit trailer:** Drupal fix branches: none, core forbids AI credit trailers (`targets/drupal/CHECKLIST.md`). Never `Claude-Session:`, here or there.
 - **Force-push:** never on this `main`. Issue forks are shared: no force-push without the user's yes.
 - **Test runner:** DDEV in the core clone, never the host PHP: `targets/drupal/README.md`, "Local test runs".
-- **Review worktree:** to be set with the test runner.
+- **Review worktree:** `../drupal-review-<slug>`, next to the core clone, with a DDEV project of its own named `drupal-review` (tried on 2026-12-23). `.ddev` is git-ignored, so a new worktree has none:
+  - Set up: `mkdir <worktree>/.ddev`, copy `config.yaml`, `config.selenium-standalone-chrome.yaml` and `docker-compose.selenium-chrome.yaml` from `../drupal/.ddev/`, set `name: drupal-review` in the copied `config.yaml`, then in the worktree `ddev start -y` and `ddev composer install`. Test commands: `targets/drupal/README.md`, "Local test runs".
+  - Clean up, before `git worktree remove`: `ddev delete -Oy drupal-review`. It deletes that project's database only; never run it on `drupal`.
 - **Pre-fix gate:** none beyond the failure-count gate. Upstream needs an issue before a merge request.
 - **Handovers:** on the board.
 - **Bots to ignore:** to be set.
