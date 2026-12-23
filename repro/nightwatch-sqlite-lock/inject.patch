@@ -1,0 +1,16 @@
+diff --git a/core/modules/sqlite/src/Driver/Database/sqlite/Connection.php b/core/modules/sqlite/src/Driver/Database/sqlite/Connection.php
+index 151812ae595..167a33ea66f 100644
+--- a/core/modules/sqlite/src/Driver/Database/sqlite/Connection.php
++++ b/core/modules/sqlite/src/Driver/Database/sqlite/Connection.php
+@@ -148,6 +148,11 @@ public static function open(#[\SensitiveParameter] array &$connection_options =
+     ];
+ 
+     // Execute sqlite init_commands.
++    // INJECTED: parallel processes that find a new file all go on at the same
++    // moment.
++    if ($sqlite->query('PRAGMA journal_mode')->fetchColumn() !== 'wal') {
++      time_sleep_until(floor(microtime(TRUE)) + 2);
++    }
+     if (isset($connection_options['init_commands'])) {
+       $sqlite->exec(implode('; ', $connection_options['init_commands']));
+     }

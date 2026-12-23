@@ -1,0 +1,36 @@
+diff --git a/core/tests/Drupal/TestSite/Commands/TestSiteInstallCommand.php b/core/tests/Drupal/TestSite/Commands/TestSiteInstallCommand.php
+index 4589fbcbbca..b04f3a04273 100644
+--- a/core/tests/Drupal/TestSite/Commands/TestSiteInstallCommand.php
++++ b/core/tests/Drupal/TestSite/Commands/TestSiteInstallCommand.php
+@@ -291,6 +291,31 @@ protected function changeDatabasePrefix(): void {
+     // Ensure that we use the database from SIMPLETEST_DB environment variable.
+     Database::removeConnection('default');
+     $this->changeDatabasePrefixTrait();
++    $this->ensureSqliteDatabase();
++  }
++
++  /**
++   * Creates the SQLite database file, one process at a time.
++   *
++   * Test sites installed in parallel share one database file. SQLite does not
++   * wait for a lock when it switches a file to the write-ahead log, so parallel
++   * processes that open a new file fail with "database is locked". Once the
++   * file uses the write-ahead log, opening it is safe.
++   *
++   * @see \Drupal\sqlite\Driver\Database\sqlite\Connection::open()
++   */
++  protected function ensureSqliteDatabase(): void {
++    $connection_info = Database::getConnectionInfo('simpletest_original_default')['default'];
++    if ($connection_info['driver'] !== 'sqlite') {
++      return;
++    }
++    $lock = fopen(dirname(__DIR__, 5) . '/sites/simpletest/.sqlite.lock', 'c');
++    flock($lock, LOCK_EX);
++    // The installer also creates a missing directory, but only later.
++    (new Filesystem())->mkdir(dirname($connection_info['database']));
++    Database::getConnection('default', 'simpletest_original_default');
++    Database::closeConnection(NULL, 'simpletest_original_default');
++    fclose($lock);
+   }
+ 
+   /**

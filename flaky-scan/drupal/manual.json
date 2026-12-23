@@ -8440,16 +8440,20 @@
   "status": "reported"
  },
  "Tests.a11yTest::Accessibility - Navigation Module - Claro page#15d4d439": {
+  "board": "dr-03",
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "status": "fix-proposed"
  },
  "Tests.a11yTest::Accessibility - Navigation Module - Default Admin page#15d4d439": {
+  "board": "dr-03",
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "status": "fix-proposed"
  },
  "Tests.a11yTest::Accessibility - Navigation Module - Default Admin page#e7c52467": {
   "links_searched": "2026-12-23"
@@ -8554,9 +8558,11 @@
   "status": "not-flaky"
  },
  "Tests.ckEditor5EditorHeightTest::Ensure CKEditor respects field widget row value#15d4d439": {
+  "board": "dr-03",
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
-  "status": "triaged"
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "status": "fix-proposed"
  },
  "Tests.drupalInstallModuleTest::Test drupalInstallModule#620a8c59": {
   "links_searched": "2026-12-23"
@@ -8565,10 +8571,12 @@
   "links_searched": "2026-12-23"
  },
  "Tests.expandCollapseTest::Expand/Collapse - narrow viewport#15d4d439": {
+  "board": "dr-03",
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "status": "fix-proposed"
  },
  "Tests.expandCollapseTest::Expand/Collapse - narrow viewport#574c48db": {
   "links_searched": "2026-12-23"
@@ -8581,10 +8589,12 @@
   "status": "reported"
  },
  "Tests.expandCollapseTest::Expand/Collapse - wide viewport#15d4d439": {
+  "board": "dr-03",
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "status": "fix-proposed"
  },
  "Tests.expandCollapseTest::Expand/Collapse - wide viewport#574c48db": {
   "links_searched": "2026-12-23"
@@ -8637,10 +8647,12 @@
   "links_searched": "2026-12-23"
  },
  "Tests.expandCollapseTest::browser#63024253": {
+  "board": "dr-03",
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "status": "fix-proposed"
  },
  "Tests.expandCollapseTest::browser#634e5cfb": {
   "cause": "nightwatch-module-filter-click",
@@ -8767,10 +8779,12 @@
   "links_searched": "2026-12-23"
  },
  "Tests.navigationDisplaceTest::Verify displace attribute#15d4d439": {
+  "board": "dr-03",
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "status": "fix-proposed"
  },
  "Tests.navigationDisplaceTest::Verify displace attribute#2683e05c": {
   "cause": "nightwatch-module-filter-click",
@@ -8793,10 +8807,12 @@
   "status": "reported"
  },
  "Tests.navigationDisplaceTest::browser#63024253": {
+  "board": "dr-03",
   "cause": "nightwatch-sqlite-wal-lock",
   "classification_override": "flaky",
   "links_searched": "2026-12-23",
-  "status": "triaged"
+  "notes": "2026-12-23: dr-03: reproduced in Drupal, fix in test-site.php install, local branch; repro/nightwatch-sqlite-lock/README.md",
+  "status": "fix-proposed"
  },
  "Tests.navigationDisplaceTest::browser#634e5cfb": {
   "cause": "nightwatch-module-filter-click",

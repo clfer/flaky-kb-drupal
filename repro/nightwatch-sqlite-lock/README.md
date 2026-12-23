@@ -1,0 +1,65 @@
+# dr-03: Nightwatch on SQLite, "database is locked"
+
+- Board record: `dr-03` · cause: `nightwatch-sqlite-wal-lock` (8 entries: `navigationDisplaceTest`, `expandCollapseTest`, `a11yTest`, `ckEditor5EditorHeightTest`) · repository: `project/drupal` · base branch: `main`
+- CI failures: `SQLSTATE[HY000]: General error: 5 database is locked`, from `php ./scripts/test-site.php install`, 462 jobs with this message, all SQLite. Example: job 12861723 (2026-10-14).
+
+## Intent
+Each Nightwatch test installs its own site through the real installer, on the database under test, with several workers in parallel. An install that really fails must still fail the test. Read in `drupalInstall.js` and `TestSiteInstallCommand.php`.
+
+## Mechanism
+**Confirmed** in Drupal, with and without injection.
+
+1. `yarn run test:nightwatch --workers=3`: the first tests call `test-site.php install` at the same time, all on `db.sqlite`, which does not exist yet.
+2. Each install opens it with `PRAGMA journal_mode=WAL` (`Connection::open()` of the SQLite driver). On a file that is not in WAL mode yet, SQLite needs the file for itself, and answers "database is locked" at once when another process holds it, whatever the timeout.
+3. The installer stops. The test then has no site: "Logging in" and the later steps fail too (`--site-path undefined`).
+
+Once the file is in WAL mode, the switch is a no-op. PHPUnit jobs are safe: `run-tests.sh` opens the tested database once, to print its version, before it starts its processes. Nightwatch has no such step.
+
+### Why so many since October
+Share of SQLite pipelines with this failure, per ISO week (only pipelines whose failed job has a report count as failed):
+
+| Weeks | `main` and `12.0.x` | `11.x` and `11.5.x` |
+|---|---|---|
+| 39 to 41 (to 2026-10-11) | 2 of 59 | 1 of 32 |
+| 42 (from 2026-10-12) | 9 of 27 | 0 of 19 |
+| 43 to 52 | 157 of 275 | 19 of 240 |
+
+- **Not core's code.** The same commit `02e77a7b` of `12.0.x` passed on 2026-10-09, 10, 12 and 13, and failed on the 11th and the 14th; `4f9558d8` of `main` passed on the 13th and failed on the 14th.
+- **Likely the CI image.** On 2026-10-11 the PHP 8.5 image (`drupalci-environments`, `51ab78f1`) got an opcache file cache for the command line; PHP 8.6 too (`105fd392`). `main` and `12.0.x` run on it, the PHP 8.3 jobs of `11.x` do not. In the two logs read, same commit, the first install took 15 s before (job 12837860) and 9 s after (12861723): faster starts bring the three installs closer together.
+- **Not proved:** the two jobs ran on different machines, the logs do not name the image's build, and the same setting changes nothing in the local loop below (12 of 14 with and without).
+
+## Deterministic repro
+`inject.patch` makes every process that finds a new file go on at the same moment. `race.sh` runs three installs in parallel; copy it into the worktree's `.ddev/`, which the container sees as `/mnt/ddev_config/`.
+
+    git apply <kb>/repro/nightwatch-sqlite-lock/inject.patch
+    ddev exec 'FAST=1 bash /mnt/ddev_config/race.sh 10 0 0'
+
+Runs of 2026-12-23 (PHP 8.5.13, SQLite 3.46.1, DDEV), rounds with a locked install:
+
+| Run | Without the fix | With the fix |
+|---|---|---|
+| `race.sh`, injected | 10 of 10, two installs of three each time | 0 of 10 |
+| `race.sh`, no injection | first 8 rounds: 1; then 12 of 14 | 0 of 14 |
+| Nightwatch, 3 workers, first 16 to 20 s, injected (steps of 5 s instead of 2) | 3 of 3 | 0 of 3 |
+| Nightwatch, 3 workers, no injection | 0 of 5 (one full run, 4 starts) | 0 of 2 full runs |
+
+Without injection, Nightwatch does not fail on the laptop: the browser sessions start too far apart. The injected Nightwatch runs and one of the two full runs used the first draft of the fix, before the `mkdir` below; the rest of the last column was run on the final code.
+
+## Fix and verification
+`fix.patch`, local branch `fix-nightwatch-sqlite-lock` of the core clone. `test-site.php install` first opens the SQLite file under a lock (`sites/simpletest/.sqlite.lock`), so one process creates it and the others find it in WAL mode. The installs themselves stay parallel.
+
+**Why not elsewhere**
+- The driver (retry the PRAGMA): a product change for every SQLite site, while a real site is installed by one process.
+- `.gitlab-ci.yml` (create the file before the workers): smaller, but contributed modules and local runs keep the failure.
+
+**Intent kept:** no assertion touched. With the fix, an unwritable directory and an unknown profile still make the install fail, with the same message as before. A missing database directory still works: a first draft broke it, hence the `mkdir`. MariaDB installs as before.
+
+**Suites:** `TestSiteApplicationTest` on SQLite (7 tests, 2 marked incomplete by core) and `commit-code-check.sh` pass. The full Nightwatch run has 3 failed tests, `a11yTest` and two of `expandCollapseTest`, the same with and without the fix: a local problem, not analysed.
+
+There is no regression test: it would have to win a race.
+
+**Not done:** a run on Drupal's CI; independent review. The commit title needs the issue number.
+
+## Links
+- Pattern row: `targets/drupal/PATTERNS.md`
+- No drupal.org issue found (issues tagged "Random test failure", two web searches, `git log` on the supported branches). #3055983 (2025-11-25) fixed other SQLite locks, in transactions.

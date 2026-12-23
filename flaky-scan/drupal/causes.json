@@ -112,13 +112,12 @@
   "actionable_why": "",
   "board": "dr-03",
   "evidence": [
-   "444 failed jobs, all SQLite; at most 3 of the tests of a job fail in 443 of them; installer message: SQLSTATE[HY000]: General error: 5 database is locked",
-   "The same PRAGMA run by 3 processes, outside Drupal (SQLite 3.45, 60 s timeout): fails in 112 of 150 rounds on a new file, in 0 of 150 on a file already in WAL mode",
-   "Code: core/modules/sqlite/src/Driver/Database/sqlite/Connection.php, open(), init_commands; .gitlab-ci.yml: yarn run test:nightwatch --workers=3",
-   "Not explained: only 3 such jobs before 2026-10-14, many since. Not reproduced with Nightwatch itself"
+   "repro/nightwatch-sqlite-lock/README.md",
+   "Reproduced in Drupal: 12 of 14 rounds of three parallel installs, 10 of 10 with an injected alignment, 0 with the fix; Nightwatch with the same injection: 3 of 3, then 0 of 3",
+   "Rare before 2026-10-11, about half of the SQLite pipelines of main and 12.0.x since: likely the CI image of PHP 8.5, which got an opcache file cache for the command line that day"
   ],
-  "fix_idea": "Create the database file in WAL mode once before the workers start (CI job or Nightwatch global setup), or retry the PRAGMA on SQLITE_BUSY in the driver",
-  "mechanism": "Likely: the first test sites are installed by 3 parallel workers sharing one db.sqlite that does not exist yet; PRAGMA journal_mode=WAL on a new file returns \"database is locked\" at once, without waiting for the busy timeout, so the install fails and every later step of that test too (\"Logging in\", site path undefined)",
+  "fix_idea": "test-site.php install opens the SQLite file one process at a time first (fix.patch)",
+  "mechanism": "The first test sites are installed by 3 parallel workers sharing one db.sqlite that does not exist yet; PRAGMA journal_mode=WAL on a new file returns \"database is locked\" at once, without waiting for the busy timeout, so the install fails and every later step of that test too (\"Logging in\", site path undefined)",
   "ticket": "",
   "title": "Nightwatch on SQLite: three workers create the database file at once"
  },
