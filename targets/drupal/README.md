@@ -57,6 +57,12 @@ The site answers on ports 8080 and 8443, since port 80 is taken on the laptop. I
 - Nightwatch: these are CI's Chrome arguments. The add-on's own add `--window-size=1920,1080`, and the navigation tests that change the width then fail. `defaultAdminDrupalMessageTest` fails locally in `drupalEnableTheme`, on `main` too.
 - `commit-code-check.sh` in a worktree: the container does not see the clone's `.git`, and the script answers "There are no files to check" with exit code 0. Mount it: a `.ddev/docker-compose.gitdir.yaml` with the volume `<clone>/.git:<clone>/.git:ro` for the service `web`, same path on both sides. Read the output, not the exit code.
 
+## Review pages
+The review pages (`REVIEW-ARTIFACT.md`) use Drupal's colours: `review-theme.css`, in this directory.
+- Paste the whole file as the page's only `<style>`, and load its font: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap">`. What only one page needs goes after it, in the page.
+- A page made before the theme: replace its `<style>` and its font link, nothing else. The class names are the same.
+- Drupal's logo is not used: these pages are not official.
+
 ## Random failures in core
 - Issue title `[random test failure] Class::method`, tag "Random test failure", parent #2829040. Rules: `CHECKLIST.md`.
 - 28 commits on `main` from 2025-12-01 to 2026-12-23 mention random or intermittent failures (`git log -i -E --grep='random(ly)?( test)? fail|intermittent|flaky'`). Several contributors work on them: look for an open issue first.

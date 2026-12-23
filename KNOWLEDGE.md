@@ -53,6 +53,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
   - Set up: `mkdir <worktree>/.ddev`, copy `config.yaml`, `config.selenium-standalone-chrome.yaml` and `docker-compose.selenium-chrome.yaml` from `../drupal/.ddev/`, set `name: drupal-review` in the copied `config.yaml`, then in the worktree `ddev start -y` and `ddev composer install`. Test commands: `targets/drupal/README.md`, "Local test runs".
   - Clean up, before `git worktree remove`: `ddev delete -Oy drupal-review`. It deletes that project's database only; never run it on `drupal`.
 - **Pre-fix gate:** none beyond the failure-count gate. Upstream needs an issue before a merge request.
+- **Review pages:** in Drupal's colours: `targets/drupal/README.md`, "Review pages".
 - **Handovers:** on the board.
 - **Bots to ignore:** to be set.
 - **Candidates page** (`board/README.md` section 3): <https://clfer.github.io/flaky-kb-drupal/>, public, rebuilt by `.github/workflows/pages.yml` on each push to `main` that changes the scans or the page.

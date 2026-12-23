@@ -1,0 +1,44 @@
+/* Theme of the Drupal review pages (REVIEW-ARTIFACT.md): the page's whole <style>, pasted inline.
+   How to use it: targets/drupal/README.md, "Review pages".
+   Colours: Drupal's brand guidelines, https://www.drupal.org/brand (read on 2026-12-23).
+   Blue #009CDE is for shapes only: as text on white its contrast is too low (3:1). Text uses dark blue or navy. */
+:root{color-scheme:light dark;
+--blue:#009cde;--navy:#12285f;--light:#ccedf9;--hot:#ffc423;
+--bg:light-dark(#fff,#0a1636);--ink:light-dark(#12285f,#eef6fc);--soft:light-dark(#ccedf9,#12285f);--mute:light-dark(#43527a,#b4c4e4);
+--link:light-dark(#006aa9,#8bd6f5);--code:light-dark(#eff8fd,#0f1f4a);--line:light-dark(#a9bdd6,#3d548f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(5vw,16px)}section>*,header>*{max-width:1100px;margin-inline:auto}
+h1{font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 auto 18px;text-wrap:balance}h2{font-weight:600;font-size:26px;line-height:1.2;margin:0 auto 14px}h3{font-weight:600;font-size:18px;margin:0 0 10px}
+p{margin:0 auto 14px}section>p>span,header>p>span{display:inline-block;max-width:70ch}
+a{color:var(--link)}code{overflow-wrap:anywhere}
+html[data-l=en] .fr,html[data-l=fr] .en{display:none!important}
+
+/* Bands: navy header, light blue planes. */
+.plane{background:var(--soft);--code:light-dark(#fff,#0a1636)}
+header,header.plane{background:var(--navy);color:#fff;--ink:#fff;--mute:var(--light);--link:var(--light)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:22px}.top code{font-size:14px;color:var(--mute)}
+button{font:inherit;min-height:44px;padding:0 16px;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:4px;cursor:pointer;flex:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* Sequence diagram: two lanes, any number of steps. */
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin-block:26px 10px}
+.lane{display:grid;grid-template-rows:auto 1fr}
+.lanes ol{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr;border-left:3px solid var(--blue)}
+.lanes li{padding:9px 6px 9px 16px;position:relative}.lanes li::before{content:"";position:absolute;left:-8px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--blue)}
+.lanes .hot::before{background:var(--hot)}.lanes .end{font-weight:700}
+.lanes .hot,.steps .win,mark{background:var(--hot);color:#000}
+
+/* Key figures and weekly bars. */
+.key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:0;margin-block:8px 0}.key div{border-top:3px solid var(--blue);padding-top:8px}
+.key b{display:block;font-weight:600;font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--link)}
+.weeks{list-style:none;padding:0}.weeks li{display:grid;grid-template-columns:96px minmax(0,1fr) 32px;gap:10px;align-items:center;margin-bottom:6px;font-size:15px}.weeks b{height:20px;background:var(--blue)}.weeks em{font-style:normal;font-weight:700}
+
+/* Code, steps, tables. */
+pre{overflow-x:auto;background:var(--code);padding:14px 16px;font-size:14px;line-height:1.55;margin:0 auto 24px}pre code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:normal}
+.path{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);margin-bottom:4px;overflow-wrap:anywhere}
+.steps li{padding:6px 10px;margin-bottom:4px}.steps .win::marker{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-block:8px 22px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--mute)}td:last-child{font-weight:700}
+details ul{columns:2 300px;font-size:14px;padding-left:18px}summary{cursor:pointer;min-height:44px;padding-top:10px}
+@media(max-width:600px){.key{grid-template-columns:repeat(2,minmax(0,1fr))}.lanes{font-size:14px;line-height:1.35}.lanes li{padding-left:11px;padding-right:4px}
+.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}.stack td:last-child{display:inline-block;background:var(--link);color:var(--bg);padding:2px 8px;margin-top:6px;font-size:14px}}
