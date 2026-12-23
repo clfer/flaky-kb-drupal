@@ -5059,6 +5059,8 @@
   "status": "fix-proposed"
  },
  "Drupal\\Tests\\media_library\\FunctionalJavascript\\EntityReferenceWidgetTest::testWidget#6a3b58e7": {
+  "board": "dr-02",
+  "cause": "media-library-button-delay",
   "links": [
    {
     "date": "2026-07-25",
@@ -5077,7 +5079,9 @@
     "title": "[random test failure] Try to un-skip and fix EntityReferenceWidgetTest::testWidget in context of [#3353085]"
    }
   ],
-  "links_searched": "2026-12-23"
+  "links_searched": "2026-12-23",
+  "owner": "dr-02",
+  "status": "triaged"
  },
  "Drupal\\Tests\\media_library\\FunctionalJavascript\\EntityReferenceWidgetTest::testWidget#a3ec60e0": {
   "board": "dr-01",
@@ -8086,7 +8090,11 @@
   "status": "fix-proposed"
  },
  "Drupal\\Tests\\workspaces\\FunctionalJavascript\\WorkspacesMediaLibraryIntegrationTest::testWidget#6a3b58e7": {
-  "links_searched": "2026-12-23"
+  "board": "dr-02",
+  "cause": "media-library-button-delay",
+  "links_searched": "2026-12-23",
+  "owner": "dr-02",
+  "status": "triaged"
  },
  "Drupal\\Tests\\workspaces\\FunctionalJavascript\\WorkspacesMediaLibraryIntegrationTest::testWidget#6b34da3b": {
   "links_searched": "2026-12-23"

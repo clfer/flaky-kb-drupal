@@ -1,4 +1,16 @@
 {
+ "media-library-button-delay": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "dr-02",
+  "evidence": [],
+  "fix_idea": "",
+  "mechanism": "Under investigation: the test reads the disabled attribute once, while the page sets it in a 50 ms timer",
+  "ticket": "",
+  "title": "Media library: the open button is disabled 50 ms after the insertion"
+ },
  "media-library-tab-request": {
   "actionable": "",
   "actionable_by": "",
