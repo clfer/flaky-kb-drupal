@@ -21,7 +21,7 @@ The method files name these by key, never by section number or file name.
 | **Patterns** | Signature → cause → fix rows | `targets/<stack>/PATTERNS.md` |
 | **Lessons** | What investigations taught | `targets/<stack>/README.md` |
 | **Fix log** | One line per finished fix | `targets/<stack>/FIXES.md` |
-| **Checklist** | The upstream's contribution rules | `targets/<stack>/CHECKLIST.md` |
+| **Checklist** | The upstream's contribution rules | `targets/<stack>/CHECKLIST.md`; the steps from a local commit to a merged change: `targets/<stack>/CONTRIBUTING.md` |
 | **Environment file** | A cloud environment | none |
 
 A file exists only when it has content.
