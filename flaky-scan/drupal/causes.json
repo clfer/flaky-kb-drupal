@@ -66,9 +66,11 @@
   "actionable_on": "",
   "actionable_why": "",
   "board": "dr-02",
-  "evidence": [],
+  "evidence": [
+   "repro/media-library-open-button-disabled/README.md"
+  ],
   "fix_idea": "",
-  "mechanism": "Under investigation: the test reads the disabled attribute once, while the page sets it in a 50 ms timer",
+  "mechanism": "Likely: the test reads the disabled attribute once, while the page sets it 50 ms after the insertion, on purpose, for screen readers",
   "ticket": "",
   "title": "Media library: the open button is disabled 50 ms after the insertion"
  },

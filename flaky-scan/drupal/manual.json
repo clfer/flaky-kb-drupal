@@ -5316,8 +5316,9 @@
    }
   ],
   "links_searched": "2026-12-23",
+  "notes": "2026-12-23: reproduced with the timer stretched to 2 s; fix committed locally, waiting for its independent review",
   "owner": "dr-02",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Drupal\\Tests\\media_library\\FunctionalJavascript\\EntityReferenceWidgetTest::testWidget#a3ec60e0": {
   "board": "dr-01",
@@ -8358,8 +8359,9 @@
   "board": "dr-02",
   "cause": "media-library-button-delay",
   "links_searched": "2026-12-23",
+  "notes": "2026-12-23: reproduced with the timer stretched to 2 s; fix committed locally, waiting for its independent review",
   "owner": "dr-02",
-  "status": "triaged"
+  "status": "fix-proposed"
  },
  "Drupal\\Tests\\workspaces\\FunctionalJavascript\\WorkspacesMediaLibraryIntegrationTest::testWidget#6b34da3b": {
   "links_searched": "2026-12-23"
