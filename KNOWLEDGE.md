@@ -4,7 +4,7 @@ What this analysis knows about the flaky tests of Drupal: core first (`project/d
 
 This repository (`clfer/flaky-kb-drupal`, branch `main`) is public. It holds this analysis and the method, taken from `clfer/flaky-kb` with `git merge` (key **Method**) and never edited here. Its sibling `clfer/flaky-kb-clfer` holds the analysis of repositories hosted on GitHub.
 
-**State (2026-12-23): exploration done, no scan yet.** Drupal's code, CI and merge requests are on its own GitLab, `git.drupalcode.org`; the method's scanner and board assume GitHub and cannot scan it yet. No scan directory, no board. Findings: `targets/drupal/README.md`. What to do next: "Next steps" below.
+**State (2026-12-23): exploration done, no scan yet.** Drupal's code, CI and merge requests are on its own GitLab, `git.drupalcode.org`; the method's scanner and board assume GitHub and cannot scan it yet; the plan to add it is approved (`targets/drupal/GITLAB-SUPPORT.md`), not built. No scan directory, no board. Findings: `targets/drupal/README.md`. What to do next: "Next steps" below.
 
 **To start a session:** read `PROTOCOL.md`, `LOCAL.md`, this file, then `targets/drupal/`. Where `targets/drupal/CHECKLIST.md` and the method differ, the checklist wins.
 
@@ -42,6 +42,7 @@ What `PROTOCOL.md` leaves to the analysis repository.
 - **Environments:** none (local sessions only).
 - **Approvals:** none standing. Issues, comments and merge requests on drupal.org and git.drupalcode.org are posted by the user.
 - **Token use (user decision, 2026-12-22):** scans run without a token. The user's token serves single reads only (one job log, one merge request's comments) until the Drupal Association approves bulk reading. Sessions call the API with it for reading only (`glab api`, `GET`), whatever the token would allow. Every scripted request sends a user-agent that names the tool, and no personal data.
+- **What a scan reads (user decisions, 2026-12-23):** core and the issue forks. JUnit files are read although GitLab's `robots.txt` lists their path: 2 requests a second at most, each file once, stop on a refusal (401, 403).
 - **Commit identity:** two values.
   - This repository: `Clément FERRIER <6459155+clfer@users.noreply.github.com>`, unsigned.
   - Drupal fix branches (`PROTOCOL.md` section 1 step 6a): email `57364-cferrier@users.noreply.drupalcode.org`, name as set in the core clone's local config, unsigned.
@@ -59,14 +60,8 @@ What `PROTOCOL.md` leaves to the analysis repository.
 ## Next steps
 Written on 2026-12-23. One session per step, in this order unless the user says otherwise. Remove a step once it is done.
 
-1. **Plan the scanner's GitLab support** (plan mode, the user approves before any code). The code goes in the method repository, `clfer/flaky-kb`, never here.
-   - Input: `targets/drupal/README.md`, and `targets/drupal/exploration/` for the requests that work without a token.
-   - Scanner: a source setting in `scan.json`; GitLab counterparts of `gh`, `collect`, `collect_all_runs`, `collect_reruns`, `failed_runs`, `fetch_runs`, `failed_jobs_graphql`, `zip_logs`, `job_url`, `run_url`, `add_bases`, `link`, `backfill`, `fetch_errors` and the pull request links of `pages`; a parser for JUnit files.
-   - It must read green merge request pipelines and child pipelines, keep retried jobs, leave out the PHP 8.6 jobs that may fail, and recognise the Nightwatch breakage of Node 20.
-   - Settle first: when merge request pipelines run in the issue fork's project instead of core's; how to tie a child pipeline to its parent without one request each.
-   - Board and rules: merge request links and states, the board title as a setting, issue forks beside `<repo>-fork`, duplicate search on drupal.org.
-   - Check: `selftest`; and in a clean clone of `flaky-kb-clfer`, the same `out/backlog.json` from the old and the new scanner (`rebuild-check` cannot show it, it compares the new code with itself).
-2. **Build it**, then take the method here (`git merge method/main`) and create the private Drupal board.
+1. **Build the scanner's GitLab support** in a clone of `clfer/flaky-kb`, never here: `targets/drupal/GITLAB-SUPPORT.md`, parts 1 to 4.
+2. **Site, board and docs:** part 5 of the same plan. Then take the method here (`git merge method/main`) and create the private Drupal board.
 3. **Scan 90 days of core**, triage, and publish the Candidates site.
 4. **First fix: "Bear"** (`EntityReferenceWidgetTest::testWidget`). Can start before step 1 if the user prefers: the evidence is in `targets/drupal/README.md`, and the test runs locally. Begin with the request counter: does `assertExpectedAjaxRequest(9)` pass on an earlier request? Look at #3569225 first, and work on a new or reopened issue, never on someone else's merge request.
 5. **Contributed modules**, after core.
