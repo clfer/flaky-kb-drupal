@@ -1,7 +1,7 @@
 # dr-01: EntityReferenceWidgetTest::testWidget
 
 - Board record: `dr-01` · entry id: `Drupal\Tests\media_library\FunctionalJavascript\EntityReferenceWidgetTest::testWidget#a3ec60e0`, and the same test through its subclass `WorkspacesMediaLibraryIntegrationTest` · repository: `project/drupal` · base branch: `main`
-- CI failures: `The text "Bear" appears in the text of this page, but it should not.` at line 250, 241 jobs on 116 merge requests and branches, 68 of them passed on a retry (2026-09-24 to 12-22), of which 180 jobs on `main`, `12.0.x` and their merge requests, e.g. pipelines 1118745 (`!17049`), 1118699 (`!17483`), 1116749 (`12.0.x`).
+- CI failures: `The text "Bear" appears in the text of this page, but it should not.` at line 250, 241 jobs on 116 merge requests and branches, 68 of them passed on a retry (2026-09-24 to 12-22), of which 179 jobs on `main`, `12.0.x` and their merge requests, e.g. pipelines 1118745 (`!17049`), 1118699 (`!17483`), 1116749 (`12.0.x`).
 
 ## Intent
 The media library's name filter must update the list in the modal: with "Dog" typed, "Bear" leaves the page. Read in the test body and in #3613225, whose request counter is kept.
