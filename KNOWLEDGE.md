@@ -16,7 +16,7 @@ The method files name these by key, never by section number or file name.
 | **Cloud facts** | What cloud sessions can reach | none: local sessions only so far |
 | **Windows repro** | Reproducing CI-only flakes | not applicable: core's CI is Linux only; its "Repeat Class Test" job: `targets/drupal/README.md` |
 | **Conventions** | How the target marks flaky tests, its branch rules | `targets/<stack>/README.md`, "Random failures in core"; branches: `CHECKLIST.md` |
-| **Test runs** | Test commands, exclusions, known local failures | to be set once DDEV works (local setup) |
+| **Test runs** | Test commands, exclusions, known local failures | `targets/<stack>/README.md`, "Local test runs" |
 | **PR text** | Merge request text rules | `targets/<stack>/CHECKLIST.md` |
 | **Patterns** | Signature → cause → fix rows | `targets/<stack>/PATTERNS.md` |
 | **Lessons** | What investigations taught | `targets/<stack>/README.md` |
@@ -41,13 +41,13 @@ What `PROTOCOL.md` leaves to the analysis repository.
 - **Analysis checkout (`<kb>`):** `flaky-kb-drupal`, next to the core clone, so `../flaky-kb-drupal` from there.
 - **Environments:** none (local sessions only).
 - **Approvals:** none standing. Issues, comments and merge requests on drupal.org and git.drupalcode.org are posted by the user.
-- **Token use (user decision, 2026-12-22):** scans run without a token. The user's token serves single reads only (one job log, one merge request's comments) until the Drupal Association approves bulk reading. Every scripted request sends a user-agent that names the tool, and no personal data.
+- **Token use (user decision, 2026-12-22):** scans run without a token. The user's token serves single reads only (one job log, one merge request's comments) until the Drupal Association approves bulk reading. Sessions call the API with it for reading only (`glab api`, `GET`), whatever the token would allow. Every scripted request sends a user-agent that names the tool, and no personal data.
 - **Commit identity:** two values.
   - This repository: `Clément FERRIER <6459155+clfer@users.noreply.github.com>`, unsigned.
   - Drupal fix branches (`PROTOCOL.md` section 1 step 6a): email `57364-cferrier@users.noreply.drupalcode.org`, name as set in the core clone's local config, unsigned.
 - **Commit trailer:** Drupal fix branches: none, core forbids AI credit trailers (`targets/drupal/CHECKLIST.md`). Never `Claude-Session:`, here or there.
 - **Force-push:** never on this `main`. Issue forks are shared: no force-push without the user's yes.
-- **Test runner:** to be set: DDEV in the core clone (local setup in progress).
+- **Test runner:** DDEV in the core clone, never the host PHP: `targets/drupal/README.md`, "Local test runs".
 - **Review worktree:** to be set with the test runner.
 - **Pre-fix gate:** none beyond the failure-count gate. Upstream needs an issue before a merge request.
 - **Handovers:** no board yet, so none; state is in this file and `targets/drupal/README.md`.

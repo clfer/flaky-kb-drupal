@@ -38,6 +38,14 @@ Pipelines updated from 2026-09-23 to 2026-12-22 (`x-total` of `API/pipelines?sou
 - "Repeat Class Test": manual job of a merge request, runs one class 100 times by default (`REPEAT_TEST_CLASS`, `REPEAT_COUNT`). It is the upstream's own way to check a fix.
 - PHP 8.6 unit jobs may fail (`allow_failure`): leave them out of a scan.
 
+## Local test runs
+DDEV 1.25.6 in the core clone (`../drupal` from this repository), PHP 8.5, MariaDB 11.8, Selenium add-on. `ddev start` first, `ddev stop` after; one suite at a time for reliable timings. Checked on 2026-12-23:
+
+| Suite | Command | Result |
+|---|---|---|
+| Kernel | `ddev exec 'SIMPLETEST_DB=sqlite://localhost//dev/shm/kernel.sqlite vendor/bin/phpunit -c core/phpunit.xml.dist core/modules/media_library/tests/src/Kernel/MediaLibraryStateTest.php'` | 29 passed, 1 min 30 s |
+| Functional JavaScript | `ddev exec vendor/bin/phpunit -c core/phpunit.xml.dist core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php` | 5 passed, 1 skipped by core (#3569225), 1 min 44 s |
+
 ## Random failures in core
 - Issue title `[random test failure] Class::method`, tag "Random test failure", parent #2829040. Rules: `CHECKLIST.md`.
 - 28 commits on `main` from 2025-12-01 to 2026-12-23 mention random or intermittent failures (`git log -i -E --grep='random(ly)?( test)? fail|intermittent|flaky'`). Several contributors work on them: look for an open issue first.
@@ -57,7 +65,17 @@ Pipelines updated from 2026-12-16 to 2026-12-22 (UTC): failed ones of every sour
 | Those retried jobs whose failed test is named | 42 of 44 |
 | Distinct test + error pairs | 411, of which 45 on two refs or more, or passed on retry |
 
-**Nightwatch gap:** the 96 jobs ran on `11.5.x` (72), `11.x` (23) and `10.6.x` (1). In the 24 read, `nightwatch_output/minimal_report.json` says every test passed although the job failed. Only the job log can say why: read one or two with the token before planning a scan.
+**Nightwatch jobs that name no test: a broken environment, not a flake.** 96 jobs: `11.5.x` (72), `11.x` (23), `10.6.x` (1). Five logs read with the token on 2026-12-23, one request each (jobs 14909999, 14837773, 14701600, 14816880, 14735587):
+- The four of `11.5.x` and `11.x` are the same crash. `drupalHtmlBuilderTest.js` loads `jsdom` 31, which loads `undici` 8.12.4, which stops at `createZstdDecompress.bind`: "Cannot read properties of undefined (reading 'bind')". The PHP 8.3 image has Node 20.20.2; `undici` 8.12.4 needs Node 22.19 or later, `jsdom` 31.0.1 needs 22.22.2 or later. Core's `package.json` still accepts Node 20.
+- Started with #3625623 (2026-12-01, `cfa8f441` on `11.5.x`, `7b20c05a` on `11.x`), which moved `jsdom` from 27 to 31.
+- A passing job of the same branch (14908777, PHP 8.5 image) has Node 24.24.0 and passes that test.
+- Both attempts failed in all 50 pipelines that retried. The other 91 jobs were not read: same cause is inferred.
+- Nightwatch prints "PASSED" and writes no failure in its reports, because the file crashes before any test is registered. Only the exit code and the log show it.
+- `main` needs PHP 8.5, whose image has a recent Node: not affected.
+- No issue found on drupal.org with three searches ("drupalHtmlBuilderTest", "undici", "jsdom Node 20").
+- The `10.6.x` job is another failure: "Logging in as an admin user failed" in `a11yTestAdmin`, also absent from the JUnit file. That branch is no longer supported.
+
+For a scan: treat a Nightwatch job on `11.x` or `11.5.x` that fails on every attempt and names no test as this known breakage, until it is fixed upstream.
 
 ### Strongest signals
 "Refs" counts merge requests and branches. A test failing on several refs can also be broken on a branch: only a pass on retry, or unrelated merge requests, points to flakiness.
