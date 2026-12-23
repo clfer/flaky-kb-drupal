@@ -21,7 +21,7 @@ The method files name these by key, never by section number or file name.
 | **Patterns** | Signature → cause → fix rows | `targets/<stack>/PATTERNS.md` |
 | **Lessons** | What investigations taught | `targets/<stack>/README.md` |
 | **Fix log** | One line per finished fix | `targets/<stack>/FIXES.md` |
-| **Checklist** | The upstream's contribution rules | `targets/<stack>/CHECKLIST.md` |
+| **Checklist** | The upstream's contribution rules | `targets/<stack>/CHECKLIST.md`; the steps from a local commit to a merged change: `targets/<stack>/CONTRIBUTING.md` |
 | **Environment file** | A cloud environment | none |
 
 A file exists only when it has content.
@@ -62,9 +62,11 @@ What `PROTOCOL.md` leaves to the analysis repository.
 ## Next steps
 Written on 2026-12-23. One session per step, in this order unless the user says otherwise. Remove a step once it is done.
 
+`dr-01` and `dr-02` get one drupal.org issue each (user decision, 2026-12-23). How to open them: `targets/drupal/CONTRIBUTING.md`.
+
 1. **`dr-02`, the second failure of the media library test** (`EntityReferenceWidgetTest::testWidget`, line 370, "false is true"): the test fix is ready in the local core clone, not pushed; its independent review is still to do. Then the user opens the drupal.org issue and its fork. Notes: `repro/media-library-open-button-disabled/README.md`.
 2. **`dr-01`, "Bear"** (`EntityReferenceWidgetTest::testWidget`): the test fix is reviewed (GREEN, 2026-12-23) and ready in the local core clone, not pushed. The user opens the drupal.org issue and its fork; then the commit title takes the issue number. `commit-code-check.sh` passes. Notes: `repro/media-library-widget-tab-request/README.md`. The product bug behind it is a second issue, for the user to decide.
-3. **The next causes**, one fixer each, in the order of `flaky-scan/drupal/SCAN-2026-12-23.md`, "Causes to fix, best first": the SQLite lock of Nightwatch, then the click of `drupalInstallModule` (read the work on #3600807 first).
+3. **The next causes**, one fixer each, in the order of `flaky-scan/drupal/SCAN-2026-12-23.md`, "Causes to fix, best first": the SQLite lock of Nightwatch. The click of `drupalInstallModule` (`dr-04`) is fixed locally: its independent review is still to do, then the user comments on #3600807, whose merge request has the same idea but no longer applies. Notes: `repro/nightwatch-module-filter-click/README.md`.
 4. **Contributed modules**, after core.
 
 Waiting on the user, no hurry:
