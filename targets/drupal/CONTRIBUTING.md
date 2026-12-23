@@ -18,7 +18,13 @@ Core issues are still on drupal.org; code, merge requests and CI are on GitLab. 
 ### 1. Issue (user)
 1. Look once more for an open issue: children of [#2829040](https://www.drupal.org/node/2829040), tag "Random test failure", and the name of the test. One exists: work there.
 2. A closed (fixed) issue is not reopened: open a new one that links to it ([Status field](https://classic.drupal.org/docs/develop/issues/fields-and-other-parts-of-an-issue/issue-status-field)).
-3. Open the form with the parent already set: <https://classic.drupal.org/node/add/project-issue/drupal?field_issue_parent_link=https%3A//www.drupal.org/node/2829040>.
+3. Open the form already filled: a session gives the link, for one issue, with its title and component (URL-encoded). It saves nothing until the user does.
+
+```
+https://classic.drupal.org/node/add/project-issue/drupal?title=<title>&field_issue_parent_link=https%3A%2F%2Fwww.drupal.org%2Fnode%2F2829040&categories=1&priorities=400&status=1&version=main&component=<component>&tags=Random%20test%20failure
+```
+
+The parameters are those of the "Clone issue" link on every issue page: category 1 is Bug report, priority 400 Critical and 200 Normal, status 1 Active. That link has none for the summary or the related issues: fill these by hand. Not tried signed in. `robots.txt` forbids `/node/add/` to scripts: only the user opens it.
 
 | Field | Value |
 |---|---|
