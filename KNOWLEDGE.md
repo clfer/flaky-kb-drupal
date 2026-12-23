@@ -4,7 +4,7 @@ What this analysis knows about the flaky tests of Drupal: core first (`project/d
 
 This repository (`clfer/flaky-kb-drupal`, branch `main`) is public. It holds this analysis and the method, taken from `clfer/flaky-kb` with `git merge` (key **Method**) and never edited here. Its sibling `clfer/flaky-kb-clfer` holds the analysis of repositories hosted on GitHub.
 
-**State (2026-12-23): the method reads GitLab, the first scan of 90 days is running.** Drupal's code, CI and merge requests are on its own GitLab, `git.drupalcode.org`; how the scanner reads it: `flaky-scan/README.md`, "GitLab". Findings of the exploration: `targets/drupal/README.md`. What to do next: "Next steps" below.
+**State (2026-12-23): first scan of 90 days done** (`flaky-scan/drupal/SCAN-2026-12-23.md`), one fix reviewed (`dr-01`). Drupal's code, CI and merge requests are on its own GitLab, `git.drupalcode.org`; how the scanner reads it: `flaky-scan/README.md`, "GitLab". Findings of the exploration: `targets/drupal/README.md`. What to do next: "Next steps" below.
 
 **To start a session:** read `PROTOCOL.md`, `LOCAL.md`, this file, then `targets/drupal/`. Where `targets/drupal/CHECKLIST.md` and the method differ, the checklist wins.
 
@@ -55,14 +55,14 @@ What `PROTOCOL.md` leaves to the analysis repository.
 - **Pre-fix gate:** none beyond the failure-count gate. Upstream needs an issue before a merge request.
 - **Handovers:** on the board.
 - **Bots to ignore:** to be set.
-- **Candidates page:** none yet.
+- **Candidates page** (`board/README.md` section 3): <https://clfer.github.io/flaky-kb-drupal/>, public, rebuilt by `.github/workflows/pages.yml` on each push to `main` that changes the scans or the page.
 - **Examples of PROTOCOL.md rules:** none yet.
 - **Examples of PATTERNS.md rows:** none yet.
 
 ## Next steps
 Written on 2026-12-23. One session per step, in this order unless the user says otherwise. Remove a step once it is done.
 
-1. **Finish the first scan** (`flaky-scan/drupal/`, 2026-09-24 to 2026-12-22): `collect` resumes where it stopped, then `collect --all-runs`, `all`, `link --quick`, `all`, `scan-report`. Check it as `targets/drupal/GITLAB-SUPPORT.md` "Verification" says, triage, and publish the Candidates site.
+1. **Second failure of the media library test** (`EntityReferenceWidgetTest::testWidget`, line 370, "false is true"): 137 failed jobs, not covered by `dr-01`. Then the other entries of `flaky-scan/drupal/SCAN-2026-12-23.md`, "Strongest entries without a cause".
 2. **`dr-01`, "Bear"** (`EntityReferenceWidgetTest::testWidget`): the test fix is reviewed (GREEN, 2026-12-23) and ready in the local core clone, not pushed. The user opens the drupal.org issue and its fork; then the commit title takes the issue number and `commit-code-check.sh` is run. Notes: `repro/media-library-widget-tab-request/README.md`. The product bug behind it is a second issue, for the user to decide.
 3. **Contributed modules**, after core.
 

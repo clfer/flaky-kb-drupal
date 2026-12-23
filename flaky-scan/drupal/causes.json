@@ -1,0 +1,16 @@
+{
+ "media-library-tab-request": {
+  "actionable": "",
+  "actionable_by": "",
+  "actionable_on": "",
+  "actionable_why": "",
+  "board": "dr-01",
+  "evidence": [
+   "repro/media-library-widget-tab-request/README.md"
+  ],
+  "fix_idea": "",
+  "mechanism": "The test closes the modal before the response of its last tab request; the leftover view takes the filter form of the next modal, so the name filter updates nothing",
+  "ticket": "",
+  "title": "Media library: a tab response after its modal closes"
+ }
+}

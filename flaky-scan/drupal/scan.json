@@ -1,0 +1,73 @@
+{
+ "base_branch": "main",
+ "broken_run_max_entries": 30,
+ "candidate_min_branches": 2,
+ "events": [
+  "merge_request_event",
+  "push",
+  "schedule"
+ ],
+ "gitlab": {
+  "delay": 0.5,
+  "forks": true,
+  "host": "git.drupalcode.org"
+ },
+ "known_breakages": [
+  {
+   "branch": "11\\.(5\\.)?x",
+   "job": "Nightwatch",
+   "label": "Nightwatch: jsdom 31 needs a newer Node than the PHP 8.3 image has (since #3625623)"
+  }
+ ],
+ "parser": {
+  "component_regex": "^(?:Drupal\\\\\\w+(?:\\\\Core)?\\\\|Tests\\.)(\\w+)",
+  "data_set_in_key": true,
+  "drop_flaky_patterns": [
+   "ordering / leftover state"
+  ],
+  "infra": [
+   [
+    "connect to selenium|Unable to execute request for an existing session: (?:Failed to execute request|Connection error) \\(POST http://localhost|New session request timed out|Empty reply from server",
+    "INFRA browser server (Selenium) unreachable"
+   ],
+   [
+    "Invalid database connection|DatabaseConnectionRefusedException|SQLSTATE\\[\\w+\\] \\[2002\\]|MySQL server has gone away|Failed to connect to your database server",
+    "INFRA database server unreachable"
+   ]
+  ],
+  "maintained_branches_regex": "^(main|1[12]\\.(\\d+\\.)?x)$",
+  "report_max_failures": 50,
+  "report_root": "^/builds/",
+  "series_any_job": true,
+  "sig_rules": [
+   [
+    "\\btest\\d{6,}(?=[a-z_])",
+    "test<n>"
+   ]
+  ]
+ },
+ "repo": "project/drupal",
+ "since": "2026-09-24",
+ "skip_jobs": "Repeat Class Test",
+ "test_jobs": "PHPUnit|Nightwatch|^Unit tests",
+ "tracker": {
+  "closed": [
+   "2",
+   "3",
+   "5",
+   "6",
+   "7",
+   "17",
+   "18"
+  ],
+  "created": "created",
+  "delay": 10,
+  "issue": "https://www.drupal.org/node/{number}",
+  "items": "list",
+  "number": "nid",
+  "state": "field_issue_status",
+  "title": "title",
+  "url": "https://classic.drupal.org/api-d7/node.json?type=project_issue&field_project=3060&taxonomy_vocabulary_9=38290"
+ },
+ "until": "2026-12-22"
+}
