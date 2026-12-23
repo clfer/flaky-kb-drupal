@@ -1,0 +1,26 @@
+diff --git a/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php b/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php
+index 06c25b6872e..d02539466e2 100644
+--- a/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php
++++ b/core/modules/media_library/tests/src/FunctionalJavascript/EntityReferenceWidgetTest.php
+@@ -367,8 +367,9 @@ public function testWidget(): void {
+     // Assert the open button is disabled.
+     $open_button = $this->assertElementExistsAfterWait('css', '.js-media-library-open-button[name^="field_twin_media"]');
+     $this->assertTrue($open_button->hasAttribute('data-disabled-focus'));
+-    $this->assertTrue($open_button->hasAttribute('disabled'));
++    // The button takes the focus first, then is disabled after a short delay.
+     $this->assertJsCondition('jQuery("#field_twin_media-media-library-wrapper .js-media-library-open-button").is(":disabled")');
++    $this->assertTrue($open_button->hasAttribute('disabled'));
+ 
+     // Ensure that the selection completed successfully.
+     $assert_session->pageTextNotContains('Add or select media');
+@@ -402,8 +403,9 @@ public function testWidget(): void {
+     $assert_session->elementTextNotContains('css', '#field_twin_media-media-library-wrapper', 'Snake');
+     // Assert the open button is disabled.
+     $this->assertTrue($assert_session->elementExists('css', '.js-media-library-open-button[name^="field_twin_media"]')->hasAttribute('data-disabled-focus'));
+-    $this->assertTrue($assert_session->elementExists('css', '.js-media-library-open-button[name^="field_twin_media"]')->hasAttribute('disabled'));
++    // The button takes the focus first, then is disabled after a short delay.
+     $this->assertJsCondition('jQuery("#field_twin_media-media-library-wrapper .js-media-library-open-button").is(":disabled")');
++    $this->assertTrue($assert_session->elementExists('css', '.js-media-library-open-button[name^="field_twin_media"]')->hasAttribute('disabled'));
+ 
+     // Assert the selection is cleared when the modal is closed.
+     $this->openMediaLibraryForField('field_unlimited_media');

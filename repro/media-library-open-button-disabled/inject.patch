@@ -1,0 +1,13 @@
+diff --git a/core/modules/media_library/js/media_library.widget.js b/core/modules/media_library/js/media_library.widget.js
+index b9f5b8a5cb1..ca272c9b9bb 100644
+--- a/core/modules/media_library/js/media_library.widget.js
++++ b/core/modules/media_library/js/media_library.widget.js
+@@ -99,7 +99,7 @@
+         // the focus as well before the button is disabled.
+         setTimeout(() => {
+           $(button).attr('disabled', 'disabled');
+-        }, 50);
++        }, 2000);
+       });
+     },
+   };

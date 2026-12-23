@@ -35,7 +35,7 @@ Independent review on 2026-12-23: **GREEN**. The reviewer reproduced the CI fail
 
 On `11.5.x` and `11.x`, #3613225 is missing: its backport comes first.
 
-The same test also fails at line 370, "Failed asserting that false is true" (121 jobs, and 19 at line 367 on older branches): the open button is not yet disabled after the insertion. Another cause, not covered by this fix.
+The same test also fails at line 370, "Failed asserting that false is true" (121 jobs, and 19 at line 367 on older branches): the open button is not yet disabled after the insertion. Another cause, not covered by this fix: `dr-02`, `repro/media-library-open-button-disabled/README.md`.
 
 ## Links
 - Pattern row: `targets/drupal/PATTERNS.md`
