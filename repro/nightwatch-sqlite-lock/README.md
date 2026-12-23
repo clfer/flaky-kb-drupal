@@ -64,10 +64,12 @@ Independent review on 2026-12-23: **GREEN** on `c461ae622ed`, by a separate sess
 - `TestSiteApplicationTest` (SQLite and MariaDB), `InstallTest` and `commit-code-check.sh` pass. The full Nightwatch suite was not run again.
 - Older gap, not fixed here: parallel installs can also collide when they create `sites/simpletest` (`TestSiteInstallCommand.php:206`). The CI creates it first.
 
-**Not done:** a run on Drupal's CI. The commit title needs the issue number.
+Issue: [#3649267](https://www.drupal.org/node/3649267), opened by the user on 2026-12-23. The commit is now `cc66fc942eb`: same code as the reviewed one, only the title changed, to take the issue number.
+
+**Not done:** the issue fork, the merge request, a run on Drupal's CI.
 
 ## Draft for the drupal.org issue
-To rewrite in the user's own words (`targets/drupal/CHECKLIST.md`, "AI"). Steps: `targets/drupal/CONTRIBUTING.md`. Title: `[random test failure] Nightwatch tests on SQLite: database is locked`. Component: `sqlite db driver`, as #3055983. Related: #3055983.
+Used for #3649267, reworded by the user (`targets/drupal/CHECKLIST.md`, "AI"). Steps: `targets/drupal/CONTRIBUTING.md`. Title: `[random test failure] Nightwatch tests on SQLite: database is locked`. Component: `sqlite db driver`, as #3055983. Related: #3055983.
 
 > Nightwatch tests on SQLite fail at random with "SQLSTATE[HY000]: General error: 5 database is locked", while `test-site.php install` runs. Examples: https://git.drupalcode.org/project/drupal/-/jobs/12861723 and https://git.drupalcode.org/project/drupal/-/jobs/14848394. I found 462 failed jobs between 1 October and 22 December 2026, most of them since mid-October, on `main` and `12.0.x` above all.
 >
@@ -83,4 +85,4 @@ To rewrite in the user's own words (`targets/drupal/CHECKLIST.md`, "AI"). Steps:
 
 ## Links
 - Pattern row: `targets/drupal/PATTERNS.md`
-- No drupal.org issue found (issues tagged "Random test failure", two web searches, `git log` on the supported branches). #3055983 (2025-11-25) fixed other SQLite locks, in transactions.
+- No earlier drupal.org issue found (issues tagged "Random test failure", two web searches, `git log` on the supported branches). #3055983 (2025-11-25) fixed other SQLite locks, in transactions.

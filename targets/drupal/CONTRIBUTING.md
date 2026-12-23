@@ -24,7 +24,7 @@ Core issues are still on drupal.org; code, merge requests and CI are on GitLab. 
 https://classic.drupal.org/node/add/project-issue/drupal?title=<title>&field_issue_parent_link=https%3A%2F%2Fwww.drupal.org%2Fnode%2F2829040&categories=1&priorities=400&status=1&version=main&component=<component>&tags=Random%20test%20failure
 ```
 
-The parameters are those of the "Clone issue" link on every issue page: category 1 is Bug report, priority 400 Critical and 200 Normal, status 1 Active. That link has none for the summary or the related issues: fill these by hand. Not tried signed in. `robots.txt` forbids `/node/add/` to scripts: only the user opens it.
+The parameters are those of the "Clone issue" link on every issue page: category 1 is Bug report, priority 400 Critical and 200 Normal, status 1 Active. That link has none for the summary or the related issues: fill these by hand. Tried signed in for #3649267: title, category, priority, status, version, component and tag are filled; the parent was empty once saved, so check it. `robots.txt` forbids `/node/add/` to scripts: only the user opens it.
 
 | Field | Value |
 |---|---|
