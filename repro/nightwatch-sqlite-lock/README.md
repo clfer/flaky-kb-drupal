@@ -64,9 +64,9 @@ Independent review on 2026-12-23: **GREEN** on `c461ae622ed`, by a separate sess
 - `TestSiteApplicationTest` (SQLite and MariaDB), `InstallTest` and `commit-code-check.sh` pass. The full Nightwatch suite was not run again.
 - Older gap, not fixed here: parallel installs can also collide when they create `sites/simpletest` (`TestSiteInstallCommand.php:206`). The CI creates it first.
 
-Issue: [#3649267](https://www.drupal.org/node/3649267), opened by the user on 2026-12-23. The commit is now `cc66fc942eb`: same code as the reviewed one, only the title changed, to take the issue number.
+Issue: [#3649267](https://www.drupal.org/node/3649267), opened by the user on 2026-12-23. Pushed the same day to its fork, branch `3649267-random-test-failure`, commit `ff6df853439`: same change as the reviewed commit, rebased on `main`, with the issue number in the title.
 
-**Not done:** the issue fork, the merge request, a run on Drupal's CI.
+**Not done:** the merge request, a run on Drupal's CI.
 
 ## Draft for the drupal.org issue
 Used for #3649267, reworded by the user (`targets/drupal/CHECKLIST.md`, "AI"). Steps: `targets/drupal/CONTRIBUTING.md`. Title: `[random test failure] Nightwatch tests on SQLite: database is locked`. Component: `sqlite db driver`, as #3055983. Related: #3055983.
