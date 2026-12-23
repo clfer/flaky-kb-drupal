@@ -30,8 +30,8 @@ Runs of 2026-12-23, on `main` (1e07b880):
 | unchanged | injected | displace, focus trap | both fail, 1 run each, with the CI messages |
 | merge request 17644 | injected | same | both pass, 1 run each |
 | `fix.patch` | injected | same, then `expandCollapseTest`, `drupalInstallModuleTest` | all pass, 1 run each |
-| unchanged | unchanged | `expandCollapseTest` | 2 failures of this cause in 4 runs |
-| `fix.patch` | unchanged | `expandCollapseTest` | 0 failures of this cause in 5 runs |
+| unchanged | unchanged | `expandCollapseTest` (4 runs), `navigationDisplaceTest` (3 runs) | 2 failures of this cause in 7 runs, one in each file |
+| `fix.patch` | unchanged | `expandCollapseTest` (5 runs), `navigationDisplaceTest` (3 runs) | 0 failures of this cause in 8 runs |
 | unchanged and `fix.patch` | unchanged | 10 modules one by one | 0 failures in 10 installs each |
 | merge request 17644 | unchanged | `drupalInstallModuleTest` | fails: no support for a list of modules |
 | `fix.patch` | form that installs nothing (mutation) | `drupalInstallModuleTest` | fails, as it must |
