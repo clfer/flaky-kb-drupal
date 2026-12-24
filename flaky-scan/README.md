@@ -14,7 +14,11 @@ candidates           ──► out/candidates/*.md + README.md + candidates.json
 pipe                 ──► stdout JSON                   board pipe counts: to_classify (unknown, status new) and candidates (flaky, new/regressed), among the listed candidates with no board record
 annotate             ──► manual.json + out/backlog.json    status / owner / notes (`--notes` replaces, `--append-notes` adds a dated line) / classification_override / fixed_by / board / cause; `--accept-suggested T|D` confirms a suggested verdict
 cause                ──► causes.json                   create or edit a cause: title, mechanism, evidence, fix idea, board record
+claim                ──► origin's main                 at Pick: the board record of a cause or entry, committed and pushed ("Claiming" below)
 backfill --repo      ──► manual.json + out/ fixed_by         from "fixed by #NNNN" notes (merge commit found with git log)
+close                ──► origin's main                 after the merge: a fix's entries `fixed` in every directory, with its fix-log row ("Closing" below; no --dir)
+release              ──► origin's main                 a fix ended unmerged: its board record off the causes and open entries ("Releasing" below; no --dir)
+fix-states           ──► origin's main                 every board record's coarse state, for the site: fix-states.json ("Fix states" below; no --dir)
 seen                 ──► stdout                        run already classified? error already seen? already fixed?
 extract [--refresh]  ──► extracts/<job>.txt            the failure output of each cached job log and its surroundings (committable)
 rebuild-check        ──► stdout                        is out/backlog.json what the committed inputs alone give?
@@ -35,8 +39,8 @@ Every command takes `--dir <state dir>` (`symfony`, `pr`, `ai`, `ux`, `maker-bun
 | `allruns.jsonl` | every completed run of the window, green ones included (`collect --all-runs`): `run_id, workflow, event, branch, sha, created_at, conclusion, run_attempt`. Used to detect series (branch breakages). |
 | `runs.jsonl` | run ledger: `run_id, workflow, event, branch, sha, date, conclusion, failed_job_ids, parsed_job_ids, unattributed_job_ids`. `collect`/`ingest-mcp` skip a run listed here unless `--force`. |
 | `failures.jsonl` | every (failure, job) record, each failure written once. A failure line holds `key, sig, kind, section, component, excerpt` and `jobs`, the ids of the jobs it was read in (the same test with another excerpt or component is another line). A job line holds `job_id, run_id, job`. The record of a failure in a job is those two lines plus `branch, workflow, event, sha, date, base` of the run in `runs.jsonl`, so the two files are committed together; a job with no job line, or a run missing from `runs.jsonl`, stops the command. Records of jobs whose log isn't in your `cache/` are kept, so an agent without the cache never loses history. A line with a key and no `jobs` is a whole record (the layout before 2026-12-14): it is still read, and the next `parse` rewrites the file. A line of section `notice` or `deprecation` is read with that kind whatever its stored `kind` (notices were kind `test` before 2026-12-15), so is a `risky` or `warning` line whose excerpt is one of PHPUnit's remarks on the test's code (`phpunit` parser below; kind `test` before 2026-12-16), and a line of kind `deprecation` outside those sections gets the kind of its subject (`phpunit` parser below; such subjects were all kind `deprecation` before 2026-12-15): no log is re-read. |
-| `manual.json` | entry id → non-default manual fields (+ `links`, `links_searched`, `regressed_runs`, `suggested`: rule T's result, **Suggested verdicts** below). Written by `annotate`, `link`, `backfill`, `classify --repo`. Committed. |
-| `causes.json` | cause slug → `title`, `mechanism`, `evidence` (list of lines), `fix_idea`, `board` (the record of its fix, set at Pick; one cause per record at most). Written by `cause`. Committed. |
+| `manual.json` | entry id → non-default manual fields (+ `links`, `links_searched`, `regressed_runs`, `suggested`: rule T's result, **Suggested verdicts** below). Written by `annotate`, `claim`, `close`, `link`, `backfill`, `classify --repo`. Committed. |
+| `causes.json` | cause slug → `title`, `mechanism`, `evidence` (list of lines), `fix_idea`, `board` (the record of its fix, set at Pick; one cause per record at most). Written by `cause` and `claim`. Committed. |
 | `out/backlog.json` | entries keyed `key#sig` (derived, git-ignored). Manual fields: `status`, `owner`, `notes`, `classification_override`, `fixed_by {pr, merged_at, commits{branch: sha}}`, `board` (board record, e.g. `fix-12`), `cause` (slug of `causes.json`). Computed: `fix_check {open_branches, regressed_runs}`, `suggested` (the suggested verdicts shown, `[{rule, evidence}]`, only when there is one) and `suggest_check` (rule T's result that `manual.json` `suggested` keeps). |
 | `extracts/<job>.txt` | what triage, fixer and reviewer read of a failed job, from its cached log (`extract`): `artisan test` (Collision) and PHPUnit output alike. Kept lines are `<line number>: <line>`, timestamps kept, colours stripped, URLs cut to their host, `...` at each gap: the header line (`# job <id> run <id> <name> (<n> lines; extract v<N>)`); each failed (`⨯`) or warned (`!`) test of the Collision listing with 3 lines before, 1 after and its class header; each failure block (Collision `FAILED …`, PHPUnit `N) Class::method`) up to 60 lines or the next block; the summary lines (`Tests:`, `Duration:`, `Time:`, `ERRORS!`, `FAILURES!`, `OK (`, `There were N …`); the 25 lines before and 2 after each `##[error]`, PHP fatal, segmentation fault, premature end or `KO src/…` line; every `##[group]Run` step header. The content depends on the log alone (a rebuild gives the same bytes); a file of the current version newer than its cached log is kept unless `--refresh`, without reading the log; an older version, or a log replaced since (`resolve --full-logs`, `collect --refresh`), is rebuilt and rewritten when its bytes change. An analysis may commit the directory: measured at 8.8 % of the log text on 172 symfony PHPUnit logs, each test record's excerpt found in its job's extract. Not git-ignored. |
 | `out/broken_runs.json` | the runs `classify` left out of the backlog (**Broken runs** below): `limit`, `entries_left_out`, `records_left_out`, `runs` (`run_id, branch, event, date, entries`) (derived, git-ignored). |
@@ -281,7 +285,7 @@ the listing lacks, with the `collect --all-runs` window that lists them, or out-
 `?` or empty takes the listing's, and a pull_request branch stored bare (collected before 2026-12-02, when PR runs got
 their `<head owner>:<head branch>` label) takes the listing's label. An older state directory is migrated by `all`
 after a `collect --all-runs` over its window; `cache/runs/` files keep the bare name and are completed on each read.
-Run `collect --reruns` after every `collect`: the failed first attempts of runs that passed after a re-run enter the scan only through it, and they are where the flakes people re-run are. `collect --reruns` fetches the failed jobs of the earlier attempts of runs that passed after a re-run; it lists the green runs 7 days at a time, because the runs API returns at most 1000 results per query. `collect` lists the failed runs the same way and warns when a week reaches 1000 (before 2026-12-19 it listed the whole window at once and lost the rest).
+Run `collect --reruns` after every `collect`: the failed first attempts of runs that passed after a re-run enter the scan only through it, and they are where the flakes people re-run are. `collect --reruns` fetches the failed jobs of the earlier attempts of runs that passed after a re-run. Every listing of runs (`collect`, `--reruns`, `--all-runs`, and the two of `report`) goes 7 days at a time, because the runs API returns at most 1000 results per query and says nothing of the rest: a week that reaches 1000 is listed again in halves, down to one day, and a single day that still reaches it is reported (`! <workflow> <event> <day>: ... some may be missing`). Before 2026-12-24 only `collect` warned, and `--reruns` and `--all-runs` lost the rest of a full week without a word: an allruns.jsonl of a repository with such weeks, collected before then, needs `collect --all-runs` and `collect --reruns` again over them.
 
 ## Suggested verdicts
 Two rules suggest the verdict `real` for an entry a triage would otherwise read by hand: status `new`, class `unknown` (override included), kind `test`, every failure on one branch that `maintained_branches_regex` does not match (a feature or PR branch). On several branches or a maintained one they prove nothing, so no other entry gets a suggestion. A suggestion changes no class and no group: the entry stays in `todo` / `unknown` until someone confirms it.
@@ -315,8 +319,8 @@ Open leads:
 | 2 | status `fixed` and still a candidate: a branch the fix does not reach (`fix_check.open_branches`, out-of-scope branches apart) | `regressed` / `open` | bring the fix to that branch |
 | 3 | status `fixed` | `others` / `fixed` | none |
 | 4 | a CI entry (class `infra`, override included, or kind `fatal`) with a cause that `causes.json` holds | `ci` (card group) | give the card its verdict (`cause --actionable`), or fix the environment |
-| 5 | a board record: its cause's (`causes.json` `board`), else the entry's own | `board` | the fix's record on the Flaky tests tab |
-| 6 | a cause that `causes.json` holds | `analyzed` | start a fixer from the card (its `ticket` first where the analysis has a pre-fix gate) |
+| 5 | a board record, its cause's (`causes.json` `board`), else the entry's own; status `not-flaky` or `wontfix`: `others` / `ruled` | `board` | the fix's record on the Flaky tests tab |
+| 6 | a cause that `causes.json` holds; status `not-flaky` or `wontfix`: `others` / `ruled` | `analyzed` | start a fixer from the card (its `ticket` first where the analysis has a pre-fix gate) |
 | 7 | a CI entry with status `not-flaky` or `wontfix` | `others` / `ruled` | none: closed by a triage |
 | 8 | a CI entry (any other status) | `todo` / `ci` | attach it to a CI card (`annotate --status triaged --cause`) |
 | 9 | kind `unattributed` | `others` / `unattributed` | `resolve` |
@@ -327,16 +331,17 @@ Open leads:
 
 A watch is an entry with status `triaged`, class `unknown` and no board record. It expires when none of its failures, out-of-scope branches apart, falls in the `WATCH_DAYS` (90) days before scan.json `until` (the end of the scan, so a rebuild on another day files it the same way; no `until`, no expiry): it then leaves the candidates. GitHub keeps job logs about that long (`PROTOCOL.md` section 0, log retention). `candidate_scopes` and `board_group` share these rules, so no fixer target sits in Others and the fixed entries a fix does not reach are the only candidates of status `fixed`.
 
-This table is the matching order. The site shows the groups in another one, across all repositories: To fix (`analyzed`; causes with one failure in a "Failed once" fold), Regressed, To analyze (`todo`), CI environment (`ci`), Triaged, With a fix record (`board`), Others; only To fix is open by default (`board/README.md` section 1).
+This table is the matching order. The site shows the groups in another one, across all repositories: To fix (`analyzed`; causes with one failure in a "Failed once" fold), Regressed, To analyze (`todo`), CI environment (`ci`), Triaged, With a fix record (`board`), Others. It shows two pairs in parts (`SITE_SPLITS`, told apart by `pages`): `board` by the state of the fix, `others` / `fixed` by who fixed it. Only To fix is open by default (`board/README.md` section 1).
 
-The site's page lists these groups in its HTML. `BOARD_GROUPS` holds the pairs `board_group` returns; the selftest checks it against every pair `board_group`'s code can return and against `board/pages/index.html`. A record whose pair the page does not list shows under **Group not listed**, and a warning names the pair (a card's group too), so no record leaves the page unseen.
+The site's page lists these groups in its HTML. `BOARD_GROUPS` holds the pairs `board_group` returns; the selftest checks it against every pair `board_group`'s code can return and, `SITE_SPLITS` applied, against `board/pages/index.html`. A record whose pair the page does not list shows under **Group not listed**, and a warning names the pair (a card's group too), so no record leaves the page unseen.
 
 ## Causes
 A cause groups the entries one mechanism explains, so one fix covers them all and the fixer gate counts their failures together. It holds one type of entry only: flaky entries, state-leak entries (a state-leak card), or CI entries (a CI environment card, fixed outside the tests).
 ```bash
 python3 flaky_scan.py --dir symfony cause tmpdir-race --title '…' --mechanism '…' --evidence 'triage: …' --evidence '…' --fix-idea '…'
 python3 flaky_scan.py --dir symfony annotate 'testFoo#3afb12cd' --cause tmpdir-race     # '' removes it
-python3 flaky_scan.py --dir symfony cause tmpdir-race --board fix-12                    # at Pick; '' removes it
+python3 flaky_scan.py --dir symfony claim tmpdir-race --board fix-12                    # at Pick ("Claiming" below)
+python3 flaky_scan.py --dir symfony cause tmpdir-race --board ''                        # removes the record
 python3 flaky_scan.py --dir symfony cause tmpdir-race --ticket '<ref>'                  # pre-fix gate met; '' removes it
 python3 flaky_scan.py --dir symfony annotate 'FATAL Allowed memory#1a2b3c4d' --status triaged --cause runner-oom   # a CI entry
 python3 flaky_scan.py --dir symfony cause runner-oom --actionable no --by <who> --why '<text>'                     # '' clears it
@@ -348,13 +353,71 @@ A state-leak cause's title names the state that leaks (a static property, a sing
 
 **CI environment cards.** A cause of CI entries is a CI card. Its verdict is four fields of the cause: `actionable` (`yes`: the team will fix the environment; `no`: it will not), `actionable_by`, `actionable_why` and `actionable_on` (the UTC date of the `cause --actionable` call, set by the command). `--actionable yes|no` needs `--by` and `--why`; `--actionable ''` clears the four; `--by` and `--why` go with a verdict only. `cause --actionable yes|no` refuses a cause that has a test entry: a flaky entry the team will not fix takes status `wontfix`. A CI card's state (its `group` subgroup in `groups.json`): `torule` (no verdict), `repeat` (verdict `no` and a member failed on a UTC day strictly after `actionable_on`), `fix` (verdict `yes`), `parked` (verdict `no`, no failure since); the site shows `torule` and `repeat` first. A CI card stays in its group when its cause holds a board record, and shows the record; it has no fixer prompt, and may hold a `ticket`.
 
+## Claiming
+```bash
+python3 flaky-scan/flaky_scan.py --dir flaky-scan/symfony claim tmpdir-race --board fix-12           # a cause
+python3 flaky-scan/flaky_scan.py --dir flaky-scan/symfony claim 'testRender#1b60bd89' --board fix-12 # an entry with no cause
+```
+Prints one line. The board is private and out of its reach: reserve the number there first.
+
+| exit code | meaning |
+|---|---|
+| 0 | `claimed`: the record is on `main`, by this call or an earlier one with the same id |
+| 3 | `already taken: … is <id>`: another record holds the cause, an open member of it, or the entry, here or in a directory that shares decisions (`inherit_decisions_from`); nothing was written |
+| 1 | `nothing claimed`, and why: unknown cause, several entries matched, an entry to claim through its cause, an entry or cause to claim in the directory decisions come from, no commit identity, push refused; or `not known if claimed` (the network failed after a push): run it again with the same id |
+
+The commit (`[A] <dir>: <id> claims <what>`, unsigned, the identity of git's config or environment, one file) is built on the `main` just fetched from `origin`, not in the checkout. So it works from any branch, publishes no other commit, and touches no uncommitted file; a cause that is not on `main` yet has to be pushed first. A rejected push starts again from the new `main`, check included, 5 attempts at most. Then the checkout's branch is fast-forwarded to `main`; when it cannot be (commits of its own, a file being edited) the line says `checkout not updated` and why, the checkout is left as it is, and the claim holds: `git pull --no-rebase origin main` when you need it there. `out/` is not rebuilt.
+
+A reopened entry (fixed, failing again) keeps its old record, so `claim` answers `already taken`: release that record first ("Releasing" below).
+
+## Closing
+```bash
+python3 flaky-scan/flaky_scan.py close --list fix-10 fix-12 ux-08          # which of these final records are not closed
+python3 flaky-scan/flaky_scan.py close fix-12 --log-file targets/symfony/FIXES.md --log '| fix-12 | … |'
+```
+`/flaky-kb-board-refresh` runs it (step 8 of the skill). It sets `status: fixed` and `fixed_by` on the entries of a merged fix, in every state directory, commits and pushes as `claim` does ("Claiming"), all files in one commit. Closing twice changes nothing.
+
+- **Entries:** those of status `fix-proposed` (the fixer set it on what the fix covers) whose own `board` is the record, or that have none and whose cause holds the record.
+- **The merge** is read with `gh`: the pull request of `pull-requests.json`, or `--pr` (a rejected fix that another one replaced). When `gh` cannot read it: `--fixed-by`, `--merged-at`, `--fix-commit`, as for `annotate`; on a GitLab `--fixed-by` is the issue's number and is required.
+- **The fix-log row** is placed by id, highest first; a record that has one keeps it. A file that does not exist is created with the text of `--log`, table header included.
+
+| line printed | what to do |
+|---|---|
+| `left open, <status>` | an entry of the record the fixer did not mark. If its notes say this fix covers it, `--also '<regex>'`; else leave it |
+| `left open, <id> or <id>?` | the fix has several pull requests and the entry only names the cause: `--also` with the record whose pull request fixed it, with both, one after the other, when it needed both |
+| `left open, <dir> scans <repo>` | the merge commit is of another repository: `annotate` by hand |
+| `fixed by #<N> only` | the fix's other pull request marked it: `--also` if it needed this one too |
+| `failed after the merge` | a branch the fix does not reach, or a fix that did not hold: tell the user |
+| `no fix-log row` | give `--log-file` and `--log` |
+
+`--also` takes any entry of the record or of the fix's other records, whatever its status, and refuses one that failed after the merge day on a branch in scope (a false alarm, a run started from an older commit: `annotate` by hand). `--with <id>` names the fix's other records when the repository does not yet.
+
+An entry set to `wontfix` or `not-flaky` keeps its record and leaves its card: the site shows it under Others, Ruled not flaky. A new failure on a commit that has the fix makes the entry `regressed` at the next `classify --repo <clone>`, not without a clone.
+
+## Releasing
+```bash
+python3 flaky-scan/flaky_scan.py release fix-12 --why 'the pause hides the race' --branch owner:fix-foo --log-file targets/symfony/FIXES.md --log '| fix-12 | … |'
+```
+The inverse of `claim`, for a fix that ended with nothing merged and whose tests someone else may try to fix. In every state directory, in one commit pushed as `claim` does: the record comes off each cause and each open entry it holds, `fix-proposed` goes back to `triaged`, and a dated line (id, branch, `--why`) joins the cause's evidence and the entries' notes. The card returns to To fix, where the fixer prompt shows that line, and `claim` takes it again. Entries `fixed`, `wontfix` or `not-flaky` keep the record. `--log-file` and `--log`: as for `close`.
+
+| line printed | what to do |
+|---|---|
+| `no cause, so no card in To fix` | the entry goes to To analyze: name its cause (`annotate --cause`) |
+| `still held by <id>` | another record holds a member of the released cause, so `claim` refuses it: release that one too if it ended |
+
+## Fix states
+```bash
+python3 flaky-scan/flaky_scan.py fix-states <file>
+```
+`<file>`: the saved answer of a query of **all** the board's fix records, or a JSON object `{id: stage}`. It writes `flaky-scan/fix-states.json`, `{"read_on": day, "states": {id: state}}`, whole, on `origin`'s `main`; what it holds and what the site does with it: `board/README.md` section 3. It refuses an unknown stage, and a file that misses a record of `pull-requests.json` or of the previous `fix-states.json`. A line `ended (<stage>), entries still open: <id> (<n>)` names a fix that ended unmerged and still holds open entries: `release` it, `close --pr` when another pull request fixed them, or rule them out (`PROTOCOL.md` section 1, Fixer protocol step 8).
+
 ## Candidates files
 `groups.json` holds the cards (`cause_groups`): one per board record (id: the cause slug that holds it, else the record id), one per cause with no record, and one per CI cause, with `board`, `group` (`board`, `analyzed`, or `ci` and the CI card's state), `type` (`flaky`, `state-leak` when a member has that class, or `ci`), `title`, `mechanism`, `evidence`, `fix_idea`, `ticket`, `members` (entry ids), `entries`, `failures` (summed), `last_seen`, `branches` and `prompt` (the fixer start prompt from `fixer-prompt.md`, filled for a cause with no board record that is not a CI card; empty otherwise); a CI card adds the cause's `actionable`, `actionable_by`, `actionable_why` and `actionable_on`. Members are the records of the `board`, `analyzed` and `ci` groups only: a fixed or regressed entry leaves its card, and a card with no member is not written. Order: CI cards in state `torule` or `repeat` before the other CI cards, then failures, then last failure (`sort_cards`; the site sorts the same way). The merge recomputes a merged CI card's state from its merged `last_seen`.
 
-**The merge** (`board_merge`, used by `pages`). The site shows the three files of every state dir git tracks as one set. Each record and card gets `dir` (the directory's name), each card's `id` becomes `card_id`, `<dir>/<id>`, records keep their `repo`. Copies of one `repo` + `test` + `sig` in several dirs (`symfony/` and `pr/`) become one record: `dir` is its primary copy (from the dir another inherits decisions from, else one a triage looked at, else the first by name), in that copy's file, `dirs` lists every dir (primary first), `occurrences` is the sum, `first_seen`/`last_seen`/`branches` cover all copies, and `jobs` merges theirs (3 latest in `others.json`). Cards of one repo and one board record (or one cause slug) become one card with `dirs`, its members the union, its `failures` the merged records' occurrences, so the fixer gate counts push and PR runs together. Others of subgroup `others/realsig` (real-bug signatures, not fix targets) are not merged: they go apart, in `realsig.json`. The fields the site does not read are dropped: `branches`, `file`, `cause`, `kind` (`BOARD_DROPPED`); a record or card that has `branches` keeps its length as `branch_count`, the distinct branches of its failures (a PR run's is `<owner>:<head branch>`). The files and their `meta`: `board/README.md` section 3.
+**The merge** (`board_merge`, used by `pages`). The site shows the three files of every state dir git tracks as one set. Each record and card gets `dir` (the directory's name), each card's `id` becomes `card_id`, `<dir>/<id>`, records keep their `repo`. Copies of one `repo` + `test` + `sig` in several dirs (`symfony/` and `pr/`) become one record: `dir` is its primary copy (from the dir another inherits decisions from, else one a triage looked at, else the first by name), in that copy's file, `dirs` lists every dir (primary first), `occurrences` is the sum, `first_seen`/`last_seen`/`branches` cover all copies, and `jobs` merges theirs (3 latest in `others.json`). When the primary copy is not fixed, a copy its own directory marks fixed stays in `dirs` but is left out of those counts, dates, branches and jobs, so failures from before a fix do not pass the fixer gate. Cards of one repo and one board record (or one cause slug) become one card with `dirs`, its members the union, its `failures` the merged records' occurrences, so the fixer gate counts push and PR runs together. Others of subgroup `others/realsig` (real-bug signatures, not fix targets) are not merged: they go apart, in `realsig.json`. The fields the site does not read are dropped: `branches`, `file`, `cause`, `kind` (`BOARD_DROPPED`); a record or card that has `branches` keeps its length as `branch_count`, the distinct branches of its failures (a PR run's is `<owner>:<head branch>`). The files and their `meta`: `board/README.md` section 3.
 
 ## Starting a fixer from a candidate
-Only for candidates with 2 failures or more, summed over the cause group when the entry has one (its card's `failures`), or 1 failure plus a known pattern (`PATTERNS.md`, `KNOWLEDGE.md` key **Patterns**) or sibling fix. A cause card's prompt (`fixer-prompt.md`, filled by `candidates`) names the cause, its members and the Pick command `cause <slug> --board <id>`; a state-leak card's prompt adds the sentence at the end of `fixer-prompt.md` (fix the leak at its source, list the tests it reaches, restore weakened assertions). A state leak read in the code passes the gate with 1 failure through its `PATTERNS.md` row. A CI card has no fixer prompt: its fix is in the environment. The fixer follows the "Fixer protocol" in PROTOCOL.md section 1 and records results with `annotate`; it never edits the generated candidate files.
+Only for candidates with 2 failures or more, summed over the cause group when the entry has one (its card's `failures`), or 1 failure plus a known pattern (`PATTERNS.md`, `KNOWLEDGE.md` key **Patterns**) or sibling fix. A cause card's prompt (`fixer-prompt.md`, filled by `candidates`) names the cause, its members and the `claim` command; a state-leak card's prompt adds the sentence at the end of `fixer-prompt.md` (fix the leak at its source, list the tests it reaches, restore weakened assertions). A state leak read in the code passes the gate with 1 failure through its `PATTERNS.md` row. A CI card has no fixer prompt: its fix is in the environment. The fixer follows the "Fixer protocol" in PROTOCOL.md section 1 and records results with `annotate`; it never edits the generated candidate files.
 
 Candidate file names are `<component>--<method>--<sig>.md`; a name shared by several entries (same method and signature in sibling test classes) gets the test class (`<component>--<class>--<method>--<sig>.md`), then a 6-character hash of the entry id if still shared, and its `annotate` hint includes the class.
 
