@@ -32,7 +32,7 @@ The parameters are those of the "Clone issue" link on every issue page: category
 | Category, version, status | Bug report, `main`, Active |
 | Priority | Critical is the written rule for random failures ([Priority field](https://classic.drupal.org/docs/develop/issues/fields-and-other-parts-of-an-issue/issue-priority-field)). In practice both Critical and Normal are used |
 | Component | the module or system of the test |
-| Tag, parent, related | "Random test failure"; #2829040; the earlier issues |
+| Tag, parent, related | "Random test failure"; `https://www.drupal.org/node/2829040`; the earlier issues. Parent and related take full addresses: a bare number is refused ("not valid issues") |
 
 4. Summary: "Problem/Motivation" (error, line, two or three links to failed jobs), "Steps to reproduce", "Proposed resolution", "Remaining tasks". In the user's own words, with the AI disclosure (`CHECKLIST.md`, "AI").
 5. Add the new issue to the summary of #2829040, as the policy page asks.
