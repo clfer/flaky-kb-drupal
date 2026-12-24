@@ -7,21 +7,18 @@
 --bg:light-dark(#fff,#0a1636);--ink:light-dark(#12285f,#eef6fc);--soft:light-dark(#ccedf9,#12285f);--mute:light-dark(#43527a,#b4c4e4);
 --link:light-dark(#006aa9,#8bd6f5);--code:light-dark(#eff8fd,#0f1f4a);--line:light-dark(#a9bdd6,#3d548f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-/* The reader's choice (review-theme.js) wins over anything the viewer sets. */
-:root[data-review-mode=light]{color-scheme:light!important}:root[data-review-mode=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
 section,header{padding:clamp(28px,4vw,56px) max(5vw,16px)}section>*,header>*{max-width:1100px;margin-inline:auto}
 h1{font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 auto 18px;text-wrap:balance}h2{font-weight:600;font-size:26px;line-height:1.2;margin:0 auto 14px}h3{font-weight:600;font-size:18px;margin:0 0 10px}
 p{margin:0 auto 14px}section>p>span,header>p>span{display:inline-block;max-width:70ch}
 a{color:var(--link)}code{overflow-wrap:anywhere}
-html[data-l=en] .fr,html[data-l=fr] .en{display:none!important}
+html[lang=en] .fr,html[lang=fr] .en{display:none!important}
 
 /* Bands: light blue in light mode, navy in dark mode, the header too: the mode must show on the first screen. */
+header{--ctl:var(--ink);--ctl-on:var(--soft)}
 .plane{background:var(--soft);--code:light-dark(#fff,#0a1636);--blue:light-dark(#006aa9,#009cde)}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:22px}.top code{margin-right:auto;font-size:14px;color:var(--mute)}
-button{font:inherit;min-height:44px;padding:0 16px;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:4px;cursor:pointer;flex:none}
-#mode{width:44px;padding:0;display:grid;place-items:center}#mode svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-button:focus-visible,a:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+a:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 
 /* Sequence diagram: two lanes, any number of steps. */
 .lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin-block:26px 10px}

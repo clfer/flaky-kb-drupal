@@ -58,10 +58,10 @@ The site answers on ports 8080 and 8443, since port 80 is taken on the laptop. I
 - `commit-code-check.sh` in a worktree: the container does not see the clone's `.git`, and the script answers "There are no files to check" with exit code 0. Mount it: a `.ddev/docker-compose.gitdir.yaml` with the volume `<clone>/.git:<clone>/.git:ro` for the service `web`, same path on both sides. Read the output, not the exit code.
 
 ## Review pages
-The review pages (`REVIEW-ARTIFACT.md`) use Drupal's colours: `review-theme.css` and `review-theme.js`, in this directory.
+The review pages (`REVIEW-ARTIFACT.md`) use Drupal's colours: `review-theme.css`, in this directory.
 - Paste the whole file as the page's only `<style>`, and load its font: `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap">`. What only one page needs goes after it, in the page.
-- Paste `review-theme.js` in a `<script>` right after that `<style>`. It adds the light/dark button before the language button (`#lang`); the choice is remembered.
-- A page made before the theme: replace its `<style>` and its font link, and add the script, nothing else. The class names are the same.
+- The EN/FR and light/dark controls are the block of `REVIEW-ARTIFACT.md`, "Language and theme controls", at the end of `.top`; the theme already sets their colours.
+- A page made before the theme: replace its `<style>` and its font link, and add that block in place of its language button, nothing else. The class names are the same.
 - Drupal's logo is not used: these pages are not official.
 
 ## Random failures in core
