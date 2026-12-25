@@ -103,7 +103,7 @@ git diff origin/<target>...FETCH_HEAD | git patch-id --stable
 
 - Same first field: it is this merge request's change. Different: compare the added and removed lines, since the context may have moved; the same lines are the same change.
 - GitLab deletes the ref of some closed merge requests: fetch its branch from the issue fork instead (`git fetch https://git.drupalcode.org/issue/drupal-<number>.git <branch>`). Never read the `.diff` pages with a script: `robots.txt` forbids them.
-- For `flaky_scan.py close`: `--fixed-by <number>`, one `--fix-commit <branch>=<sha>` per branch that has the change, and `--merged-at` the earliest of their dates. With `main` alone, the entries that also fail on other branches stay open.
+- For `flaky_scan.py close`: `--fixed-by <number>`, one `--fix-commit <branch>=<sha>` per branch that has the change, and `--merged-at` the earliest of their dates. With `main` alone, entries that also failed on other branches are reported as still open there.
 
 ## What the command-line tools can do
 `glab` (signed in) and `drupalorg` ([drupalorg-cli](https://github.com/mglaman/drupalorg-cli) 0.17.0) are on the laptop. `drupalorg` creates issues and forks for projects whose issues are on GitLab; core's are still on drupal.org, whose issue API was only seen to read.
