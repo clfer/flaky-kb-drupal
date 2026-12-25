@@ -29,6 +29,7 @@ Every rule has a source. Pages are on `classic.drupal.org`, read on 2026-12-23 u
 | **No AI credit trailer** in commits (`Co-Authored-By:`, `Assisted-by:`, emoji footer). | `core/AGENTS.md` §5, `main`, 2026-12-23 |
 | Run `./core/scripts/dev/commit-code-check.sh`, and PHPUnit on the matching `tests/` directory. | `core/AGENTS.md` §3-4 |
 | The author does not set "Reviewed & tested by the community". | Status field, above |
+| An accepted merge request is closed, never merged, sometimes weeks after the commit: the issue says whether it was accepted. | `CONTRIBUTING.md`, step 6, item 4 |
 | Never leave a merge request with failing checks. | [AI policy](https://classic.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/policy-on-the-use-of-ai-when-contributing-to-drupal) (2026-12-15) |
 
 ## AI

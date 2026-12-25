@@ -77,13 +77,33 @@ Accepted examples have little more than `Closes #…` there: the explanation goe
 1. Comment on the issue: the cause, the change, the proof (forced failure before and after, link to the Repeat Class Test job), the disclosure. Set the status to **Needs review**.
 2. Another person sets **Reviewed & tested by the community**. The author of a fix does not.
 3. **Needs work** comes back with a question: answer it, push a commit, set Needs review again. The user must be able to explain every line.
-4. A core committer commits to `main`, cherry-picks to the stable branches and sets **Fixed**. The merge request then shows as closed, not merged: this is normal.
-   To tell an accepted merge request from a refused one (`/flaky-kb-board-refresh`, "Closed or accepted"), read `field_issue_status` in `https://www.drupal.org/api-d7/node/<number>.json`:
-   - 2 (Fixed), 7 (Closed (fixed)) or 15 (Patch (to be ported)): accepted. The commit: `git log origin/main --grep='#<number>'` in the core clone, after a fetch. Compare it with the merge request's diff, since an issue can have several.
+4. A core committer commits to `main`, cherry-picks to the stable branches and sets **Fixed**. The merge request then closes without being merged, at once or only when the issue closes by itself, two weeks later or more: this is normal.
+   To tell an accepted merge request, open or closed, from a refused one (`/flaky-kb-board-refresh`, "Closed or accepted"), read `field_issue_status` in `https://www.drupal.org/api-d7/node/<number>.json` (no token, user-agent `flaky-kb-scan`):
+   - 2 (Fixed), 7 (Closed (fixed)) or 15 (Patch (to be ported)): accepted, with a commit to find ("The commit of an accepted merge request", below).
    - 3 (duplicate), 5 (won't fix), 6 (works as designed), 17 (outdated) or 18 (cannot reproduce): refused.
    - any other: the issue is still open.
 5. **Patch (to be ported)**: a branch needs its own merge request. Same fork, new branch from `origin/11.x` for instance, same steps from 3.
 6. On **Fixed**: open "Contribution record" on the issue and say on whose behalf the work was done (own time, employer or customer). The maintainers give the credit. The issue closes by itself after two weeks.
+
+## The commit of an accepted merge request
+Each branch has its own commit, and an issue can have several merge requests: check that the commit is this one's change. In the core clone, for `main`, for the merge request's target and for each other maintained branch (`flaky-scan/drupal/scan.json`, `maintained_branches_regex`):
+
+```bash
+git fetch origin
+TZ=UTC git log origin/<branch> --grep='#<number>' --date=format-local:%Y-%m-%dT%H:%M:%SZ --format='%h %cd %s'
+```
+
+Leave out reverts and what they revert, and commits of other issues that only mention the number. Then compare one of the commits with the merge request:
+
+```bash
+git fetch origin refs/merge-requests/<N>/head
+git show <sha> | git patch-id --stable
+git diff origin/<target>...FETCH_HEAD | git patch-id --stable
+```
+
+- Same first field: it is this merge request's change. Different: compare the added and removed lines, since the context may have moved; the same lines are the same change.
+- GitLab deletes the ref of some closed merge requests: fetch its branch from the issue fork instead (`git fetch https://git.drupalcode.org/issue/drupal-<number>.git <branch>`). Never read the `.diff` pages with a script: `robots.txt` forbids them.
+- For `flaky_scan.py close`: `--fixed-by <number>`, one `--fix-commit <branch>=<sha>` per branch that has the change, and `--merged-at` the earliest of their dates. With `main` alone, the entries that also fail on other branches stay open.
 
 ## What the command-line tools can do
 `glab` (signed in) and `drupalorg` ([drupalorg-cli](https://github.com/mglaman/drupalorg-cli) 0.17.0) are on the laptop. `drupalorg` creates issues and forks for projects whose issues are on GitLab; core's are still on drupal.org, whose issue API was only seen to read.
