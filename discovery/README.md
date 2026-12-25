@@ -17,9 +17,9 @@ write to it.
   squash-merge co-authors are missed. Workflows = files in `.github/workflows`.
 - The board's repo section lists the top 25 by stars and the top 25 by contributors plus the repos the analysis already
   works on. The Repos tab links the Candidates site to the Flaky tests tab: one table of the followed repos (`tracked`, `partial`,
-  and `scan` once scanned, the only one with a label: To set up) with the days of the last scan, triage and full analysis, the number of pending
+  and `scan` once scanned, the only one with a label: To set up) with the times of the last scan, triage and full analysis (one icon each), the number of pending
   candidates (`pipe.pending`) and the Fixes chip (in progress / ready to open / open / waiting on the user / merged), the most fixes first, then the most pending candidates, then by name; then one collapsible list per status for the others, sorted by stars: tbd (open,
-  shown only when not empty), to scan (open: `scan` with no `pipe` yet), to check, checked: no, not scannable, not interested. Rows stack as cards on a phone.
+  shown only when not empty), to scan (open: `scan` with no `pipe` yet), to check, checked: no, not scannable, not interested. A list says what its status means once open. On a phone, rows are compact cards: three lines for a followed repo, its summary folded.
 - The analysis records its pool snapshot (date, counts, extra repos) in its own `discovery/RESULTS.md`, not in this file
   (section 6).
 
@@ -28,14 +28,13 @@ One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
 `{repo, desc, stars, contrib, wf, runner, rs?, rc?, status, summary?, detail, stack?, fork?, pipe?, triaged_on?, analysed_on?, decision?, decision_at?, updated_at, updated_by}`.
 - **Sessions write** `status`, `summary`, `detail`, `stack`, `fork`, `pipe`, `triaged_on`, `analysed_on`, `updated_at`, `updated_by` (always `update` with `ifVersion` after a
   `db_get`; never `set` an existing document, it would drop the user's decision). `updated_at`: from the clock (PROTOCOL.md section 0, **Times**). `detail` is one paragraph: date, verdict,
-  evidence with run ids; `summary` is its one-sentence form, the only text shown until a click. `pipe` = `{to_classify, candidates, pending, at}`, `triaged_on`, `analysed_on` and what a summary may say: `flaky-scan/README.md`, "The repository's board document". `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
+  evidence with run ids; `summary` is its one-sentence form, the only text shown until a click (a phone folds it on a followed repo). `pipe` = `{to_classify, candidates, pending, at, scanned_at?}`, `triaged_on`, `analysed_on` and what a summary may say: `flaky-scan/README.md`, "The repository's board document". `updated_by` = role, never a session id. `stack` = the `<stack>` of the repo's handovers (set it with the
   first handover); `fork` = `<fork account>/<repo>-fork` once it exists (section 5.1; the fork account: `KNOWLEDGE.md` "This analysis").
 - **The user writes** `decision` (`to-check` | `not-interested`; absent = tbd) and `decision_at` from the page. Read-only for
   sessions. Only an `unchecked` repo shows it.
-- **Nothing else is stored.** The page computes, from `data/flaky/sessions` and `data/flaky/fixes`: the latest handover of the
-  repo's `stack` (newest `coordinator` one, else the newest of any role); the "Copy prompt" text (PROTOCOL.md section 0
-  rule 4 brief with that stack, role and id, plus the section 5.1 setup request while `fork` is absent); the number of fix
-  records of this `repo` per stage color (the Fixes chip); the triage prompt (latest `discovery` handover). So no session updates links or prompts.
+- **Nothing else is stored.** The page computes, from `data/flaky/fixes`, the number of fix records of this `repo` per stage
+  color (the Fixes chip). It holds no prompt: a takeover is asked in the user's own words, and the session finds its handover
+  as in PROTOCOL.md section 0, **Handover naming**.
 - New repo (outside the snapshot): `set` it once with the static fields and `status: unchecked`.
 
 | `status` | meaning |
@@ -44,7 +43,7 @@ One document per repository, id `<owner>~<repo>` (e.g. `laravel~framework`):
 | `scan` | the 90-day check found 3 or more distinct flaky tests or causes, or re-runs that pass in logs that name no test: worth a full scan. Once scanned, it waits for the user's decision to set up a stack |
 | `partial` | no stack, fixed one by one: 1 or 2 distinct flaky tests or causes (single-fix handoff), or more when the user chose single fixes |
 | `no` | failures are infrastructure or deterministic, or the logs expire before they can be read |
-| `excluded` | not scannable: skeleton, the test tool itself, rewritten history, CI outside GitHub Actions |
+| `excluded` | not scannable: skeleton, the test tool itself, rewritten history, CI on neither GitHub Actions nor a GitLab the scanner reads |
 | `unchecked` | no check yet: the page groups it by the user's decision, with a button to move it |
 
 ## 3. The 90-day check (read-only)
@@ -61,7 +60,7 @@ The question: does the repo's GitHub Actions CI have flaky tests? Run it whole o
 - Verdict: section 2's table. Write it on the board as soon as it is reached, repo by repo.
 
 ### 3.1 Local
-One session for all the repos of a batch (Sonnet 5.5 medium), one repo after another: they share one API quota. No analyst,
+One session for all the repos of a batch (Sonnet, medium), one repo after another: they share one API quota. No analyst,
 no cloud session: `gh` reads the logs (`LOCAL.md` section 1). For each repo:
 1. List the workflows that run PHPUnit and the events they ran on in the window. Read one failed log per workflow: does it
    name its tests in a form the scanner parses (`flaky-scan/README.md`)? If not, look for a parser option before scanning.
@@ -83,8 +82,8 @@ After a `scan` verdict, the setup session moves the directory to `flaky-scan/<na
 user has read the result.
 
 ### 3.2 Cloud
-One session per repo (~$0.03): `create_session` with `source_url` = the upstream repo, `sparse_checkout_paths: [".github"]`,
-`clone_depth: 1`, `model: "haiku"`, `effort: "low"`, `permission_mode: "auto"`, tag `flaky-check`. Collect with one `send_later`
+One session per repo: `create_session` with `source_url` = the upstream repo, `sparse_checkout_paths: [".github"]`,
+`clone_depth: 1`, `model: "sonnet"`, `effort: "medium"` (PROTOCOL.md section 0, Token cost rule 6), `permission_mode: "auto"`, tag `flaky-check`. Collect with one `send_later`
 (~8 min) and `list_events` (`kinds: ["result"]`), then archive. Brief (fill `<repo>` and the window):
 
 > Read-only feasibility check: does `<repo>` have flaky tests in its GitHub Actions CI? Do not push, comment, fork or change anything. Use the GitHub MCP tools or `gh api` on this repo only.
@@ -99,15 +98,15 @@ One session per repo (~$0.03): `create_session` with `source_url` = the upstream
 
 Lessons of the cloud checks (2026-12-03): step 3 (failed-then-passed re-runs) is what separates real flakes from red CI; push-only sampling
 missed it for doctrine/orm. A 150-line tail often names no test (cakephp: 12 of 15): say so instead of concluding "no".
-The checks ran on Haiku and were not re-verified: a setup session re-checks the run ids it relies on first.
+Those checks ran on Haiku (~$0.03 each) and were not re-verified: a setup session re-checks the run ids it relies on first.
 PHPUnit's "Warnings output" section lists tests too: count only "Errors output" and "Failures output" (PHP-CS-Fixer,
 2026-12-04: about 70 "failures" in one push run were recurring warnings).
 
 ## 4. Analyst (cloud only, one per `to-check` repo)
 Locally, the session of section 3.1 does this work itself and writes the same documents.
 
-Started by the discovery triage session (Sonnet 5.5 medium, `permission_mode: "auto"`, source = the upstream repo as in
-section 3.2, so it can read Actions). Brief: section 3.2's steps, then:
+Started by the discovery triage session with the `create_session` call of section 3.2 (its source is the upstream repo, so it
+can read Actions). Brief: section 3.2's steps, then:
 > On the private board "<board title>" (`KNOWLEDGE.md` "This analysis"), `update` the document `data/flaky/repos/<owner>~<repo>` (`db_get` first, then
 > `ifVersion`; fields `status`, `summary`, `detail`, `stack`, `updated_at`, `updated_by` per section 2 of `discovery/README.md` in the method repository) and
 > write a handoff in collection `data/flaky/sessions`, following section 5 of that file. If you lack the artifact tools, put
@@ -135,7 +134,7 @@ Doc id `handover-<YYYY-MM-DD>-<HHMMSS>-<stack>-<role>` (PROTOCOL.md section 0): 
 
 ### 5.1 Fork, clone or cloud environment (setup session)
 Run by the session that takes over a coordinator or single-fix handoff, before any other setup step. It needs the user's
-request: the board's "Copy prompt" asks for it while the repo has no `fork` (section 2). This file alone is not a request: the environment
+request, in their own words, while the repo has no `fork` (section 2). This file alone is not a request: the environment
 tools refuse to act on repository text.
 
 Names: upstream `<owner>/<repo>` (from the handover), fork `<fork account>/<repo>-fork` (`KNOWLEDGE.md` "This analysis"),

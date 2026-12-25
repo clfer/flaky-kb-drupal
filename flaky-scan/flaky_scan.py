@@ -4087,7 +4087,7 @@ def kb_patterns(path, section="6"):
     rows = []
     first = text[:m.start(1)].count("\n") + 1 if m else 0
     for n, line in enumerate(m.group(1).splitlines() if m else [], first):
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", re.sub(r"^\||(?<!\\)\|$", "", line.strip()))]
         if len(cells) < 3 or cells[0] in ("Signature", "") or set(cells[0]) <= set("-"):
             continue
         frags = []
@@ -4121,6 +4121,13 @@ def repro_notes(repro_dir):
         with open(path, encoding="utf-8") as f:
             out_.append((os.path.relpath(path, os.path.dirname(repro_dir)).replace(os.sep, "/"), f.read()))
     return out_
+
+
+def note_named(first_line, board):
+    """Whether the first line of an investigation note names the board record: its whole id (`# fix-12: …`), or `fix #12`,
+    an older form of fix-12. The number alone is not enough: every stack has its own 12."""
+    ids = [re.escape(board)] + ([rf"fix #0*{board[4:].lstrip('0')}"] if re.fullmatch(r"fix-0*[1-9]\d*", board) else [])
+    return bool(board) and bool(re.search(rf"(?<![\w-])(?:{'|'.join(ids)})(?![\w-])", first_line))
 
 
 def short_component(e):
@@ -4300,14 +4307,15 @@ BOARD_GROUPS = (("regressed", "again"), ("regressed", "open"), ("board", ""), ("
                 ("todo", "nocause"), ("others", "realsig"), ("others", "ruled"), ("others", "expired"),
                 ("others", "fixed"), ("others", "unattributed"))
 # Pairs the site shows in parts, which `pages` tells apart (site_group) once the state directories are merged.
-FIX_FOLDS = ("wip", "open", "hold", "merged", "closed", "release")
+FIX_FOLDS = ("wip", "open", "already-open", "hold", "merged", "closed", "release")
 SITE_SPLITS = {("board", ""): FIX_FOLDS, ("others", "fixed"): ("fixed-here", "fixed-elsewhere")}
 # Board stage -> the state fix-states.json holds: all the public repository and site know of a stage.
 STAGE_STATES = {
     **dict.fromkeys(("investigating", "fix-proposed", "in-review", "rework", "green"), "wip"),
     **dict.fromkeys(("created", "ci-failed", "waiting-for-review", "commented", "commented-action", "requested-change"), "open"),
     **dict.fromkeys(("on-hold", "maintainer-hold"), "hold"),
-    "merged": "merged", "rejected": "closed", "already-fixed": "already-fixed", "dropped": "dropped"}
+    "merged": "merged", "rejected": "closed", "already-fixed": "already-fixed", "already-open": "already-open",
+    "dropped": "dropped"}
 
 
 def board_group(e, causes=None, skip=(), cutoff=""):
@@ -4491,8 +4499,9 @@ def cmd_candidates(args):
                       f"(`{md(r[3][0][:60]) if r[3] else '?'}`)" for path, r in kb_hits)
             if kb_hits else "none matched"))
         cls_short = e["key"].split("::")[0].split("\\")[-1] if "::" in e["key"] else None
-        note_hits = [n_ for n_, text_ in notes if (cls_short and f"{cls_short}::{meth}" in text_) or (e.get("board") and re.search(
-            r"\b" + re.escape(e["board"].replace("fix-", "")) + r"\b", text_.split("\n", 1)[0]))]
+        held_by = effective_board(e, causes)
+        note_hits = [n_ for n_, text_ in notes if (cls_short and f"{cls_short}::{meth}" in text_)
+                     or note_named(text_.split("\n", 1)[0], held_by)]
         lines.append("- Investigation notes: " + (", ".join(
             f"[{n_}]({os.path.relpath(os.path.join(os.path.dirname(kb_path), n_), outdir).replace(os.sep, '/')})"
             for n_ in note_hits) if note_hits else "none (write one from `repro/TEMPLATE.md` when you investigate)"))
@@ -4502,7 +4511,8 @@ def cmd_candidates(args):
                    f"- Base branch to try: **{branches[0]}** (lowest branch with an occurrence); first check lower maintained "
                    f"branches with `git show upstream/<branch>:{tp or '<test file>'}` (PROTOCOL.md section 1 step 3)."),
                   f"- Test: `{tp}`" if tp else f"- Signature `{md(e['key'])}` is not a single test: find the failing test in the run logs first.",
-                  "- Duplicates: search merged PRs and issues by method name (PROTOCOL.md section 1 step 2).",
+                  "- Duplicates first, before any investigation: someone else's pull request, open, draft, merged or closed, and issues, by method "
+                  "name (PROTOCOL.md section 1 step 2 and \"Someone else's pull request\"). An open one that is not a draft stops the work.",
                   "- Intent first: write what the test must catch before the mechanism (PROTOCOL.md section 1, step 0b).",
                   "- Repro: " + ("Windows only: KNOWLEDGE.md key Windows repro (fork Actions). " if windows_only else "")
                   + "Inject the delay, clock shift or leftover state at the suspected point rather than looping "
@@ -4909,27 +4919,48 @@ def dir_pipe(d):
     return os.path.basename(d), REPO, pipe_counts(a)
 
 
+def scanned_at(scan):
+    """scan.json's `scanned_at` (UTC time of the last scan), or "" when it is missing or older than `until`: a window set by
+    hand (path B) leaves it behind. One day of slack: `until` is a day of the scanner's own time zone."""
+    import datetime as dt
+    at, until = scan.get("scanned_at") or "", scan.get("until") or ""
+    if at and until and at[:10] < str(dt.date.fromisoformat(until) - dt.timedelta(days=1)):
+        return ""
+    return at
+
+
+def utc_now():
+    import datetime as dt
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def repo_pipes(dirs):
-    """{repository: {to_classify, candidates, pending, at, dirs}} over the state directories `dirs`: the `pipe` field of each
-    repository's board document. `at`: the oldest `until`. Writes in out/ only. Four processes: each holds one directory's
+    """{repository: {to_classify, candidates, pending, at, scanned_at, dirs}} over the state directories `dirs`: the `pipe`
+    field of each repository's board document. `at`: the oldest `until`; `scanned_at`: the oldest one, absent when a
+    directory has none. Writes in out/ only. Four processes: each holds one directory's
     configuration, which is global."""
     from concurrent.futures import ProcessPoolExecutor
     out, repo_of = {}, {}
     with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as pool:
         for name, repo, n in pool.map(dir_pipe, dirs):
             repo_of[name] = repo
-            r = out.setdefault(repo, {"to_classify": 0, "candidates": 0, "pending": 0, "at": n["until"], "dirs": []})
+            r = out.setdefault(repo, {"to_classify": 0, "candidates": 0, "pending": 0, "at": n["until"],
+                                    "scanned_at": n["scanned_at"], "dirs": []})
             r["to_classify"] += n["to_classify"]
             r["candidates"] += n["candidates"]
             r["at"] = min(r["at"], n["until"])
+            r["scanned_at"] = min(r["scanned_at"], n["scanned_at"])  # "" when one has none
             r["dirs"].append(name)
     for d, k in pending_work(board_merge(dirs)[0]).items():
         out[repo_of[d]]["pending"] += k
+    for r in out.values():
+        if not r["scanned_at"]:
+            del r["scanned_at"]
     return out
 
 
 def pipe_counts(args):
-    """out/backlog.json -> {to_classify, candidates, until}: what waits for a triage in this state dir (the site's Scans table;
+    """out/backlog.json -> {to_classify, candidates, until, scanned_at}: what waits for a triage in this state dir (the site's Scans table;
     the board reads repo_pipes). Counted among the entries `candidates` lists (same scopes and single-branch noise filter),
     with no board record: to_classify = class unknown and status new; candidates = class flaky, status new or regressed."""
     ensure_out(args)
@@ -4956,7 +4987,7 @@ def pipe_counts(args):
             n["to_classify"] += 1
         elif cls in TEST_CLASSES and status in ("new", "regressed"):
             n["candidates"] += 1
-    return {**n, "until": scan.get("until") or ""}
+    return {**n, "until": scan.get("until") or "", "scanned_at": scanned_at(scan)}
 
 
 def cmd_pipe(args):
@@ -5017,8 +5048,8 @@ SCAN_MARK = "scan start "  # cache/collect-progress.log: scan-report counts the 
 def cmd_scan(args):
     """The scan recipe, in order: collect (failed runs), collect --all-runs and --reruns over an overlap window before the
     previous scan.json `until` (a re-run keeps its run's creation date), all, resolve --full-logs (after `all`, so the
-    unattributed jobs of the new runs are in failures.jsonl), all, link --quick, all. Only `until` (and `since` on a
-    first scan) is written into scan.json, the file's layout kept."""
+    unattributed jobs of the new runs are in failures.jsonl), all, link --quick, all. Only `until` and `scanned_at` (and `since` on a
+    first scan) are written into scan.json, the file's layout kept."""
     import datetime as dt
     scan_path = p(args, "scan.json")
     scan = jload(scan_path, {}) or {}
@@ -5059,6 +5090,7 @@ def cmd_scan(args):
     if not scan.get("since"):
         set_scan_value(scan_path, "since", start)
     set_scan_value(scan_path, "until", max(args.until, scan.get("until") or ""))
+    set_scan_value(scan_path, "scanned_at", utc_now())
     plain = {**vars(args), "kb": args.kb, "full": False}
     resolve = {**plain, "log_urls": None, "jobs": None, "no_gh": False, "refetch": False, "full_logs": True,
                "parallel": args.jobs}
@@ -6562,7 +6594,25 @@ def cmd_selftest(args):
     if layouts != {"section 6": [s6], "targets": [acme], "both": [("KNOWLEDGE.md", s6[1]), acme]} or method_rows < 1:
         failed.append("pattern_rows")
         print(f"FAIL pattern_rows: got {layouts}, {method_rows} method rows", file=sys.stderr)
-    cases = dict(cases, manual_json=None, untracked_derived=None, kb_patterns=None, pattern_rows=None)
+    # the method's own table: 3 cells a row, no file name as a signature, and an escaped pipe that splits no cell
+    own_rows = kb_patterns(default_patterns(), "1")
+    with open(default_patterns(), encoding="utf-8") as f:
+        table = f.read().split("\n## 1. ", 1)[1].split("\n## ", 1)[0]
+    wide = [ln[:60] for ln in table.splitlines() if ln.startswith("|") and len(re.findall(r"(?<!\\)\|", ln)) != 4]
+    files_ = [f_ for r in own_rows for f_ in r[3] if f_.endswith(".md")]
+    clock = next((r for r in own_rows if "createFromFormat()" in r[0]), ("", ""))
+    if wide or files_ or not clock[0].endswith("`|`)") or not clock[1].startswith("a second boundary"):
+        failed.append("method_patterns")
+        print(f"FAIL method_patterns: not 3 cells {wide}, file names {files_}, clock row {clock[:2]}", file=sys.stderr)
+    # note_named: the whole record id, never the number of another stack's record
+    named = [note_named(ln, b) for ln, b in (("# fix-02: A::t", "fix-02"), ("# lw-02: A::t", "lw-02"), ("# fix #40: A::t", "fix-40"),
+                                             ("# A repro (DST, fix-25)", "fix-25"), ("# lw-02: A::t", "fix-02"), ("# fix-02: A::t", "lw-02"),
+                                             ("# fix-02-sqlcommon: A::t", "fix-02"), ("# fix #400: A::t", "fix-40"), ("# A::t", ""))]
+    if named != [True] * 4 + [False] * 5:
+        failed.append("note_named")
+        print(f"FAIL note_named: got {named}", file=sys.stderr)
+    cases = dict(cases, manual_json=None, untracked_derived=None, kb_patterns=None, pattern_rows=None, method_patterns=None,
+                 note_named=None)
     st.done = len(cases)
     r = subprocess.run(["git", "-C", here, "ls-files"], capture_output=True, text=True)
     tracked = [f for f in r.stdout.splitlines() if re.search(r"(^|/)(out/|backlog\.json$|BACKLOG\.md$|candidates/)", f)]
@@ -7270,7 +7320,11 @@ def cmd_selftest(args):
                 ("collect", "2026-11-06", "2026-11-27", False, True, ["u.yml"]),
                 ("all", "/clone"), ("resolve", True, None, 3), ("all", "/clone"), ("link", True), ("all", "/clone")]
             with open(os.path.join(fx, "scan.json"), encoding="utf-8") as f:
-                sc["scan.json: only until changes, layout kept"] = f.read() == layout.replace("2026-11-20", "2026-11-27")
+                sc["scan.json: only until and scanned_at change, layout kept"] = re.sub(
+                    r',\n "scanned_at": "\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ"', "", f.read()) == layout.replace("2026-11-20", "2026-11-27")
+            sc["scanned_at: kept, a day behind until kept, older dropped"] = [
+                scanned_at({"until": u, "scanned_at": "2026-11-20T23:58:00Z"}) for u in ("2026-11-20", "2026-11-21", "2026-11-22")
+            ] == ["2026-11-20T23:58:00Z"] * 2 + [""]
             del calls[:]
             missed[:] = [5]
             cmd_scan(argparse.Namespace(**{**vars(sn), "until": "2026-11-30"}))
@@ -7608,7 +7662,7 @@ def cmd_selftest(args):
                    subject_kind=selftest_subject_kind(), sig_path=selftest_sig_path(),
                    flaky_patterns=selftest_flaky_patterns(), failed_command=selftest_failed_command(),
                    clear_fix=selftest_clear_fix(), board_groups=selftest_board_groups(), progress=selftest_progress(), pages=selftest_pages(),
-                   broken_runs=selftest_broken_runs(), claim=selftest_claim(), close=selftest_close(), gitlab=selftest_gitlab(), method_paths=selftest_method_paths())
+                   broken_runs=selftest_broken_runs(), claim=selftest_claim(), close=selftest_close(), gitlab=selftest_gitlab(), pr_status=selftest_pr_status(), method_paths=selftest_method_paths())
     for name, checks in groups_.items():
         cases = dict(cases, **{name: None})
         if not all(checks.values()):
@@ -7618,6 +7672,57 @@ def cmd_selftest(args):
           file=sys.stderr)
     if failed:
         raise SystemExit(1)
+
+
+def selftest_pr_status():
+    """board/pr_status.py finds the pull request of a fix branch, and never another contributor's: {check: passed}."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pr_status", os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "board", "pr_status.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+    def pull(n, owner, ref, repo="r-fork"):
+        return {"number": n, "html_url": f"u/{n}", "user": {"login": owner},
+                "head": {"ref": ref, "repo": {"full_name": f"{owner}/{repo}"} if repo else None}}
+
+    def find(api, search=(), shas=None, fork="Me/r-fork"):
+        def gh(path, *a):
+            asked.append((path, a))
+            return ({"items": list(search)}, None) if path == "search/issues" else (None, "HTTP 403") if api is None else (api, None)
+        m.gh = gh
+        m.heads = lambda repo, *refs: None if shas is None else {
+            r: s for r, s in shas.items() if r in refs or refs == ("refs/heads/*",) and r.startswith("refs/heads/")}
+        return m.find_pr("o/r", "fix-a", fork)
+    ours, longer, other = pull(1, "Me", "fix-a"), pull(2, "Me", "fix-a-b"), pull(3, "you", "fix-a")
+    tip = {"refs/heads/fix-a": "s1", "refs/pull/1/head": "s1", "refs/pull/2/head": "s2", "refs/pull/3/head": "s3"}
+    got, asked = {}, []
+    find([ours])
+    path, params = asked[0]
+
+    class Host:
+        def graphql(self, query, **kw):
+            return {"project": {"mergeRequests": {"nodes": [dict(
+                iid=n, webUrl=f"https://h.x/o/r/-/merge_requests/{n}", state="opened", draft=False, diffHeadSha="s", updatedAt="2026-01-01",
+                userNotesCount=0, headPipeline=None, sourceProject={"fullPath": src}) for n, src in ((5, "you/r"), (4, "issue/r-1"))]}}}
+    m.gitlab = lambda host: Host()
+    rec = {"id": "x", "host": "h.x", "repo": "o/r", "fix_branch": "fix-a"}
+    got["gitlab"], got["gitlab, no fork"] = m.gitlab_record({**rec, "fork_repo": "issue/r-1"}), m.gitlab_record(rec)
+    return {
+        "api: our branch": find([ours]) == ("u/1", None),
+        "api: asked by owner and branch, closed ones too": path == "repos/o/r/pulls" and {"head=me:fix-a", "state=all"} <= set(params),
+        "api: a longer branch name is not ours": find([longer]) == ("", None),
+        "api: the newest of several": find([ours, pull(7, "Me", "fix-a"), longer]) == ("u/7", None),
+        "api: a deleted fork is still ours": find([pull(1, "Me", "fix-a", None)]) == ("u/1", None),
+        "api: the same branch in another fork of ours": find([pull(1, "Me", "fix-a", "r2")]) == ("", None),
+        "no api: confirmed by the commit, wherever the search puts it": find(None, [other, longer, ours], tip) == ("u/1", None),
+        "no api: another's branch of the same name is none": find(None, [other], tip) == ("", None),
+        "no api: one of ours that is not confirmed is unknown": find(None, [longer], tip)[0] is None,
+        "no api: the pull request of another branch of ours is none": find(None, [longer], {**tip, "refs/heads/fix-a-b": "s2"}) == ("", None),
+        "no api: git refused is unknown": find(None, [ours])[0] is None,
+        "no fork_repo is unknown": find([ours], fork="") == (None, "no fork_repo given"),
+        "gitlab: the merge request of our project": got["gitlab"].get("new_pr_url", "").endswith("/4"),
+        "gitlab: no fork_repo is unknown": got["gitlab, no fork"]["state"] == "unknown"}
 
 
 def selftest_listing():
@@ -8234,6 +8339,7 @@ def selftest_board_groups():
         **{(x, pr): "open" for x in ("created", "ci-failed", "waiting-for-review", "commented", "commented-action", "requested-change")
            for pr in (True, False)},
         **{(x, pr): f for x, f in (("on-hold", "hold"), ("maintainer-hold", "hold"), ("merged", "merged"), ("already-fixed", "release"),
+                                   ("already-open", "already-open"),
                                    ("dropped", "release")) for pr in (True, False)},
         ("rejected", True): "closed", ("rejected", False): "release"}
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board", "index.html"), encoding="utf-8") as f:
@@ -8833,11 +8939,14 @@ def selftest_release(a, here, bare, git, ids):
         with open(path, "w", encoding="utf-8") as f:
             f.write(x)
         return said(write_fix_states, records=path)
-    board = {**{i: "merged" for i in show("pull-requests.json")}, "zz-1": "dropped", "zz-3": "green", "zz-9": "dropped"}
+    board = {**{i: "merged" for i in show("pull-requests.json")}, "zz-1": "dropped", "zz-3": "already-open", "zz-9": "dropped"}
     lines = "\n".join(["a notice", *(json.dumps({"id": i, "data": {"stage": x, "note": "n"}}) for i, x in board.items())])
     c["states written, coarse, every record"] = states(lines) == (
         f"fix-states: {len(board)} records written", ["ended (dropped), entries still open: zz-9 (1)"]) and show("fix-states.json")[
-        "states"] == dict(sorted({**board, "zz-3": "wip"}.items()))
+        "states"] == dict(sorted(board.items()))
+    c["a stage before the pull request is wip"] = states(json.dumps({**board, "zz-3": "green"}))[0].endswith("written") and show(
+        "fix-states.json")["states"]["zz-3"] == "wip"
+    states(json.dumps(board))
     tip = git(bare, "rev-parse", "main")
     c["same states, same day: no commit"] = states(json.dumps(board))[0] == "fix-states: up to date" and git(bare, "rev-parse", "main") == tip
     c["states refused"] = [w for w, r in (
@@ -9366,7 +9475,7 @@ def main():
         args.workflows = args.workflows or scan.get("workflows") or ([] if on_gitlab() else WORKFLOWS)
         args.events = args.events or scan.get("events") or (GITLAB_EVENTS if on_gitlab() else ["push"])
         scan.update({"since": min(filter(None, [scan.get("since"), args.since])),
-                     "until": max(filter(None, [scan.get("until"), args.until])),
+                     "until": max(filter(None, [scan.get("until"), args.until])), "scanned_at": utc_now(),
                      **({} if on_gitlab() else {"workflows": sorted(set(scan.get("workflows", [])) | set(args.workflows))}),
                      "events": sorted(set(scan.get("events", [])) | set(args.events))})
         jdump(p(args, "scan.json"), scan)
