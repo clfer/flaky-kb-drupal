@@ -6608,6 +6608,9 @@
  "Drupal\\Tests\\system\\FunctionalJavascript\\ModalRendererTest::testOpenerInDropbutton#362efa43": {
   "links_searched": "2026-12-23"
  },
+ "Drupal\\Tests\\system\\FunctionalJavascript\\ModuleFilterTest::testModuleFilter#9f59d95f": {
+  "board": "dr-06"
+ },
  "Drupal\\Tests\\system\\FunctionalJavascript\\OffCanvasTest::testOffCanvasLinks@default_admin#91243c00": {
   "links": [
    {
