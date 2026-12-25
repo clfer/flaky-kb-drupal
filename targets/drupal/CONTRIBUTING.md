@@ -40,6 +40,8 @@ The parameters are those of the "Clone issue" link on every issue page: category
 ### 2. Fork (user)
 On the issue page: "Create issue fork" (under the summary, or "Manage forks, branches, merge requests, and access" under "Issue Tools"). Untick the creation of a branch: step 3 pushes ours. Then "Get push access", until the page says "You have push access". Never fork from GitLab.
 
+Once the user gives the issue number, the session writes `issue_url` (`https://www.drupal.org/node/<number>`) and `fork_repo` (`issue/drupal-<number>`) on the board record, and deletes `issue_link` in the same write.
+
 ### 3. Commit and push (session, or user)
 In a worktree, so that the core clone's checkout does not move. From the core clone:
 
@@ -76,6 +78,10 @@ Accepted examples have little more than `Closes #…` there: the explanation goe
 2. Another person sets **Reviewed & tested by the community**. The author of a fix does not.
 3. **Needs work** comes back with a question: answer it, push a commit, set Needs review again. The user must be able to explain every line.
 4. A core committer commits to `main`, cherry-picks to the stable branches and sets **Fixed**. The merge request then shows as closed, not merged: this is normal.
+   To tell an accepted merge request from a refused one (`/flaky-kb-board-refresh`, "Closed or accepted"), read `field_issue_status` in `https://www.drupal.org/api-d7/node/<number>.json`:
+   - 2 (Fixed), 7 (Closed (fixed)) or 15 (Patch (to be ported)): accepted. The commit: `git log origin/main --grep='#<number>'` in the core clone, after a fetch. Compare it with the merge request's diff, since an issue can have several.
+   - 3 (duplicate), 5 (won't fix), 6 (works as designed), 17 (outdated) or 18 (cannot reproduce): refused.
+   - any other: the issue is still open.
 5. **Patch (to be ported)**: a branch needs its own merge request. Same fork, new branch from `origin/11.x` for instance, same steps from 3.
 6. On **Fixed**: open "Contribution record" on the issue and say on whose behalf the work was done (own time, employer or customer). The maintainers give the credit. The issue closes by itself after two weeks.
 
