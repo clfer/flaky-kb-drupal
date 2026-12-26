@@ -1,0 +1,120 @@
+From f2af292a1dffc196f2e50bf94be1b908909a88aa Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Cl=C3=A9ment=20FERRIER?=
+ <57364-cferrier@users.noreply.drupalcode.org>
+Date: Sat, 26 Dec 2026 10:03:22 +0100
+Subject: [PATCH] test: [random test failure]
+ ModuleFilterTest::testModuleFilter
+
+The module filter runs 200 ms after the last key. After each search, the test
+waited for the Node module to be hidden. From the second search on it already
+was, so the test could count the rows of the previous search: "Failed asserting
+that 2 matches expected 1". The result of the wait was not checked either.
+
+The test now waits for the result of each search, and fails if it does not come.
+A pause in the typing makes the filter run on a part of the text, so each wait
+is for a state that a part of the text does not give. The announcement comes
+200 ms after the list changes: the test now waits for it too.
+
+The test is no longer skipped. No assertion is removed or weakened. Two searches
+now also check which module is left in the list.
+---
+ .../FunctionalJavascript/ModuleFilterTest.php | 46 +++++++++++++------
+ 1 file changed, 33 insertions(+), 13 deletions(-)
+
+diff --git a/core/modules/system/tests/src/FunctionalJavascript/ModuleFilterTest.php b/core/modules/system/tests/src/FunctionalJavascript/ModuleFilterTest.php
+index aadf99ee5e5..02a4291ccf5 100644
+--- a/core/modules/system/tests/src/FunctionalJavascript/ModuleFilterTest.php
++++ b/core/modules/system/tests/src/FunctionalJavascript/ModuleFilterTest.php
+@@ -43,54 +43,54 @@ protected function setUp(): void {
+    * Tests that filter results announcement has correct pluralization.
+    */
+   public function testModuleFilter(): void {
+-    // @todo skipped due to random test failures, re-enable in https://www.drupal.org/project/drupal/issues/3028968.
+-    $this->markTestSkipped();
+     // Find the module filter field.
+     $this->drupalGet('admin/modules');
+-    $assertSession = $this->assertSession();
+-    $session = $this->getSession();
+-    $page = $session->getPage();
++    $page = $this->getSession()->getPage();
+ 
+     $filter = $page->findField('edit-text');
+ 
+     // Get all module rows, for assertions later.
+     $module_rows = $page->findAll('css', '.package-listing tbody tr td.module');
+ 
+-    // Test module filter reduces the number of visible rows.
++    // The filter runs 200 ms after a key, so also on a part of the text when the
++    // typing pauses. After each search, wait for a state that neither the
++    // previous search nor a part of this one gives.
++    // Test module filter reduces the number of visible rows. The Text module
++    // matches 'te', but not 'test'.
+     $filter->setValue('test');
+-    $session->wait(1000, 'jQuery("#module-node:visible").length == 0');
++    $this->assertJsCondition('jQuery("#module-text:visible").length === 0');
+     $visible_rows = $this->filterVisibleElements($module_rows);
+     // Test Drupal.announce() message when multiple matches are expected.
+     $expected_message = count($visible_rows) . ' modules are available in the modified list.';
+-    $assertSession->elementTextContains('css', '#drupal-live-announce', $expected_message);
++    $this->assertAnnounceContains($expected_message);
+     self::assertGreaterThan(count($visible_rows), count($module_rows));
+     self::assertGreaterThan(1, count($visible_rows));
+ 
+     // Test Drupal.announce() message when one match is expected.
+     // Using a very specific module name, we expect only one row.
+     $filter->setValue('System dependency test');
+-    $session->wait(1000, 'jQuery("#module-node:visible").length == 0');
++    $this->assertOnlyVisibleModule('module-system-dependencies-test');
+     $visible_rows = $this->filterVisibleElements($module_rows);
+     self::assertEquals(1, count($visible_rows));
+     $expected_message = '1 module is available in the modified list.';
+-    $assertSession->elementTextContains('css', '#drupal-live-announce', $expected_message);
++    $this->assertAnnounceContains($expected_message);
+ 
+     // Test filtering by a machine name, when the module description doesn't end
+     // with a period or other separator. This condition is common for test
+     // modules.
+     $filter->setValue('comment_base_field_test');
+-    $session->wait(1000, 'jQuery("#module-node:visible").length == 0');
++    $this->assertOnlyVisibleModule('module-comment-base-field-test');
+     $visible_rows = $this->filterVisibleElements($module_rows);
+     self::assertEquals(1, count($visible_rows));
+ 
+     // Test Drupal.announce() message when no matches are expected.
+     $filter->setValue('Pan-Galactic Gargle Blaster');
+-    $session->wait(1000, 'jQuery("#module-node:visible").length == 0');
++    $this->assertJsCondition('jQuery(".package-listing .module-name:visible").length === 0');
+     $visible_rows = $this->filterVisibleElements($module_rows);
+     self::assertEquals(0, count($visible_rows));
+ 
+     $expected_message = '0 modules are available in the modified list.';
+-    $assertSession->elementTextContains('css', '#drupal-live-announce', $expected_message);
++    $this->assertAnnounceContains($expected_message);
+   }
+ 
+   /**
+@@ -108,4 +108,24 @@ protected function filterVisibleElements(array $elements): array {
+     });
+   }
+ 
++  /**
++   * Waits until one module only is visible in the list.
++   *
++   * @param string $id
++   *   The HTML ID of the module's label.
++   */
++  protected function assertOnlyVisibleModule(string $id): void {
++    $this->assertJsCondition("jQuery('.package-listing .module-name:visible').map((i, label) => label.id).get().join() === '$id'");
++  }
++
++  /**
++   * Waits for a text in #drupal-live-announce.
++   *
++   * @param string $expected_message
++   *   The text expected to be present in #drupal-live-announce.
++   */
++  protected function assertAnnounceContains(string $expected_message): void {
++    $this->assertJsCondition("document.getElementById('drupal-live-announce').textContent.includes('$expected_message')");
++  }
++
+ }

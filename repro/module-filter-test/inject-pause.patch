@@ -1,0 +1,20 @@
+diff --git a/core/modules/system/js/system.modules.js b/core/modules/system/js/system.modules.js
+--- a/core/modules/system/js/system.modules.js
++++ b/core/modules/system/js/system.modules.js
+@@ -103,7 +103,15 @@
+         $details = $rowsAndDetails.filter('.package-listing');
+ 
+         $(input).on({
+-          input: debounce(filterModuleList, 200),
++          input: (e) => {
++            // Injected: the typing pauses after two characters, so the filter
++            // runs on them; it runs on the whole text 8 s after the last key.
++            clearTimeout(window.pendingFilter);
++            if (e.target.value.length === 2) {
++              filterModuleList(e);
++            }
++            window.pendingFilter = setTimeout(() => filterModuleList(e), 8000);
++          },
+           keydown: preventEnterKey,
+         });
+       }

@@ -6609,7 +6609,9 @@
   "links_searched": "2026-12-23"
  },
  "Drupal\\Tests\\system\\FunctionalJavascript\\ModuleFilterTest::testModuleFilter#9f59d95f": {
-  "board": "dr-06"
+  "board": "dr-06",
+  "notes": "2026-12-26: reproduced by a forced delay; test fix ready locally, repro/module-filter-test/README.md",
+  "status": "fix-proposed"
  },
  "Drupal\\Tests\\system\\FunctionalJavascript\\OffCanvasTest::testOffCanvasLinks@default_admin#91243c00": {
   "links": [
